@@ -51,6 +51,9 @@ return function(ms)
                 for _, j in ipairs(e.jobs) do
                     if j.kind == 'ki' then
                         check(ki_list(j.name) ~= nil, 'key item not in the game data: ' .. tostring(j.name))
+                        if j.requires then
+                            check(ki_list(j.requires) ~= nil, 'key item not in the game data: ' .. j.requires)
+                        end
                         check(j.steps and #j.steps > 0, tostring(j.name) .. ': no recorded steps')
                     elseif j.kind == 'ki_set' then
                         for _, n in ipairs(j.names) do

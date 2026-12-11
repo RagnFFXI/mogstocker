@@ -95,16 +95,29 @@ local function save_limbus()
 end
 
 -- On/off switches for each automatic job (set in the //ms ui window), kept in toggles.lua.
--- Everything is on unless switched off, except the Curio shop, which starts off.
+-- Everything is on unless switched off, except the ones in off_by_default.
 local toggles_path = saved_path('toggles.lua')
 local toggles = store.load(toggles_path)
 local function save_toggles() store.save(toggles_path, toggles) end
+local off_by_default = {curio = true, nyzul = true, neo_nyzul = true}
+-- Switches of which only one may be on: turning one on turns the other off. Both Nyzul Isle modes give the
+-- same key item, so the addon could not keep both stocked.
+local exclusive = {nyzul = 'neo_nyzul', neo_nyzul = 'nyzul'}
 
 local function toggle_on(name)
     if not name then return true end
     local v = toggles[name]
-    if v == nil then return name ~= 'curio' end
+    if v == nil then return not off_by_default[name] end
     return v
+end
+
+-- set a switch (the window and //ms toggle both come here); returns the switch it turned off with it, if any
+local function set_toggle(name, on)
+    toggles[name] = on
+    local other, was_on = on and exclusive[name], false
+    if other then was_on = toggle_on(other); toggles[other] = false end
+    save_toggles()
+    return was_on and other or nil
 end
 
 -- Orbs to keep stocked from Shami: {'Cloudy Orb', 'Atropos Orb', ...}
@@ -266,7 +279,7 @@ local function find_npc(entry)
     end
 end
 
-local function job_label(job) return job.name or job.item or job.kind end
+local function job_label(job) return job.label or job.name or job.item or job.kind end
 
 -- Menu slot, key item and merit cost of every phantom gem the three NPCs sell, from gem_data.lua. The
 -- menu order is not the key item id order (slots 1 and 2 are swapped), so the table is used as given.
@@ -533,7 +546,7 @@ local ms = {
     save_timers = save_timers, save_toggles = save_toggles, say = say, seal_balances = seal_balances,
     set_objective = set_objective, settings = settings, sorted_stock_names = sorted_stock_names, state = state,
     stock = stock, timer_defs = timer_defs, timer_rec = timer_rec, timer_reported = timer_reported,
-    timer_state = timer_state, toggle_on = toggle_on, toggles = toggles, ui = ui,
+    timer_state = timer_state, toggle_on = toggle_on, toggles = toggles, set_toggle = set_toggle, ui = ui,
     ui_ok = ui_ok, unm_data = unm_data, unm_id_of = unm_id_of, unms_in = unms_in,
     zone_name = zone_name,
 }
@@ -570,7 +583,7 @@ local ui_api = {
         toggle_get = toggle_on,
         is_paused = function() return state.paused end,
         resume = function() state.paused = false end,
-        toggle_set = function(k, v) toggles[k] = v; save_toggles() end,
+        toggle_set = function(k, v) set_toggle(k, v) end,
         stock = stock, save_stock = save_stock,
         curio_catalog = (function()
             for _, e in ipairs(npcs) do

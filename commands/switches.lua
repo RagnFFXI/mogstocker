@@ -3,8 +3,8 @@
 -- asks the returned function about every command; it returns true when it handled the command.
 return function(ms)
     local limbus_rec, norm, npcs, nui_ok = ms.limbus_rec, ms.norm, ms.npcs, ms.nui_ok
-    local nui_ui, save_toggles, say, settings = ms.nui_ui, ms.save_toggles, ms.say, ms.settings
-    local toggle_on, toggles, ui, ui_ok = ms.toggle_on, ms.toggles, ms.ui, ms.ui_ok
+    local nui_ui, save_toggles, say, set_toggle = ms.nui_ui, ms.save_toggles, ms.say, ms.set_toggle
+    local settings, toggle_on, toggles, ui, ui_ok = ms.settings, ms.toggle_on, ms.toggles, ms.ui, ms.ui_ok
 
     return function(cmd, args)
         if cmd == 'toggle' or cmd == 'toggles' then
@@ -17,9 +17,9 @@ return function(ms)
             end
             local which, state = norm(args[1]), norm(args[2])
             if known[which] and (state == 'on' or state == 'off') then
-                toggles[which] = (state == 'on')
-                save_toggles()
+                local other = set_toggle(which, state == 'on')
                 say(('%s: %s'):format(which, state))
+                if other then say(('%s: off (only one of the two can be on)'):format(other)) end
             else
                 for _, n in ipairs(names) do say(('  %-12s %s'):format(n, toggle_on(n) and 'on' or 'off')) end
                 say('//ms toggle <name> on|off')

@@ -23,7 +23,8 @@ Walk up to an NPC and the addon quietly does the shopping for you: Curio Moogle 
 | Phantom gems | Trisvain · Raving Opossum · Mimble-Pimble | Gems **you pick** (merit points) | ✅ Mimble-Pimble, Trisvain · ⚠️ Raving Opossum assumed |
 | Delve planchettes | Anomaly Expert, Eastern Adoulin | Colors **you pick** (trades a Yggrete rock) | ✅ tested |
 | Sinister Reign | Malobra, Ra'Kaznar Inner Court | Macabre simulacrum | ✅ tested |
-| Assault | Rytaal, Aht Urhgan Whitegate | Imperial Army I.D. tag (whenever you hold none) | 🧪 recorded, not yet run by the addon |
+| Assault | Rytaal, Aht Urhgan Whitegate | Imperial Army I.D. tag (whenever you hold none) | 🧪 recorded; ran once, result not yet confirmed |
+| Nyzul Isle | Sorrowful Sage, Aht Urhgan Whitegate | Nyzul Isle Assault orders, for Nyzul Isle **or** Neo Nyzul Isle (both off until you pick one) | 🧪 recorded, not yet run by the addon |
 | Seals and orbs | Shami, Port Jeuno | Deposits your seals and crests; buys the orbs **you pick** | ✅ tested |
 | Limbus `???` | Apollyon and Temenos | Clicks the `???` once a week for the Apollyon / Temenos Code | 🧪 built, untested |
 | Unity NM objectives | Records of Eminence (no NPC) | Objectives for the Unity NMs in your zone (all 56 ids built in) | 🧪 built, untested |
@@ -42,7 +43,7 @@ Walk up to an NPC and the addon quietly does the shopping for you: Curio Moogle 
 - [ ] `//ms check` → should say *All names resolve.*
 - [ ] `//ms gem verify` → should say *Slots match the recordings.*
 - [ ] `//ms delve verify` → should say *Matches the recorded trades.*
-- [ ] `//ms ui` opens the window: switch on what you want fetched (see 6.9). Or use the commands: `//ms add ...`, `//ms gem add ...`, `//ms delve add ...`
+- [ ] `//ms ui` opens the window: switch on what you want fetched (see 6.10). Or use the commands: `//ms add ...`, `//ms gem add ...`, `//ms delve add ...`
 
 Chat messages from the addon start with `[Mog Stocker]`. Short command: `//ms` (also `//mogstocker`; the old `//rs` and `//restock` still work).
 
@@ -98,6 +99,7 @@ Jobs with nothing recorded wait an hour before trying again, so they never spam.
 | Incantrix | Reisenjima | |
 | Malobra | Ra'Kaznar Inner Court | |
 | Rytaal | Aht Urhgan Whitegate | Keeps up to 4 tags and restocks quickly, so no timer |
+| Sorrowful Sage | Aht Urhgan Whitegate | Takes an I.D. tag for Nyzul Isle orders; the mode is picked in his menu |
 | Shami | Port Jeuno (H-8) | 4 of the 15 orb choices were recorded and 2 more seen working (Sky, Microcosmic); the rest follow the same order |
 | Dimmian | Eastern Adoulin | One menu pick restocks every missing Wildskeeper item |
 | Trisvain | Northern San d'Oria | Phantom gems |
@@ -262,7 +264,20 @@ Each `???` gives you a **code item once a real-life week** (Apollyon Code or Tem
 - If the item name does not resolve in the game's data, it says so and limits itself by time only (one click a week).
 - **Only the click itself was recorded**, not the NPC's reply. If something unexpected happens, `//ms record` a click by hand (record mode now keeps NPC event packets).
 
-### 6.9 The window (`//ms ui`)
+### 6.9 Assault: I.D. tags and Nyzul Isle orders (Aht Urhgan Whitegate)
+
+- **Rytaal** hands out the Imperial Army I.D. tag. The addon fetches one whenever you hold none (switch `assault`). He keeps up to four, so there is no timer.
+- **Sorrowful Sage** exchanges a tag for the **Nyzul Isle Assault orders**. Pick the mode with one of two switches, **Nyzul Isle** (`nyzul`) or **Neo Nyzul Isle** (`neo_nyzul`). Both start **off**, and only one can be on: turning one on turns the other off.
+- Both modes give the same key item, so the addon cannot tell which mode orders you already hold are for. It asks the Sage only when you hold **no orders** and **do** hold a tag. To switch modes while holding orders, get the new ones by hand once.
+- After the Sage takes your tag, Rytaal gives you a new one the next time you pass him.
+
+```
+ //ms toggle nyzul on        Nyzul Isle orders (turns Neo Nyzul Isle off)
+ //ms toggle neo_nyzul on    Neo Nyzul Isle orders (turns Nyzul Isle off)
+ //ms toggle nyzul off
+```
+
+### 6.10 The window (`//ms ui`)
 
 A clickable window with two tabs. Everything in it edits the same lists and switches the commands do, so you can mix both.
 
@@ -282,7 +297,7 @@ A clickable window with two tabs. Everything in it edits the same lists and swit
 ```
 
 **Automation tab**
-- One row per automatic job: click it to switch it on or off. **Everything starts on except the Curio shop.**
+- One row per automatic job: click it to switch it on or off. **Everything starts on except the Curio shop and the two Nyzul Isle rows**, which only one of can be on at a time.
 - **Delve, phantom gems and Shami orbs** have a master switch and a list you open with `[+] choose`. Delve starts with all six colors chosen; the gem and orb lists start empty, because they spend merit points and seals.
 - **Unity NM objectives:** choose `junction`, `zone` or `off`, and whether to cancel them after you zone.
 
@@ -318,7 +333,7 @@ The window and the commands change the same switches and lists, and the window r
 |---|---|
 | Top row: automation on / off | `//ms on`, `//ms off` |
 | `[Resume]` (shown when paused) | `//ms resume` |
-| A key item row (Moglophone, canteen, Sinister Reign, Wildskeeper, Assault, Shami deposit, Limbus, Curio shop) | `//ms toggle <name> on\|off`, with `//ms toggle` listing the names |
+| A key item row (Moglophone, canteen, Sinister Reign, Wildskeeper, Assault, Nyzul Isle, Neo Nyzul Isle, Shami deposit, Limbus, Curio shop) | `//ms toggle <name> on\|off`, with `//ms toggle` listing the names |
 | Delve colors | `//ms delve add <color>`, `//ms delve remove <color>` |
 | Phantom gems | `//ms gem add <name>`, `//ms gem remove <name>` |
 | Shami orbs | `//ms orb add <name>`, `//ms orb remove <name>` |
@@ -373,7 +388,7 @@ The window and the commands change the same switches and lists, and the window r
 | `//ms orb add / remove <name>` | Shami orb list |
 | `//ms orb list / known / seals / verify` | Show list and balances · all orbs · stored balances · name check |
 | `//ms click on\|off` | Turn the Limbus `???` clicking on or off (the window's Limbus row; no argument: show what it clicks) |
-| `//ms toggle` / `toggle <name> on\|off` | List every on/off switch the window has, or set one by name |
+| `//ms toggle` / `toggle <name> on\|off` | List every on/off switch the window has, or set one by name (`nyzul` and `neo_nyzul` turn each other off) |
 | `//ms ui` | Open or close the clickable window (`ui on`, `ui off`, `ui pos <x> <y>`) |
 | `//ms ui status` / `ui backend auto\|texts` | Which window is in use and why · choose the game-style or the plain window |
 | `//ms timer` | Moglophone and canteen timers: how many are ready, when the next returns |

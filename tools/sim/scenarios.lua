@@ -92,6 +92,40 @@ add('rytaal_assault_tag', function(sim)
     sim.run(20)
 end)
 
+-- Sorrowful Sage: Nyzul Isle orders for an I.D. tag, replies modelled on the 2026-12-11 recordings (menu 278,
+-- option 817 Nyzul Isle, 833 Neo Nyzul Isle; the tag goes, key item 878 comes). Both switches start off; only one
+-- can be on; nothing is asked without a tag or while orders are held.
+add('sorrowful_sage_nyzul', function(sim)
+    sim.world.zone = 'Aht Urhgan Whitegate'
+    local npc = sim.add_mob({id = 16982179, index = 163, name = 'Sorrowful Sage', dist = 3})
+    sim.add_mob({id = 16982171, index = 155, name = 'Rytaal', dist = 20})     -- out of range
+    local function has(name)
+        for _, id in ipairs(sim.world.kis) do if sim.res.key_items[id].en == name then return true end end
+    end
+    replies(sim, npc, {menu = 278, on_choice = function(f)
+        if (f['Option Index'] == 817 or f['Option Index'] == 833) and has('Imperial Army I.D. tag') then
+            sim.take_ki('Imperial Army I.D. tag')
+            sim.give_ki('Nyzul Isle Assault orders')
+            sim.note('world: orders for %s', f['Option Index'] == 817 and 'Nyzul Isle' or 'Neo Nyzul Isle')
+        end
+    end})
+    sim.give_ki('Imperial Army I.D. tag')
+    sim.start()
+    sim.run(5)                                                    -- both switches off: nothing
+    sim.command('toggle nyzul on')
+    sim.run(20)                                                   -- Nyzul Isle orders, the tag is taken
+    sim.command('toggle neo_nyzul on')                            -- turns Nyzul Isle off
+    sim.run(5)                                                    -- orders held: nothing
+    sim.take_ki('Nyzul Isle Assault orders')                      -- used
+    sim.move(npc, 50)
+    sim.run(40)
+    sim.move(npc, 3)
+    sim.run(20)                                                   -- no tag yet: nothing
+    sim.give_ki('Imperial Army I.D. tag')                         -- from Rytaal
+    sim.run(5)                                                    -- Neo Nyzul Isle orders
+    sim.command('toggle')
+end)
+
 add('dimmian_ki_set', function(sim)
     sim.world.zone = 'Eastern Adoulin'
     for _, n in ipairs({'Brier-proof net', 'Compass of transference', 'Magma mitigation set',

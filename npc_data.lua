@@ -71,6 +71,20 @@ return {
     {name = 'Rytaal', zones = {'Aht Urhgan Whitegate'},
      jobs = {{kind = 'ki', name = 'Imperial Army I.D. tag', toggle = 'assault', menu_id = 268, steps = {{option = 1}}}}},
 
+    -- Sorrowful Sage (Aht Urhgan Whitegate) exchanges an Imperial Army I.D. tag (from Rytaal, above) for the Nyzul
+    -- Isle Assault orders. Recorded 2026-12-11 (recordings/2026-12-11-whitegate-nyzul-isle-orders.log and
+    -- ...-neo-nyzul-isle-orders.log; NPC id 16982179, index 163): poke, menu 278, then option 817 for Nyzul Isle or
+    -- 833 for Neo Nyzul Isle (the menu's "Nyzul Isle" and "Nyzul Island Uncharted", in that order, says the player),
+    -- not automated. The tag went and key item 878 came in the next key item update. Both modes give that same key
+    -- item, so the addon cannot tell which mode held orders are for: it asks only when none are held and a tag is
+    -- (`requires`), and only one of the two switches can be on. Both start off. (The Neo log shows the choice
+    -- twice, byte for byte with the same sequence number: one packet logged twice, so it is sent once.)
+    {name = 'Sorrowful Sage', zones = {'Aht Urhgan Whitegate'},
+     jobs = {{kind = 'ki', name = 'Nyzul Isle Assault orders', label = 'Nyzul Isle orders', toggle = 'nyzul',
+              requires = 'Imperial Army I.D. tag', menu_id = 278, steps = {{option = 817}}},
+             {kind = 'ki', name = 'Nyzul Isle Assault orders', label = 'Neo Nyzul Isle orders', toggle = 'neo_nyzul',
+              requires = 'Imperial Army I.D. tag', menu_id = 278, steps = {{option = 833}}}}},
+
     -- Phantom gem key items for the high-tier battlefields (merit points). The three NPCs sell the
     -- same stock; which gems to buy comes from the player's list (//ms gem add), and the menu slot
     -- for each gem comes from gem_data.lua. Recorded at Mimble-Pimble; Trisvain worked with the same menu

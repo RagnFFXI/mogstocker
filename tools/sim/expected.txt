@@ -147,6 +147,56 @@ return {
 [  61.50]     (the addon suppressed it)
 [  62.00] out 0x05B Automated Message=false Menu ID=268 Option Index=1 Target=16982171 Target Index=155 Zone=77 _unknown1=0
 [  62.00] world: key item Imperial Army I.D. tag (60009) received
+==== sorrowful_sage_nyzul
+[   0.00] world: key item Imperial Army I.D. tag (60009) received
+[   5.00] command: //ms toggle nyzul on
+[   5.00] chat: [Mog Stocker] nyzul: on
+[   6.00] run false
+[   6.00] chat: [Mog Stocker] Requesting Nyzul Isle orders from Sorrowful Sage. Hold still for a moment.
+[   6.00] out 0x01A Category=0 Param=0 Target=16982179 Target Index=163
+[   6.50] in  0x034 Menu ID=278 NPC=16982179 Zone=77
+[   6.50]     (the addon suppressed it)
+[   7.00] out 0x05B Automated Message=false Menu ID=278 Option Index=817 Target=16982179 Target Index=163 Zone=77 _unknown1=0
+[   7.00] world: key item Imperial Army I.D. tag (60009) gone
+[   7.00] world: key item Nyzul Isle Assault orders (60010) received
+[   7.00] world: orders for Nyzul Isle
+[  25.00] command: //ms toggle neo_nyzul on
+[  25.00] chat: [Mog Stocker] neo_nyzul: on
+[  25.00] chat: [Mog Stocker] nyzul: off (only one of the two can be on)
+[  30.00] world: key item Nyzul Isle Assault orders (60010) gone
+[  30.00] world: Sorrowful Sage now 50 yalms away
+[  70.00] world: Sorrowful Sage now 3 yalms away
+[  90.00] world: key item Imperial Army I.D. tag (60009) received
+[  91.00] run false
+[  91.00] chat: [Mog Stocker] Requesting Neo Nyzul Isle orders from Sorrowful Sage. Hold still for a moment.
+[  91.00] out 0x01A Category=0 Param=0 Target=16982179 Target Index=163
+[  91.50] in  0x034 Menu ID=278 NPC=16982179 Zone=77
+[  91.50]     (the addon suppressed it)
+[  92.00] out 0x05B Automated Message=false Menu ID=278 Option Index=833 Target=16982179 Target Index=163 Zone=77 _unknown1=0
+[  92.00] world: key item Imperial Army I.D. tag (60009) gone
+[  92.00] world: key item Nyzul Isle Assault orders (60010) received
+[  92.00] world: orders for Neo Nyzul Isle
+[  95.00] command: //ms toggle
+[  95.00] chat: [Mog Stocker]   curio        off
+[  95.00] chat: [Mog Stocker]   moglophone   on
+[  95.00] chat: [Mog Stocker]   moglophone2  on
+[  95.00] chat: [Mog Stocker]   canteen      on
+[  95.00] chat: [Mog Stocker]   sinister     on
+[  95.00] chat: [Mog Stocker]   wildskeeper  on
+[  95.00] chat: [Mog Stocker]   assault      on
+[  95.00] chat: [Mog Stocker]   nyzul        off
+[  95.00] chat: [Mog Stocker]   neo_nyzul    on
+[  95.00] chat: [Mog Stocker]   gems         on
+[  95.00] chat: [Mog Stocker]   delve        on
+[  95.00] chat: [Mog Stocker]   limbus       on
+[  95.00] chat: [Mog Stocker]   deposit      on
+[  95.00] chat: [Mog Stocker]   orbs         on
+[  95.00] chat: [Mog Stocker] //ms toggle <name> on|off
+---- toggles.lua
+return {
+    ["neo_nyzul"] = true,
+    ["nyzul"] = false,
+}
 ==== dimmian_ki_set
 [   0.00] world: key item Brier-proof net (60003) received
 [   0.00] world: key item Compass of transference (60004) received
@@ -378,7 +428,7 @@ return {
 [   2.00] command: //ms check
 [   2.00] chat: [Mog Stocker] All names resolve.
 [   2.00] command: //ms selftest
-[   2.00] chat: [Mog Stocker] Self-test: 209 checks, 0 problem(s).
+[   2.00] chat: [Mog Stocker] Self-test: 217 checks, 0 problem(s).
 [   2.00] command: //ms status
 [   2.00] chat: [Mog Stocker] enabled=true paused=false recording=false range=5.5 zone=Port Jeuno
 [   2.00] command: //ms toggles
@@ -389,6 +439,8 @@ return {
 [   2.00] chat: [Mog Stocker]   sinister     on
 [   2.00] chat: [Mog Stocker]   wildskeeper  on
 [   2.00] chat: [Mog Stocker]   assault      on
+[   2.00] chat: [Mog Stocker]   nyzul        off
+[   2.00] chat: [Mog Stocker]   neo_nyzul    off
 [   2.00] chat: [Mog Stocker]   gems         on
 [   2.00] chat: [Mog Stocker]   delve        on
 [   2.00] chat: [Mog Stocker]   limbus       on
@@ -793,6 +845,8 @@ return {
 [  32.00] chat: [Mog Stocker]   sinister     on
 [  32.00] chat: [Mog Stocker]   wildskeeper  on
 [  32.00] chat: [Mog Stocker]   assault      on
+[  32.00] chat: [Mog Stocker]   nyzul        off
+[  32.00] chat: [Mog Stocker]   neo_nyzul    off
 [  32.00] chat: [Mog Stocker]   gems         on
 [  32.00] chat: [Mog Stocker]   delve        on
 [  32.00] chat: [Mog Stocker]   limbus       on
@@ -809,6 +863,8 @@ return {
 [  33.00] chat: [Mog Stocker]   sinister     on
 [  33.00] chat: [Mog Stocker]   wildskeeper  on
 [  33.00] chat: [Mog Stocker]   assault      on
+[  33.00] chat: [Mog Stocker]   nyzul        off
+[  33.00] chat: [Mog Stocker]   neo_nyzul    off
 [  33.00] chat: [Mog Stocker]   gems         off
 [  33.00] chat: [Mog Stocker]   delve        on
 [  33.00] chat: [Mog Stocker]   limbus       on
@@ -825,6 +881,8 @@ return {
 [  34.00] chat: [Mog Stocker]   sinister     on
 [  34.00] chat: [Mog Stocker]   wildskeeper  on
 [  34.00] chat: [Mog Stocker]   assault      on
+[  34.00] chat: [Mog Stocker]   nyzul        off
+[  34.00] chat: [Mog Stocker]   neo_nyzul    off
 [  34.00] chat: [Mog Stocker]   gems         on
 [  34.00] chat: [Mog Stocker]   delve        on
 [  34.00] chat: [Mog Stocker]   limbus       on
@@ -862,7 +920,7 @@ return {
 [  39.00] chat: [Mog Stocker] Mystical canteen at Incantrix (Reisenjima): 2 of 3 ready, next charge back in 1h 59m
 [  39.00] chat: [Mog Stocker] Estimates come from collections seen on this character, not read from the NPC.
 [  39.50] command: //ms selftest
-[  39.50] chat: [Mog Stocker] Self-test: 209 checks, 0 problem(s).
+[  39.50] chat: [Mog Stocker] Self-test: 217 checks, 0 problem(s).
 ---- stock.lua
 return {
 }

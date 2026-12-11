@@ -20,6 +20,7 @@ return function(ms)
                 say('Unknown key item name: ' .. job.name .. ' (run //ms check)')
             end
             return c ~= nil and c < (job.want or 1) and (not job.timer or timer_state(job.timer) > 0)
+                and (not job.requires or has_ki(job.requires) == true)   -- e.g. the I.D. tag the Nyzul orders take
         end,
         open = function(b)
             b.before = ki_count(b.job.name)
