@@ -24,7 +24,7 @@ Walk up to an NPC and the addon quietly does the shopping for you: Curio Moogle 
 | Delve planchettes | Anomaly Expert, Eastern Adoulin | Colors **you pick** (trades a Yggrete rock) | ✅ tested |
 | Sinister Reign | Malobra, Ra'Kaznar Inner Court | Macabre simulacrum | ✅ tested |
 | Assault | Rytaal, Aht Urhgan Whitegate | Imperial Army I.D. tag (whenever you hold none) | ✅ tested |
-| Nyzul Isle | Sorrowful Sage, Aht Urhgan Whitegate | Nyzul Isle Assault orders, for Nyzul Isle **or** Neo Nyzul Isle (both off until you pick one) | 🧪 recorded, not yet run by the addon |
+| Nyzul Isle | Sorrowful Sage, Aht Urhgan Whitegate | Nyzul Isle Assault orders, for Nyzul Isle **or** Neo Nyzul Isle (both off until you pick one) | ✅ Neo Nyzul Isle tested · Nyzul Isle recorded, same path |
 | Seals and orbs | Shami, Port Jeuno | Deposits your seals and crests; buys the orbs **you pick** | ✅ tested |
 | Limbus `???` | Apollyon and Temenos | Clicks the `???` once a week for the Apollyon / Temenos Code | 🧪 built, untested |
 | Unity NM objectives | Records of Eminence (no NPC) | Objectives for the Unity NMs in your zone (all 56 ids built in) | 🧪 built, untested |
