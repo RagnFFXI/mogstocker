@@ -17,8 +17,8 @@ shows how NPCs really reply, so every change still ends with the player testing 
 | State | What |
 |---|---|
 | **Tested in game, working (the baseline, commit `2747424`)** | Shami (deposit and orb purchases), Malobra (Sinister Reign), `//ms selftest` (205 checks, 0 problems), saved lists load and a toggle is kept across a reload, Dimmian (all six Wildskeeper items), Pilgrim Moogle (Moglophone and Moglophone II), Incantrix, Curio shop at Port Windurst, phantom gems, Delve trading |
-| **Refactored, identical in the stand-in, not yet run in game** | Roadmap stage 2 (`mogstocker_store.lua`), stage 3 (`job_kinds`) and stage 4 steps 1 and 2 (`state`, and the commands in `commands/*.lua`, the first subfolder this addon loads from). The in-game results above were from the baseline: on 2026-12-11 the game folder turned out to hold it, not the refactored files. The refactored install went in that day; to do: reload, `//ms selftest`, a few commands, then one real visit each of gems, Malobra, Shami |
-| **New, in the stand-in only** | `//ms chatlog on`: the addon's chat lines and the `//ms` commands typed, copied to `chat.log` with a timestamp (Windower's own error lines are not included) |
+| **Refactored, identical in the stand-in, run in game (smoke test)** | Roadmap stage 2 (`mogstocker_store.lua`), stage 3 (`job_kinds`) and stage 4 steps 1 and 2 (`state`, the commands in `commands/*.lua`). The in-game results in the row above were from the baseline: until 2026-12-11 the game folder held it, not the refactored files. On 2026-12-11, with the refactored install (read from `chat.log`): loads with no error, `//ms selftest` 205 checks, 0 problems; `status`, `gem list`, `timer`, `toggle`, `record` / `record off`, `ui` all answer; Shami bought a Microcosmic Orb (`orb` kind, option 14, which had never been recorded; the orb arrived). Still to see on the refactored code: Shami deposit, a gem visit, Malobra, Moglophone/canteen, Dimmian, Delve, Curio |
+| **New, tested in game** | `//ms chatlog on`: the addon's chat lines and the `//ms` commands typed, copied to `chat.log` with a timestamp (Windower's own error lines are not included). Worked on 2026-12-11 |
 | **Built from a recording, not yet tested** | Unity NM objectives, weekly Limbus `???` click, cooldown timers and reminders, per-approach re-check, merit check for gems, the window (both drawings) |
 | **Written, never built or run** | The nui window: `mogstocker_nui.lua` and `plugin/` (needs a 32-bit DLL built with MinGW) |
 | **Assumed, not seen** | Curio Moogle at Port San d'Oria; gem NPCs Trisvain and Raving Opossum behave like the tested ones |
@@ -36,7 +36,7 @@ replies are invented scripts: never take an id, option or name from it.
 | `npc_data.lua` menu steps | The player's `//ms record` logs. `auto` packets can carry real actions |
 | `curio_catalog.lua` (193 items) | Port Bastok shop packets in `recordings/` (Windurst was a subset with identical slots and prices) |
 | `gem_data.lua` (24 gems) | A table supplied by the player. Menu order is NOT key item id order (slots 1 and 2 are swapped). Anchors confirmed by two recorded purchases |
-| `orb_data.lua` | Four recorded Shami purchases (options 1, 6, 10, 15); other options follow the same layout but are unrecorded |
+| `orb_data.lua` | Four recorded Shami purchases (options 1, 6, 10, 15), plus option 14 (Microcosmic Orb) seen working in game; other options follow the same layout but are unrecorded |
 | `delve_data.lua` | Two recorded trades (rock 8755 gives key item 2529, rock 8756 gives 2530) |
 | `unm_data.lua` | Reference table plus 56 objective ids (817 to 924) |
 | Shami balances, merits | Fields of the NPC's menu packet (0x034 parameters), read from recordings |
@@ -70,7 +70,7 @@ reproduce each recorded transaction is roadmap stage 5 in `DEVELOPING.md`.
 
 ## 6. Good first tasks, in order
 1. ~~Run the preflight with LuaJIT~~ (done, 0 failures).
-2. ~~Roadmap stage 2: the persistence helper~~ (done; not yet run in game, see section 2).
+2. ~~Roadmap stage 2: the persistence helper~~ (done; smoke-tested in game, see section 2).
 3. Roadmap stage 5: the recordings replay check.
-4. ~~Roadmap stage 3~~ (done; not yet run in game), then stage 4, with an in-game smoke test after it.
+4. ~~Roadmap stage 3~~ (done; smoke-tested in game, one Shami orb visit), then stage 4, with an in-game smoke test after it.
 5. Build the nui DLL if the player wants the game-style window.
