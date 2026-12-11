@@ -9,20 +9,24 @@ Mog Stocker is a Windower 4 addon for Final Fantasy XI (author RagnAsura). When 
 NPCs it "pokes" them and replays recorded menu choices to fetch key items, supplies and objectives automatically
 (Curio shop, Odyssey and Omen key items, Wildskeeper items, phantom gems, Delve planchettes, Shami seals and orbs,
 Unity NM objectives, weekly Limbus codes). A clickable window (`//ms ui`) switches things on and off.
-Nothing can be run outside the game, so every change ends with the player testing it in game.
+Outside the game, `tools/sim/` runs the addon against a scripted stand-in (see `DEVELOPING.md`), but only the game
+shows how NPCs really reply, so every change still ends with the player testing it in game.
 
 ## 2. How sure are we of each part
 
 | State | What |
 |---|---|
 | **Tested in game, working** | Saved lists through `mogstocker_store.lua` (roadmap stage 2: load, and a toggle kept across a reload), Dimmian (all six Wildskeeper items), Pilgrim Moogle (Moglophone and Moglophone II), Incantrix, Curio shop at Port Windurst, phantom gems, Delve trading |
+| **Refactored, identical in the stand-in, loads in game** | Roadmap stage 3: job kinds as one table (`job_kinds`). In game: loads, `//ms selftest` 205 checks, 0 problems. Still to see: one visit of each kind you can reach |
 | **Built from a recording, not yet tested** | Malobra (Sinister Reign), Shami (deposit and orbs), Unity NM objectives, weekly Limbus `???` click, cooldown timers and reminders, per-approach re-check, merit check for gems, the window (both drawings), `//ms selftest` |
 | **Written, never built or run** | The nui window: `mogstocker_nui.lua` and `plugin/` (needs a 32-bit DLL built with MinGW) |
 | **Assumed, not seen** | Curio Moogle at Port San d'Oria; gem NPCs Trisvain and Raving Opossum behave like the tested ones |
 | **Unknown** | See section 4 |
 
 `tools/preflight.py` checks structure and limits; with LuaJIT installed (it is on the development machine) it also
-compiles every file and runs `tools/store_test.lua`. The save/load helper is the only Lua executed outside the game.
+compiles every file, runs `tools/store_test.lua`, and runs the whole addon through 17 scripted NPC visits in
+`tools/sim/`, comparing every packet and chat line with `tools/sim/expected.txt`. The stand-in's resources and NPC
+replies are invented scripts: never take an id, option or name from it.
 
 ## 3. Where the data came from (so it can be checked, not guessed)
 
@@ -54,7 +58,8 @@ reproduce each recorded transaction is roadmap stage 5 in `DEVELOPING.md`.
 | Auto-spawning Unity NMs | Parked, separate project |
 | Geas Fete | Not started |
 | nui DLL | Build (MSYS2 MinGW 32-bit, see `plugin/README.md`) and test; treat the third-party library as unaudited native code |
-| Refactor | Roadmap stages 2 to 5 in `DEVELOPING.md` |
+| Refactor | Roadmap stages 4 and 5 in `DEVELOPING.md` |
+| Shami, seen in the stand-in | A deposit's follow-up runs while the next orb visit is already under way: "Deposit done." lands mid-visit, and it clears the balances just read and every Shami retry wait, so an orb that failed is tried again at once. Harmless so far; worth a look |
 
 ## 5. Working with the player
 - Prefers visual, scannable explanations: tables, diagrams, short sections. Say plainly what was and was not tested.
@@ -66,5 +71,5 @@ reproduce each recorded transaction is roadmap stage 5 in `DEVELOPING.md`.
 1. ~~Run the preflight with LuaJIT~~ (done, 0 failures).
 2. ~~Roadmap stage 2: the persistence helper~~ (done, tested in game).
 3. Roadmap stage 5: the recordings replay check.
-4. Roadmap stages 3 then 4, one at a time, with an in-game smoke test between each.
+4. ~~Roadmap stage 3~~ (done; loads in game, visits still to confirm), then stage 4, with an in-game smoke test after it.
 5. Build the nui DLL if the player wants the game-style window.

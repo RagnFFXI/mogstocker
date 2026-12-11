@@ -15,7 +15,8 @@ run before and after a change.
 | `mogstocker_rows.lua` | What the window shows (rows), independent of drawing | A new window row |
 | `mogstocker_ui.lua` | Window drawn with Windower `texts` (the fallback) | Drawing, mouse, drag, resize |
 | `mogstocker_nui.lua` + `plugin/` | Window drawn with the nui library (needs a built DLL) | Same, for the game-style look |
-| `tools/preflight.py` | Static checks, run before every change is used; with LuaJIT it also compiles every file and runs `tools/store_test.lua` | A new kind of mistake needs catching |
+| `tools/preflight.py` | Static checks, run before every change is used; with LuaJIT it also compiles every file, runs `tools/store_test.lua` and the game stand-in |
+| `tools/sim/` | A stand-in for Windower and the game: runs the real addon through scripted NPC visits and compares every packet and chat line with `expected.txt` | A new kind of job or NPC wants a scenario; a deliberate behaviour change (`--update-sim`) | A new kind of mistake needs catching |
 | `README.md` | The user guide, also published as a page | Any visible change |
 
 ## 2. How one pass through the code goes
@@ -38,7 +39,7 @@ run before and after a change.
 | Rule | Why |
 |---|---|
 | A function may refer to at most **60 outer variables** | The single command handler passed it and the addon would not load. Commands are in small groups for this reason |
-| A chunk may have at most **200 locals** | The main file is at ~137. Past ~150, split a module |
+| A chunk may have at most **200 locals** | The main file is at ~143. Past ~150, split a module |
 | A `local function` must be **defined above the first function that calls it** | Otherwise the name is a nil global and the line fails only when it runs (this happened with `orb_jobs`). For genuine cycles use a forward declaration: `local f` above, `f = function() ... end` below |
 | Never write to a global by accident | Use `local`; the preflight flags names that are never defined |
 | The window is optional | It loads inside `pcall`; a window bug must not stop the automation |
@@ -58,26 +59,34 @@ run before and after a change.
 With a Lua compiler installed (LuaJIT is what Windower embeds) the preflight also compiles every file, which
 catches syntax errors that the other checks cannot. `CLAUDE.md` holds the same rules in the short form Claude Code reads.
 
-What none of this can do: run the addon. The preflight finds the mistakes that have actually happened; the self-test and a
-quick click-through find the rest. Do the click-through after every change that touches the window.
+With LuaJIT the preflight also runs the addon itself through `tools/sim/`: scripted visits to every kind of NPC (one
+scenario each for key items, timers, Moglophone II copies, a wrong menu, gems, Delve, Shami deposits and orbs, the Curio
+shop, Limbus, and a set of commands). It compares the transcript, every packet sent and chat line written, with
+`tools/sim/expected.txt`. A difference fails the preflight and shows the lines. If the change of behaviour is meant,
+read the difference, then accept it with `python tools/preflight.py --update-sim` and commit the new `expected.txt`.
+
+What the stand-in cannot do: say how the game replies. The NPC replies are scripts modelled on the recordings, and the
+resources (item and key item ids and names) are invented, so it proves the addon reacts the same way to the same
+replies, nothing more. It is the safety net for refactoring; the in-game test is still the test. It also never draws
+the window: do the click-through after every change that touches it.
 
 ## 5. Adding things
 
 | To add | Touch these places |
 |---|---|
 | An NPC that only needs recorded menu choices | `npc_data.lua` (entry, job with `steps`, `toggle`) → `mogstocker_rows.lua` (a `toggle_row`) → README table |
-| A new kind of job | `job_needed`, `begin`, the end of `run_steps`, `expand_jobs` if its list is chosen by the player, `unrecorded_jobs`, a window row, README (roadmap stage 3 shrinks this list) |
+| A new kind of job | One entry in `job_kinds` in `mogstocker.lua` (the comment above it lists the fields: `needed`, `open`, `menu`, `after`, `expand`, `recorded`, `start`) → a window row → a scenario in `tools/sim/scenarios.lua` → README. `//ms check` and `//ms selftest` still name kinds; add the new one there if it has names to check |
 | A command | A branch in one of the groups in `command_groups` → README command table |
 | A saved list | Three lines next to the others in `mogstocker.lua` (`_path`, `store.load`, `save_` calling `store.save`) → window row → command |
 | A game table | A `*_data.lua` file with a header saying where the numbers came from → a check in `preflight.py` |
 
 ## 6. Roadmap: what would make the code simpler
 
-| Stage | What | Gain | Risk (no Lua to run here) |
+| Stage | What | Gain | Risk |
 |---|---|---|---|
 | 1 (done) | Preflight tool, in-game self-test, this page, command groups | Catches the mistakes that have happened | None |
 | 2 (done, tested in game) | `mogstocker_store.lua` replaces nine near-identical load/save blocks | About 120 fewer lines in the main file, one place to fix, and the only code executed outside the game | Low: same file format (keys inside a line are now sorted; the data read back is identical) |
-| 3 | A table of job kinds (`needed`, `begin`, `after`) instead of `if kind == ...` chains | A new job kind becomes one entry, not five edits | Medium: touches the core loop |
+| 3 (done, loads in game; visits still to confirm) | `job_kinds`: one table entry per kind instead of `if kind == ...` chains in five functions and the menu handler. Checked by `tools/sim/`: identical transcripts before and after | A new job kind becomes one entry | Medium: touches the core loop |
 | 4 | Split `mogstocker.lua` into modules (`core`, `scan`, `packets`, `commands/`, `jobs/`) sharing one context table | Small files, no limit worries | Medium-high: many cross-references; needs an in-game smoke test per step |
 | 5 | A replay check: read `record.log` files and assert the data tables reproduce each recorded transaction | The data is checked against the recordings it came from | Low: Python only |
 

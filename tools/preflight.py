@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Mog Stocker preflight: static checks to run before a change is delivered or loaded in the game.
 
-    python tools/preflight.py            (from the addon folder, or anywhere: it finds the folder itself)
+    python tools/preflight.py              (from the addon folder, or anywhere: it finds the folder itself)
+    python tools/preflight.py --update-sim (after a deliberate change of behaviour: accept the new transcript)
 
-It needs only Python 3. It cannot run Lua (there is no interpreter here), so it checks the things that
-have actually gone wrong, and that Lua only reports when the addon is loaded or the line runs:
+It needs only Python 3 for the static checks, which catch the things that have actually gone wrong and
+that Lua only reports when the addon is loaded or the line runs. With LuaJIT installed it also compiles
+every file, runs tools/store_test.lua, and runs the addon through the game stand-in in tools/sim/:
 
   structure  every file's blocks, braces and brackets balance (strings and comments aware)
   limits     Lua allows 60 outer variables per function and 200 locals per chunk (we hit the first)
@@ -14,6 +16,8 @@ have actually gone wrong, and that Lua only reports when the addon is loaded or 
   data       the gem table, NPC table, Unity table and Curio catalog are internally consistent
   window     every field the window code reads from the addon is handed over by the addon
   docs       every command in the code is mentioned in the README
+  sim        the addon, run through scripted NPC visits, sends the same packets and chat lines as
+             tools/sim/expected.txt (a difference is a change of behaviour: deliberate or not?)
 
 Exit code 0 = no failures (warnings are advice), 1 = at least one failure.
 """
@@ -239,7 +243,11 @@ def check_data():
     for t in sorted(ui_toggles - npc_toggles): warn(f"window: row '{t}' is not used by any job in npc_data.lua")
     kinds = set(re.findall(r"kind = '(\w+)'", npc))
     main = read('mogstocker.lua')
-    handled = set(re.findall(r"job\.kind == '(\w+)'", main)) | {'click'}
+    # the kinds are the entries of the `job_kinds = { ... }` table (indented four spaces, `name = {`)
+    m = re.search(r'^job_kinds = \{\n(.*?)^\}', main, re.S | re.M)
+    if not m:
+        fail('mogstocker.lua: no `job_kinds = {` table'); return
+    handled = set(re.findall(r'^    (\w+)\s*=\s*\{', m.group(1), re.M))
     for k in sorted(kinds - handled): fail(f"npc_data.lua: job kind '{k}' is not handled in mogstocker.lua")
 
 
@@ -297,6 +305,41 @@ def check_store():
     return True
 
 
+def check_sim(update):
+    """Run the addon through tools/sim/ and compare the transcript with tools/sim/expected.txt."""
+    path = shutil.which('luajit')
+    if not path:
+        warn('LuaJIT not found: the game stand-in (tools/sim/) was NOT run')
+        return None
+    expected_path = os.path.join(ROOT, 'tools', 'sim', 'expected.txt')
+    with tempfile.TemporaryDirectory() as tmp:
+        env = dict(os.environ, TZ='UTC')
+        r = subprocess.run([path, os.path.join(ROOT, 'tools', 'sim', 'run.lua'), ROOT,
+                            os.path.join(ROOT, 'mogstocker.lua'), tmp], capture_output=True, text=True, env=env)
+    got = r.stdout
+    if r.returncode != 0 or not got.startswith('===='):
+        fail('tools/sim/run.lua did not run: ' + (r.stderr or got).strip().splitlines()[0] if (r.stderr or got).strip()
+             else 'tools/sim/run.lua printed nothing')
+        return None
+    scenarios = got.count('\n==== ') + 1
+    if 'LUA ERROR' in got:
+        for line in got.splitlines():
+            if 'LUA ERROR' in line: fail('sim: ' + line.strip())
+    if update:
+        open(expected_path, 'w', encoding='utf-8').write(got)
+        print(f'tools/sim/expected.txt updated ({scenarios} scenarios)')
+        return scenarios
+    want = open(expected_path, encoding='utf-8').read() if os.path.exists(expected_path) else ''
+    if got != want:
+        import difflib
+        diff = [l for l in difflib.unified_diff(want.splitlines(), got.splitlines(), 'expected', 'now', n=0, lineterm='')
+                if not l.startswith(('---', '+++'))]
+        fail(f'sim: the addon behaves differently from tools/sim/expected.txt ({len(diff)} diff lines). If the '
+             'change is deliberate, check it and run `python tools/preflight.py --update-sim`')
+        for l in diff[:25]: fail('sim:   ' + l)
+    return scenarios
+
+
 # ---------------------------------------------------------------- run
 def main():
     files = lua_files()
@@ -314,11 +357,13 @@ def main():
     check_docs()
     compiler = check_syntax(files)
     store_ran = check_store()
+    sim_ran = check_sim('--update-sim' in sys.argv)
 
     print('Mog Stocker preflight')
     print('=====================')
     print(f'{len(files)} Lua files checked' + (f', compiled with {compiler}' if compiler else ''))
     if store_ran: print('save/load helper executed by tools/store_test.lua')
+    if sim_ran: print(f'addon run through {sim_ran} scripted NPC visits (tools/sim/), compared with expected.txt')
     for name, (n_locals, worst) in totals.items():
         print(f'  {name:26s} top-level locals {n_locals:3d}/{LOCAL_LIMIT}   largest function uses ~{worst:2d}/{UPVALUE_LIMIT} outer variables')
     for w in warnings: print('WARN ', w)

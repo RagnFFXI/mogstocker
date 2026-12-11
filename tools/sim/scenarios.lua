@@ -1,0 +1,263 @@
+-- Scripted visits for tools/sim/run.lua. Each scenario sets up the world (zone, one NPC, bags, key items,
+-- saved lists), scripts how the NPC replies, then lets the addon run. The replies are modelled on the
+-- recordings described in the data files, but they are scripts: see the header of sim.lua.
+
+local scenarios = {}
+local function add(name, fn) scenarios[#scenarios + 1] = {name = name, run = fn} end
+
+-- the NPC answers a poke or a trade with menu `menu` (parameters from `params`, a table or a function)
+local function replies(sim, npc, o)
+    sim.on_outgoing = function(id, f)
+        if (id == 0x01A or id == 0x036) and f['Target'] == npc.id then
+            if id == 0x036 and o.on_trade then o.on_trade(f) end
+            if id == 0x01A and o.on_poke then o.on_poke(f) end
+            local menu = (id == 0x036 and o.trade_menu) or o.menu
+            if menu then
+                coroutine.schedule(function()
+                    local params = type(o.params) == 'function' and o.params() or o.params
+                    sim.incoming(0x034, {['NPC'] = npc.id, ['Menu ID'] = menu, ['Zone'] = 77}, params)
+                end, 0.5)
+            end
+        elseif id == 0x05B and o.on_choice then o.on_choice(f)
+        elseif id == 0x083 and o.on_buy then o.on_buy(f) end
+    end
+end
+
+local function lists(files) return files end
+
+add('malobra_ki', function(sim)
+    sim.world.zone = "Ra'Kaznar Inner Court"
+    local npc = sim.add_mob({id = 17900001, index = 101, name = 'Malobra', dist = 3})
+    replies(sim, npc, {menu = 500, on_choice = function(f)
+        if f['Option Index'] == 2 and not f['Automated Message'] then sim.give_ki('Macabre simulacrum') end
+    end})
+    sim.start()
+    sim.run(40)
+end)
+
+add('pilgrim_moogle_both', function(sim)
+    sim.world.zone = 'Rabao'
+    local npc = sim.add_mob({id = 17800151, index = 151, name = '???', dist = 3})
+    replies(sim, npc, {menu = 2001, on_choice = function(f)
+        if f['Option Index'] == 4 then sim.give_ki('Moglophone') end
+        if f['Option Index'] == 268 then sim.give_ki_copy('Moglophone II') end
+    end})
+    sim.start()
+    sim.run(120)
+end)
+
+add('moglophone_on_cooldown', function(sim)
+    sim.world.zone = 'Rabao'
+    for _ = 1, 3 do sim.give_ki_copy('Moglophone II') end
+    local npc = sim.add_mob({id = 17800151, index = 151, name = '???', dist = 3})
+    replies(sim, npc, {menu = 2001})
+    sim.start()
+    sim.run(40)
+end)
+
+add('pilgrim_moogle_wrong_menu', function(sim)
+    sim.world.zone = 'Rabao'
+    for _ = 1, 3 do sim.give_ki_copy('Moglophone II') end
+    local npc = sim.add_mob({id = 17800151, index = 151, name = '???', dist = 3})
+    replies(sim, npc, {menu = 9999})
+    sim.start()
+    sim.run(40)
+end)
+
+add('incantrix_canteen', function(sim)
+    sim.world.zone = 'Reisenjima'
+    local npc = sim.add_mob({id = 17700001, index = 201, name = 'Incantrix', dist = 3})
+    replies(sim, npc, {menu = 600, params = {0, 0, 0, 0, 0, 0, 0, 7}, on_choice = function(f)
+        if f['Option Index'] == 3 then sim.give_ki('Mystical canteen') end
+    end})
+    sim.start()
+    sim.run(40)
+end)
+
+add('dimmian_ki_set', function(sim)
+    sim.world.zone = 'Eastern Adoulin'
+    for _, n in ipairs({'Brier-proof net', 'Compass of transference', 'Magma mitigation set',
+                        'Resurrection retardant axe', 'Insulator tablet'}) do sim.give_ki(n) end
+    local npc = sim.add_mob({id = 17600001, index = 301, name = 'Dimmian', dist = 3})
+    replies(sim, npc, {menu = 700, on_choice = function(f)
+        if f['Option Index'] == 14 then sim.give_ki('Anti-glaciation gear') end
+    end})
+    sim.start()
+    sim.run(40)
+end)
+
+local function gem_npc(sim, name, merits, files)
+    sim.world.zone = name == 'Trisvain' and "Northern San d'Oria" or 'Port Windurst'
+    sim.files(files or lists({['gems.lua'] = 'return {"Avatar phantom gem", "Feared One phantom gem", "Sim gem 16"}'}))
+    local gem = dofile(sim.root .. '/gem_data.lua')
+    local npc = sim.add_mob({id = 17500001, index = 401, name = name, dist = 3})
+    replies(sim, npc, {menu = 800, params = function() return {0, 0, merits} end, on_choice = function(f)
+        for _, g in pairs(gem.gems) do
+            if g.oi == f['Option Index'] and merits >= g.cost then
+                merits = merits - g.cost
+                sim.give_ki(sim.res.key_items[g.ki].en, g.ki)
+            end
+        end
+    end})
+    sim.start()
+    sim.run(60)
+end
+add('gems_buy', function(sim) gem_npc(sim, 'Mimble-Pimble', 25) end)
+add('gems_no_merits_assumed_npc', function(sim) gem_npc(sim, 'Trisvain', 5) end)
+add('gems_switched_off', function(sim)
+    gem_npc(sim, 'Mimble-Pimble', 25, {['gems.lua'] = 'return {"Avatar phantom gem"}', ['toggles.lua'] = 'return {gems = false}'})
+end)
+add('gems_unrecorded', function(sim) gem_npc(sim, 'Mimble-Pimble', 25) end)   -- run with no gem key items
+
+add('delve_trade', function(sim)
+    sim.world.zone = 'Eastern Adoulin'
+    local slots = {}
+    slots[sim.put_item('Alizarin Yggrete rock', 3)] = 'Alizarin'
+    slots[sim.put_item('Zaffre Yggrete rock', 3)] = 'Zaffre'
+    local npc = sim.add_mob({id = 17600002, index = 302, name = 'Anomaly Expert', dist = 3})
+    local last_ki = 0
+    replies(sim, npc, {trade_menu = 6003, params = function() return {0, last_ki} end, on_trade = function(f)
+        local color = slots[f['Item Index 1']]
+        sim.take_slot(f['Item Index 1'], f['Item Count 1'])
+        last_ki = sim.ki_id(color .. ' yantric planchette')
+        sim.give_ki(color .. ' yantric planchette')
+    end})
+    sim.start()
+    sim.run(60)
+end)
+
+add('shami_deposit_and_orbs', function(sim)
+    sim.world.zone = 'Port Jeuno'
+    sim.files({['orbs.lua'] = 'return {"Cloudy Orb", "Phobos Orb", "Themis Orb"}'})
+    local orb = dofile(sim.root .. '/orb_data.lua')
+    local bal = {10, 40, 15, 0, 0}
+    local store_of = {}
+    for i, name in ipairs(orb.stores) do store_of[sim.item_id(name)] = i end
+    sim.put_item("Beastmen's Seal", 50)
+    sim.put_item("Kindred's Crest", 20)
+    local npc = sim.add_mob({id = 17400001, index = 501, name = 'Shami', dist = 3})
+    replies(sim, npc, {menu = orb.menu_id, trade_menu = 321,
+        params = function() return {bal[1] + bal[2] * 65536, bal[3] + bal[4] * 65536, bal[5]} end,
+        on_trade = function(f)
+            for i = 1, f['Number of Items'] do
+                local slot = f['Item Index ' .. i]
+                local s = sim.world.bags[0][slot]
+                bal[store_of[s.id]] = bal[store_of[s.id]] + f['Item Count ' .. i]
+                sim.take_slot(slot, f['Item Count ' .. i])
+            end
+            sim.note('world: Shami balances %s', table.concat(bal, ','))
+        end,
+        on_choice = function(f)
+            for _, o in ipairs(orb.orbs) do
+                if o.option == f['Option Index'] and bal[o.store] >= o.cost then
+                    bal[o.store] = bal[o.store] - o.cost
+                    sim.put_item(o.name, 1)
+                    sim.note('world: %s handed over', o.name)
+                end
+            end
+        end})
+    sim.start()
+    sim.run(90)
+end)
+
+-- ten single seals (two trades of up to 8), a balance exactly at the cost, one short, one that never arrives
+add('shami_edges', function(sim)
+    sim.world.zone = 'Port Jeuno'
+    sim.files({['orbs.lua'] = 'return {"Cloudy Orb", "Atropos Orb", "Microcosmic Orb"}'})
+    local orb = dofile(sim.root .. '/orb_data.lua')
+    local bal = {10, 29, 0, 0, 50}
+    local store_of = {}
+    for i, name in ipairs(orb.stores) do store_of[sim.item_id(name)] = i end
+    for _ = 1, 10 do sim.put_item("Beastmen's Seal", 1) end
+    local npc = sim.add_mob({id = 17400001, index = 501, name = 'Shami', dist = 3})
+    replies(sim, npc, {menu = orb.menu_id, trade_menu = 321,
+        params = function() return {bal[1] + bal[2] * 65536, bal[3] + bal[4] * 65536, bal[5]} end,
+        on_trade = function(f)
+            for i = 1, f['Number of Items'] do
+                local slot = f['Item Index ' .. i]
+                local s = sim.world.bags[0][slot]
+                bal[store_of[s.id]] = bal[store_of[s.id]] + f['Item Count ' .. i]
+                sim.take_slot(slot, f['Item Count ' .. i])
+            end
+            sim.note('world: Shami balances %s', table.concat(bal, ','))
+        end,
+        on_choice = function(f)
+            for _, o in ipairs(orb.orbs) do
+                if o.option == f['Option Index'] and o.name ~= 'Microcosmic Orb' and bal[o.store] >= o.cost then
+                    bal[o.store] = bal[o.store] - o.cost
+                    sim.put_item(o.name, 1)
+                    sim.note('world: %s handed over', o.name)
+                end
+            end
+        end})
+    sim.start()
+    sim.run(90)
+end)
+
+add('curio_shop_bags_full', function(sim)
+    sim.world.zone = 'Port Bastok'
+    sim.world.gil = 100000
+    sim.files({['toggles.lua'] = 'return {curio = true}',
+               ['stock.lua'] = 'return {["Sim item 4112"] = {stacks = 1}, ["No such item"] = {stacks = 1}}'})
+    for _ = 1, 80 do sim.put_item('Sim item 4116', 12) end
+    sim.add_mob({id = 17300001, index = 601, name = 'Curio Vendor Moogle', dist = 3})
+    sim.start()
+    sim.run(10)
+    sim.command('resume')
+    sim.run(3)
+end)
+
+add('curio_shop', function(sim)
+    sim.world.zone = 'Port Bastok'
+    sim.world.gil = 100000
+    local cat = dofile(sim.root .. '/curio_catalog.lua')
+    local opt2
+    for id, c in pairs(cat) do if c.option == 2 and (not opt2 or id < opt2) then opt2 = id end end
+    sim.files({['toggles.lua'] = 'return {curio = true}',
+               ['stock.lua'] = ('return {["Sim item 4112"] = {enabled = true, stacks = 1}, ["Sim item %d"] = {stacks = 2}}')
+                   :format(opt2)})
+    local npc = sim.add_mob({id = 17300001, index = 601, name = 'Curio Vendor Moogle', dist = 3})
+    local live = {}
+    replies(sim, npc, {menu = 900,
+        on_choice = function(f)
+            local fields, i = {}, 0
+            local ids = {}
+            for id, c in pairs(cat) do if c.option == f['Option Index'] then ids[#ids + 1] = id end end
+            table.sort(ids)
+            for _, id in ipairs(ids) do
+                i = i + 1
+                fields['Item ' .. i], fields['Shop Slot ' .. i], fields['Price ' .. i] = id, cat[id].slot + 512, cat[id].price
+                live[cat[id].slot] = id
+            end
+            coroutine.schedule(function() sim.incoming(0x03C, fields) end, 0.4)
+        end,
+        on_buy = function(f)
+            local id = live[f['Shop Slot']]
+            sim.world.gil = sim.world.gil - cat[id].price * f['Count']
+            sim.put_item('Sim item ' .. id, f['Count'])
+        end})
+    sim.start()
+    sim.run(60)
+end)
+
+add('limbus_click', function(sim)
+    sim.world.zone = 'Apollyon'
+    local npc = sim.add_mob({id = 17200649, index = 649, name = '???', dist = 3})
+    replies(sim, npc, {on_poke = function() sim.put_item('Apollyon Code', 1) end})
+    sim.start()
+    sim.run(20)
+end)
+
+add('commands', function(sim)
+    sim.world.zone = 'Port Jeuno'
+    sim.files({['orbs.lua'] = 'return {"Cloudy Orb"}', ['gems.lua'] = 'return {"Avatar phantom gem"}'})
+    sim.put_item("Beastmen's Seal", 5)
+    sim.add_mob({id = 17400001, index = 501, name = 'Shami', dist = 30})
+    sim.start()
+    sim.run(2)
+    for _, c in ipairs({'why', 'check', 'selftest', 'status', 'toggles', 'list', 'orb list', 'gem list', 'delve list'}) do
+        sim.command(c)
+    end
+end)
+
+return scenarios

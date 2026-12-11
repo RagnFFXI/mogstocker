@@ -404,7 +404,7 @@ local function delve_jobs()
     return jobs
 end
 
--- the orbs the player chose, as jobs (defined here, before expand_jobs, which calls it)
+-- the orbs the player chose, as jobs (the orbs kind in job_kinds expands into these)
 local function orb_jobs()
     local jobs = {}
     for _, name in ipairs(orbs) do
@@ -418,15 +418,18 @@ local function orb_jobs()
     return jobs
 end
 
+-- Everything that differs between kinds of job lives in `job_kinds`, filled in further down (see "job
+-- kinds", just above begin()). Declared here because the functions below look it up.
+local job_kinds
+local function kind_of(job) return job_kinds[job.kind] or {} end
+
+-- an NPC entry's jobs, with each list kind (gems, delve, orbs) replaced by one job per item the player chose
 local function expand_jobs(entry)
     local jobs = {}
     for _, job in ipairs(entry.jobs) do
-        if job.kind == 'gems' then
-            for _, g in ipairs(gem_jobs()) do g.toggle = job.toggle; jobs[#jobs + 1] = g end
-        elseif job.kind == 'delve' then
-            for _, d in ipairs(delve_jobs()) do d.toggle = job.toggle; jobs[#jobs + 1] = d end
-        elseif job.kind == 'orbs' then
-            for _, o in ipairs(orb_jobs()) do o.toggle = job.toggle; jobs[#jobs + 1] = o end
+        local expand = kind_of(job).expand
+        if expand then
+            for _, j in ipairs(expand(job)) do j.toggle = job.toggle; jobs[#jobs + 1] = j end
         else
             jobs[#jobs + 1] = job
         end
@@ -466,20 +469,12 @@ end
 -- job logic
 ----------------------------------------------------------------------
 -- labels of the jobs at this NPC that still have nothing recorded to replay
+local function has_steps(_, job) return job.steps ~= nil and #job.steps > 0 end
+
 local function unrecorded_jobs(entry)
     local list = {}
     for _, job in ipairs(entry.jobs) do
-        local missing
-        if job.kind == 'shop' then
-            missing = not entry.catalog
-        elseif job.kind == 'gems' then
-            missing = next(gem_slots()) == nil
-        elseif job.kind == 'delve' or job.kind == 'orbs' then
-            missing = false
-        else
-            missing = not (job.steps and #job.steps > 0)
-        end
-        if missing then list[#list + 1] = job_label(job) end
+        if not (kind_of(job).recorded or has_steps)(entry, job) then list[#list + 1] = job_label(job) end
     end
     return list
 end
@@ -668,45 +663,9 @@ end
 
 
 local function job_needed(entry, job)
-    if job.kind == 'ki' then
-        local c = ki_count(job.name)
-        if c == nil and not warned[job.name] then
-            warned[job.name] = true
-            say('Unknown key item name: ' .. job.name .. ' (run //ms check)')
-        end
-        return c ~= nil and c < (job.want or 1) and (not job.timer or timer_state(job.timer) > 0)
-    elseif job.kind == 'ki_set' then
-        for _, n in ipairs(job.names) do
-            local h = has_ki(n)
-            if h == nil and not warned[n] then
-                warned[n] = true
-                say('Unknown key item name: ' .. n .. ' (run //ms check)')
-            end
-            if h == false then return true end
-        end
-        return false
-    elseif job.kind == 'trade' then
-        local h = has_ki(job.gives)
-        local slot = find_item(job.item)
-        return h == false and slot ~= nil
-    end
-    if job.kind == 'shop' then
-        return #plan_order(entry).items > 0
-    end
-    if job.kind == 'seal_deposit' then
-        return #deposit_stacks() > 0
-    end
-    if job.kind == 'orb' then
-        local id = item_id(job.name)
-        if not id then
-            if not warned[job.name] then warned[job.name] = true; say('Unknown orb name: ' .. job.name) end
-            return false
-        end
-        if held_count(id) > 0 then return false end          -- orbs are Rare/Ex: one at a time
-        local bal = seal_balances[char_name()]
-        return not bal or bal[job.orb.store] >= job.orb.cost  -- balances are learned at the first visit
-    end
-    return false
+    local needed = kind_of(job).needed
+    if not needed then return false end
+    return needed(entry, job)
 end
 
 local function finish(b)
@@ -727,62 +686,9 @@ local function run_steps()
         last_try[b.key] = os.time() + 3600  -- do not nag
         send_choice(0, 16384)  -- nothing recorded: close the menu (values confirmed by record.log)
     end
-    local job, key, before, dep_n = b.job, b.key, b.before, b.deposit_n
     finish(b)
-    -- multi-copy jobs (e.g. Moglophone II, want = 3): if that purchase added a copy and we
-    -- are still short, clear the retry timer so the next tick buys another. No progress
-    -- (out of segments, say) leaves the normal retry delay in place.
-    if job.want and before and steps and #steps > 0 then
-        coroutine.sleep(1.5)
-        local now = ki_count(job.name)
-        if now and now > before and now < job.want then last_try[key] = 0 end
-    end
-    -- A timed key item: the NPC answers a moment before the key item list updates, so wait for it (up to
-    -- ~8 s) instead of judging after a fixed pause. Arrived: start its timer. Not arrived: it is probably
-    -- still on cooldown, so wait an hour.
-    if job.timer and before and steps and #steps > 0 then
-        local got = false
-        for _ = 1, 16 do
-            coroutine.sleep(0.5)
-            local now = ki_count(job.name)
-            if now and now > before then got = true; break end
-        end
-        if got then
-            for _, d in ipairs(timer_defs()) do
-                if d.key == job.timer.key then
-                    if not recent_take(d) then record_take(d) end
-                    timer_seen[(char_name() or '') .. ':' .. d.key] = ki_count(job.name)
-                end
-            end
-        else
-            local rec = timer_rec(job.timer.key, true)
-            rec.backoff = os.time() + 3600
-            save_timers()
-            say(('%s was not received, so it is probably still on cooldown. Trying again in an hour. '
-                .. 'If you know the time left: //ms timer set %s <hours>'):format(job.name, job.timer.key))
-        end
-    end
-    if job.kind == 'seal_deposit' and dep_n then
-        coroutine.sleep(2)
-        local left = #deposit_stacks()
-        seal_balances[char_name()] = nil   -- the stored balances changed: re-read them at the next visit
-        for k in pairs(last_try) do
-            if k:find('^Shami:') and k ~= key then last_try[k] = nil end
-        end
-        if left > 0 and left < dep_n then last_try[key] = 0 end   -- more stacks waiting: go again
-        say(left < dep_n and 'Deposit done.' or 'The deposit does not seem to have gone through.')
-    end
-    if job.kind == 'orb' and steps and #steps > 0 then
-        coroutine.sleep(2)
-        local id = item_id(job.name)
-        if id and held_count(id) > 0 then
-            local bal = seal_balances[char_name()]
-            if bal then bal[job.orb.store] = bal[job.orb.store] - job.orb.cost end
-            say('Bought ' .. job.name .. '.')
-        else
-            say(job.name .. ' did not arrive. Try //ms why, or record it with //ms record.')
-        end
-    end
+    local after = kind_of(b.job).after
+    if after then after(b, steps ~= nil and #steps > 0) end
 end
 
 ----------------------------------------------------------------------
@@ -850,53 +756,232 @@ shop_next_group = function()
     arm_timeout(b, 'Shop did not respond.')
 end
 
+----------------------------------------------------------------------
+-- job kinds: everything that differs between kinds of job, one entry per kind.
+-- npc_data.lua gives each job a kind. The list kinds (gems, delve, orbs) stand for one job per item the
+-- player chose, of kind ki, trade or orb. Every field is optional:
+--   expand(job)          the jobs a list kind stands for
+--   recorded(entry, job) false while there is nothing recorded to replay (default: the job has steps)
+--   needed(entry, job)   true when the job should run now (default: never)
+--   start(entry, npc, job, key)  runs the whole visit itself (the Curio shop has its own flow)
+--   open(b)              starts the visit (default: say "Requesting ..." and poke the NPC)
+--   menu(b)              sees the NPC's menu first; true means it closed the menu and the visit is over
+--   after(b, replayed)   runs after the recorded steps; replayed is false if there were none to send
+-- A kind not listed here (the Limbus click) uses the defaults.
+----------------------------------------------------------------------
+local function request(b)
+    say(('Requesting %s from %s. Hold still for a moment.'):format(job_label(b.job), b.npc.name))
+    send_poke(b.npc)
+end
+
+-- close a menu we will not answer, and end the visit
+local function decline(b)
+    coroutine.schedule(function()
+        if busy == b then send_choice(0); finish(b) end
+    end, 0.3)
+end
+
+local function always() return true end
+
+job_kinds = {
+    -- a key item from the NPC's menu (also each designated phantom gem, with gem_cost)
+    ki = {
+        needed = function(_, job)
+            local c = ki_count(job.name)
+            if c == nil and not warned[job.name] then
+                warned[job.name] = true
+                say('Unknown key item name: ' .. job.name .. ' (run //ms check)')
+            end
+            return c ~= nil and c < (job.want or 1) and (not job.timer or timer_state(job.timer) > 0)
+        end,
+        open = function(b)
+            b.before = ki_count(b.job.name)
+            request(b)
+        end,
+        -- the gem NPCs' menu shows the merit points (parameter 3): do not try a gem we cannot pay for
+        menu = function(b)
+            local job, merits = b.job, b.menu.params[3]
+            if not job.gem_cost or merits >= job.gem_cost then return false end
+            say(('Not enough merit points for %s (have %d, need %d).'):format(job.name, merits, job.gem_cost))
+            decline(b)
+            return true
+        end,
+        after = function(b, replayed)
+            local job, key, before = b.job, b.key, b.before
+            if not (before and replayed) then return end
+            -- multi-copy jobs (e.g. Moglophone II, want = 3): if that purchase added a copy and we
+            -- are still short, clear the retry timer so the next tick buys another. No progress
+            -- (out of segments, say) leaves the normal retry delay in place.
+            if job.want then
+                coroutine.sleep(1.5)
+                local now = ki_count(job.name)
+                if now and now > before and now < job.want then last_try[key] = 0 end
+            end
+            -- A timed key item: the NPC answers a moment before the key item list updates, so wait for it (up to
+            -- ~8 s) instead of judging after a fixed pause. Arrived: start its timer. Not arrived: it is probably
+            -- still on cooldown, so wait an hour.
+            if job.timer then
+                local got = false
+                for _ = 1, 16 do
+                    coroutine.sleep(0.5)
+                    local now = ki_count(job.name)
+                    if now and now > before then got = true; break end
+                end
+                if got then
+                    for _, d in ipairs(timer_defs()) do
+                        if d.key == job.timer.key then
+                            if not recent_take(d) then record_take(d) end
+                            timer_seen[(char_name() or '') .. ':' .. d.key] = ki_count(job.name)
+                        end
+                    end
+                else
+                    local rec = timer_rec(job.timer.key, true)
+                    rec.backoff = os.time() + 3600
+                    save_timers()
+                    say(('%s was not received, so it is probably still on cooldown. Trying again in an hour. '
+                        .. 'If you know the time left: //ms timer set %s <hours>'):format(job.name, job.timer.key))
+                end
+            end
+        end,
+    },
+
+    -- several key items from one menu choice: runs when any one of `names` is missing
+    ki_set = {
+        needed = function(_, job)
+            for _, n in ipairs(job.names) do
+                local h = has_ki(n)
+                if h == nil and not warned[n] then
+                    warned[n] = true
+                    say('Unknown key item name: ' .. n .. ' (run //ms check)')
+                end
+                if h == false then return true end
+            end
+            return false
+        end,
+    },
+
+    -- trade `item` to the NPC for key item `gives` (each designated Delve color)
+    trade = {
+        needed = function(_, job)
+            local h = has_ki(job.gives)
+            local slot = find_item(job.item)
+            return h == false and slot ~= nil
+        end,
+        open = function(b)
+            local slot, count = find_item(b.job.item)
+            say(('Trading %s to %s. Hold still for a moment.'):format(b.job.item, b.npc.name))
+            send_trade(b.npc, slot, math.min(b.job.count or 1, count))
+        end,
+    },
+
+    -- the Curio shop: buys the stock list, one menu category at a time (see "shop flow")
+    shop = {
+        recorded = function(entry) return entry.catalog ~= nil end,
+        needed = function(entry) return #plan_order(entry).items > 0 end,
+        start = function(entry, npc, job, key)
+            local plan = plan_order(entry)
+            for _, s in ipairs(plan.skipped) do say('Skipped: ' .. s) end
+            if plan.blocked then
+                paused = true
+                say(('Order cancelled: needs %d free slot(s), only %d free. Make space, then //ms resume.')
+                    :format(plan.slots, plan.free))
+                return
+            end
+            local groups, by, parts = {}, {}, {}
+            for _, it in ipairs(plan.items) do
+                local g = by[it.option]
+                if not g then
+                    g = {option = it.option, items = {}}
+                    by[it.option] = g
+                    groups[#groups + 1] = g
+                end
+                g.items[#g.items + 1] = it
+                parts[#parts + 1] = ('%dx %s'):format(it.qty, it.name)
+            end
+            table.sort(groups, function(a, b) return a.option < b.option end)
+            say(('Buying %s for about %d gil. Hold still for a moment.')
+                :format(table.concat(parts, ', '), plan.gil))
+            windower.ffxi.run(false)
+            busy = {npc = npc, job = job, entry = entry, key = key, shop = true, groups = groups, token = 0}
+            shop_next_group()
+        end,
+    },
+
+    -- Shami: hand over every stack of seals and crests in one trade
+    seal_deposit = {
+        needed = function() return #deposit_stacks() > 0 end,
+        open = function(b)
+            local stacks = deposit_stacks()
+            b.deposit_n = #stacks
+            say(('Depositing %d stack(s) of seals and crests with %s. Hold still for a moment.'):format(#stacks, b.npc.name))
+            send_trade_multi(b.npc, stacks)
+        end,
+        after = function(b)
+            local key, dep_n = b.key, b.deposit_n
+            if not dep_n then return end
+            coroutine.sleep(2)
+            local left = #deposit_stacks()
+            seal_balances[char_name()] = nil   -- the stored balances changed: re-read them at the next visit
+            for k in pairs(last_try) do
+                if k:find('^Shami:') and k ~= key then last_try[k] = nil end
+            end
+            if left > 0 and left < dep_n then last_try[key] = 0 end   -- more stacks waiting: go again
+            say(left < dep_n and 'Deposit done.' or 'The deposit does not seem to have gone through.')
+        end,
+    },
+
+    -- one designated orb from Shami, paid from the stored balances
+    orb = {
+        needed = function(_, job)
+            local id = item_id(job.name)
+            if not id then
+                if not warned[job.name] then warned[job.name] = true; say('Unknown orb name: ' .. job.name) end
+                return false
+            end
+            if held_count(id) > 0 then return false end          -- orbs are Rare/Ex: one at a time
+            local bal = seal_balances[char_name()]
+            return not bal or bal[job.orb.store] >= job.orb.cost  -- balances are learned at the first visit
+        end,
+        -- Shami's menu carries the stored balances: read them, and do not try what we cannot pay
+        menu = function(b)
+            local o = b.job.orb
+            local bal = decode_seals(b.menu.params)
+            seal_balances[char_name()] = bal
+            if bal[o.store] >= o.cost then return false end
+            say(('Not enough stored %ss for %s (have %d, need %d).'):format(
+                orb_data.stores[o.store], o.name, bal[o.store], o.cost))
+            decline(b)
+            return true
+        end,
+        after = function(b, replayed)
+            if not replayed then return end
+            local job = b.job
+            coroutine.sleep(2)
+            local id = item_id(job.name)
+            if id and held_count(id) > 0 then
+                local bal = seal_balances[char_name()]
+                if bal then bal[job.orb.store] = bal[job.orb.store] - job.orb.cost end
+                say('Bought ' .. job.name .. '.')
+            else
+                say(job.name .. ' did not arrive. Try //ms why, or record it with //ms record.')
+            end
+        end,
+    },
+
+    -- the list kinds: one job per item on the player's list
+    gems  = {expand = gem_jobs,   recorded = function() return next(gem_slots()) ~= nil end},
+    delve = {expand = delve_jobs, recorded = always},
+    orbs  = {expand = orb_jobs,   recorded = always},
+}
+
 local function begin(entry, npc, job, key)
     last_try[key] = os.time()
-    if job.kind == 'shop' then
-        local plan = plan_order(entry)
-        for _, s in ipairs(plan.skipped) do say('Skipped: ' .. s) end
-        if plan.blocked then
-            paused = true
-            say(('Order cancelled: needs %d free slot(s), only %d free. Make space, then //ms resume.')
-                :format(plan.slots, plan.free))
-            return
-        end
-        local groups, by, parts = {}, {}, {}
-        for _, it in ipairs(plan.items) do
-            local g = by[it.option]
-            if not g then
-                g = {option = it.option, items = {}}
-                by[it.option] = g
-                groups[#groups + 1] = g
-            end
-            g.items[#g.items + 1] = it
-            parts[#parts + 1] = ('%dx %s'):format(it.qty, it.name)
-        end
-        table.sort(groups, function(a, b) return a.option < b.option end)
-        say(('Buying %s for about %d gil. Hold still for a moment.')
-            :format(table.concat(parts, ', '), plan.gil))
-        windower.ffxi.run(false)
-        busy = {npc = npc, job = job, entry = entry, key = key, shop = true, groups = groups, token = 0}
-        shop_next_group()
-        return
-    end
-    busy = {npc = npc, job = job, entry = entry, key = key,
-            before = (job.kind == 'ki') and ki_count(job.name) or nil}
+    local kind = kind_of(job)
+    if kind.start then return kind.start(entry, npc, job, key) end
+    busy = {npc = npc, job = job, entry = entry, key = key}
     windower.ffxi.run(false)
-    if job.kind == 'seal_deposit' then
-        local stacks = deposit_stacks()
-        busy.deposit_n = #stacks
-        say(('Depositing %d stack(s) of seals and crests with %s. Hold still for a moment.'):format(#stacks, npc.name))
-        send_trade_multi(npc, stacks)
-    elseif job.kind == 'trade' then
-        local slot, count = find_item(job.item)
-        say(('Trading %s to %s. Hold still for a moment.'):format(job.item, npc.name))
-        send_trade(npc, slot, math.min(job.count or 1, count))
-    else
-        say(('Requesting %s from %s. Hold still for a moment.'):format(job_label(job), npc.name))
-        send_poke(npc)
-    end
-    local b = busy
+    local b = busy;
+    (kind.open or request)(b)
     coroutine.schedule(function()
         if busy == b then say('Timed out waiting for ' .. npc.name); busy = nil end
     end, 15)
@@ -1119,32 +1204,9 @@ windower.register_event('incoming chunk', function(id, data, modified, injected)
                 end
                 return true
             end
-            if busy.job and busy.job.gem_cost then
-                -- the gem NPCs' menu shows the merit points (parameter 3): do not try a gem we cannot pay for
-                local b, merits = busy, busy.menu.params[3]
-                if merits < busy.job.gem_cost then
-                    say(('Not enough merit points for %s (have %d, need %d).'):format(
-                        busy.job.name, merits, busy.job.gem_cost))
-                    coroutine.schedule(function()
-                        if busy == b then send_choice(0); finish(b) end
-                    end, 0.3)
-                    return true
-                end
-            end
-            if busy.job and busy.job.kind == 'orb' then
-                -- Shami's menu carries the stored balances: read them, and do not try what we cannot pay
-                local b, o = busy, busy.job.orb
-                local bal = decode_seals(busy.menu.params)
-                seal_balances[char_name()] = bal
-                if bal[o.store] < o.cost then
-                    say(('Not enough stored %ss for %s (have %d, need %d).'):format(
-                        orb_data.stores[o.store], o.name, bal[o.store], o.cost))
-                    coroutine.schedule(function()
-                        if busy == b then send_choice(0); finish(b) end
-                    end, 0.3)
-                    return true
-                end
-            end
+            -- a kind can look at the menu first (merit points, stored seals) and close it instead
+            local menu = busy.job and kind_of(busy.job).menu
+            if menu and menu(busy) then return true end
             coroutine.schedule(busy.shop and shop_choose or run_steps, 0.3)
             return true  -- suppress the menu; we answer it ourselves
         end

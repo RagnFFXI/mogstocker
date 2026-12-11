@@ -1,0 +1,373 @@
+==== malobra_ki
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Requesting Macabre simulacrum from Malobra. Hold still for a moment.
+[   1.00] out 0x01A Category=0 Param=0 Target=17900001 Target Index=101
+[   1.50] in  0x034 Menu ID=500 NPC=17900001 Zone=77
+[   1.50]     (the addon suppressed it)
+[   2.00] out 0x05B Automated Message=true Menu ID=500 Option Index=1 Target=17900001 Target Index=101 Zone=77 _unknown1=0
+[   3.00] out 0x05B Automated Message=true Menu ID=500 Option Index=2 Target=17900001 Target Index=101 Zone=77 _unknown1=0
+[   4.00] out 0x05B Automated Message=false Menu ID=500 Option Index=2 Target=17900001 Target Index=101 Zone=77 _unknown1=0
+[   4.00] world: key item Macabre simulacrum (60002) received
+==== pilgrim_moogle_both
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Requesting Moglophone from ???. Hold still for a moment.
+[   1.00] out 0x01A Category=0 Param=0 Target=17800151 Target Index=151
+[   1.50] in  0x034 Menu ID=2001 NPC=17800151 Zone=77
+[   1.50]     (the addon suppressed it)
+[   2.00] out 0x05B Automated Message=true Menu ID=2001 Option Index=1 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[   2.75] out 0x05B Automated Message=false Menu ID=2001 Option Index=4 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[   2.75] world: key item Moglophone (60000) received
+[   4.00] chat: [Mog Stocker] Noted: Moglophone collected. That charge is back in 21 hours.
+[   4.00] run false
+[   4.00] chat: [Mog Stocker] Requesting Moglophone II from ???. Hold still for a moment.
+[   4.00] out 0x01A Category=0 Param=0 Target=17800151 Target Index=151
+[   4.50] in  0x034 Menu ID=2001 NPC=17800151 Zone=77
+[   4.50]     (the addon suppressed it)
+[   5.00] out 0x05B Automated Message=true Menu ID=2001 Option Index=11 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[   6.00] out 0x05B Automated Message=true Menu ID=2001 Option Index=268 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[   6.00] world: key item Moglophone II (3234) received
+[   7.50] out 0x05B Automated Message=true Menu ID=2001 Option Index=267 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[   8.25] out 0x05B Automated Message=false Menu ID=2001 Option Index=0 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[  11.00] run false
+[  11.00] chat: [Mog Stocker] Requesting Moglophone II from ???. Hold still for a moment.
+[  11.00] out 0x01A Category=0 Param=0 Target=17800151 Target Index=151
+[  11.50] in  0x034 Menu ID=2001 NPC=17800151 Zone=77
+[  11.50]     (the addon suppressed it)
+[  12.00] out 0x05B Automated Message=true Menu ID=2001 Option Index=11 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[  13.00] out 0x05B Automated Message=true Menu ID=2001 Option Index=268 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[  13.00] world: key item Moglophone II (3235) received
+[  14.50] out 0x05B Automated Message=true Menu ID=2001 Option Index=267 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[  15.25] out 0x05B Automated Message=false Menu ID=2001 Option Index=0 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[  18.00] run false
+[  18.00] chat: [Mog Stocker] Requesting Moglophone II from ???. Hold still for a moment.
+[  18.00] out 0x01A Category=0 Param=0 Target=17800151 Target Index=151
+[  18.50] in  0x034 Menu ID=2001 NPC=17800151 Zone=77
+[  18.50]     (the addon suppressed it)
+[  19.00] out 0x05B Automated Message=true Menu ID=2001 Option Index=11 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[  20.00] out 0x05B Automated Message=true Menu ID=2001 Option Index=268 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[  20.00] world: key item Moglophone II (3236) received
+[  21.50] out 0x05B Automated Message=true Menu ID=2001 Option Index=267 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[  22.25] out 0x05B Automated Message=false Menu ID=2001 Option Index=0 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+---- timers.lua
+-- per character: [name][timer key] = {taken = {unix times collected}, backoff = unix time}
+return {
+    ["Simtester"] = {
+        ["moglophone"] = {backoff = 0, taken = {1765400004}},
+    },
+}
+---- visits.log
+2025-12-10 20:53:21 ??? menu=2001 held=0 params=0 0 0 0 0 0 0 0
+==== moglophone_on_cooldown
+[   0.00] world: key item Moglophone II (3234) received
+[   0.00] world: key item Moglophone II (3235) received
+[   0.00] world: key item Moglophone II (3236) received
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Requesting Moglophone from ???. Hold still for a moment.
+[   1.00] out 0x01A Category=0 Param=0 Target=17800151 Target Index=151
+[   1.50] in  0x034 Menu ID=2001 NPC=17800151 Zone=77
+[   1.50]     (the addon suppressed it)
+[   2.00] out 0x05B Automated Message=true Menu ID=2001 Option Index=1 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[   2.75] out 0x05B Automated Message=false Menu ID=2001 Option Index=4 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[  11.50] chat: [Mog Stocker] Moglophone was not received, so it is probably still on cooldown. Trying again in an hour. If you know the time left: //ms timer set moglophone <hours>
+---- timers.lua
+-- per character: [name][timer key] = {taken = {unix times collected}, backoff = unix time}
+return {
+    ["Simtester"] = {
+        ["moglophone"] = {backoff = 1765403611, taken = {}},
+    },
+}
+---- visits.log
+2025-12-10 20:53:21 ??? menu=2001 held=0 params=0 0 0 0 0 0 0 0
+==== pilgrim_moogle_wrong_menu
+[   0.00] world: key item Moglophone II (3234) received
+[   0.00] world: key item Moglophone II (3235) received
+[   0.00] world: key item Moglophone II (3236) received
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Requesting Moglophone from ???. Hold still for a moment.
+[   1.00] out 0x01A Category=0 Param=0 Target=17800151 Target Index=151
+[   1.50] in  0x034 Menu ID=9999 NPC=17800151 Zone=77
+[   1.50]     (the addon suppressed it)
+[   2.00] out 0x05B Automated Message=false Menu ID=9999 Option Index=0 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[   4.50] out 0x01A Category=0 Param=0 Target=17800151 Target Index=151
+[   5.00] in  0x034 Menu ID=9999 NPC=17800151 Zone=77
+[   5.00]     (the addon suppressed it)
+[   5.50] out 0x05B Automated Message=false Menu ID=9999 Option Index=0 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[   8.00] out 0x01A Category=0 Param=0 Target=17800151 Target Index=151
+[   8.50] in  0x034 Menu ID=9999 NPC=17800151 Zone=77
+[   8.50]     (the addon suppressed it)
+[   9.00] out 0x05B Automated Message=false Menu ID=9999 Option Index=0 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[  11.50] out 0x01A Category=0 Param=0 Target=17800151 Target Index=151
+[  12.00] in  0x034 Menu ID=9999 NPC=17800151 Zone=77
+[  12.00] chat: [Mog Stocker] Got menu 9999 from ??? but expected 2001. Aborting.
+[  12.00]     (the addon suppressed it)
+---- visits.log
+2025-12-10 20:53:21 ??? menu=9999 held=0 params=0 0 0 0 0 0 0 0
+2025-12-10 20:53:25 ??? menu=9999 held=0 params=0 0 0 0 0 0 0 0
+2025-12-10 20:53:28 ??? menu=9999 held=0 params=0 0 0 0 0 0 0 0
+2025-12-10 20:53:32 ??? menu=9999 held=0 params=0 0 0 0 0 0 0 0
+==== incantrix_canteen
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Requesting Mystical canteen from Incantrix. Hold still for a moment.
+[   1.00] out 0x01A Category=0 Param=0 Target=17700001 Target Index=201
+[   1.50] in  0x034 Menu ID=600 NPC=17700001 Zone=77 params=0,0,0,0,0,0,0,7
+[   1.50]     (the addon suppressed it)
+[   2.00] out 0x05B Automated Message=true Menu ID=600 Option Index=2 Target=17700001 Target Index=201 Zone=77 _unknown1=0
+[   2.75] out 0x05B Automated Message=false Menu ID=600 Option Index=3 Target=17700001 Target Index=201 Zone=77 _unknown1=0
+[   2.75] world: key item Mystical canteen (60001) received
+[   4.00] chat: [Mog Stocker] Noted: Mystical canteen collected. That charge is back in 21 hours.
+---- timers.lua
+-- per character: [name][timer key] = {taken = {unix times collected}, backoff = unix time}
+return {
+    ["Simtester"] = {
+        ["canteen"] = {backoff = 0, taken = {1765400004}},
+    },
+}
+---- visits.log
+2025-12-10 20:53:21 Incantrix menu=600 held=0 params=0 0 0 0 0 0 0 7
+==== dimmian_ki_set
+[   0.00] world: key item Brier-proof net (60003) received
+[   0.00] world: key item Compass of transference (60004) received
+[   0.00] world: key item Magma mitigation set (60005) received
+[   0.00] world: key item Resurrection retardant axe (60006) received
+[   0.00] world: key item Insulator tablet (60007) received
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Requesting Wildskeeper entry items from Dimmian. Hold still for a moment.
+[   1.00] out 0x01A Category=0 Param=0 Target=17600001 Target Index=301
+[   1.50] in  0x034 Menu ID=700 NPC=17600001 Zone=77
+[   1.50]     (the addon suppressed it)
+[   2.00] out 0x05B Automated Message=false Menu ID=700 Option Index=14 Target=17600001 Target Index=301 Zone=77 _unknown1=0
+[   2.00] world: key item Anti-glaciation gear (60008) received
+==== gems_buy
+[   1.00] chat: [Mog Stocker] Sim gem 16 is slot 16, whose menu page is not confirmed yet; skipping it.
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Requesting Avatar phantom gem from Mimble-Pimble. Hold still for a moment.
+[   1.00] out 0x01A Category=0 Param=0 Target=17500001 Target Index=401
+[   1.50] in  0x034 Menu ID=800 NPC=17500001 Zone=77 params=0,0,25
+[   1.50]     (the addon suppressed it)
+[   2.00] out 0x05B Automated Message=false Menu ID=800 Option Index=3586 Target=17500001 Target Index=401 Zone=77 _unknown1=0
+[   2.00] world: key item Avatar phantom gem (2619) received
+[   3.00] run false
+[   3.00] chat: [Mog Stocker] Requesting Feared One phantom gem from Mimble-Pimble. Hold still for a moment.
+[   3.00] out 0x01A Category=0 Param=0 Target=17500001 Target Index=401
+[   3.50] in  0x034 Menu ID=800 NPC=17500001 Zone=77 params=0,0,15
+[   3.50]     (the addon suppressed it)
+[   4.00] out 0x05B Automated Message=true Menu ID=800 Option Index=259 Target=17500001 Target Index=401 Zone=77 _unknown1=0
+[   5.00] out 0x05B Automated Message=false Menu ID=800 Option Index=4610 Target=17500001 Target Index=401 Zone=77 _unknown1=0
+[   5.00] world: key item Feared One phantom gem (2987) received
+---- gems.lua
+return {"Avatar phantom gem", "Feared One phantom gem", "Sim gem 16"}
+==== gems_no_merits_assumed_npc
+[   1.00] chat: [Mog Stocker] Sim gem 16 is slot 16, whose menu page is not confirmed yet; skipping it.
+[   1.00] chat: [Mog Stocker] Trisvain is untested here: assumed to use the same menu choices as Mimble-Pimble. If it misbehaves, run //ms record, do it by hand once, then //ms record off and share addons/mogstocker/record.log.
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Requesting Avatar phantom gem from Trisvain. Hold still for a moment.
+[   1.00] out 0x01A Category=0 Param=0 Target=17500001 Target Index=401
+[   1.50] in  0x034 Menu ID=800 NPC=17500001 Zone=77 params=0,0,5
+[   1.50] chat: [Mog Stocker] Not enough merit points for Avatar phantom gem (have 5, need 10).
+[   1.50]     (the addon suppressed it)
+[   2.00] out 0x05B Automated Message=false Menu ID=800 Option Index=0 Target=17500001 Target Index=401 Zone=77 _unknown1=0
+[   2.00] run false
+[   2.00] chat: [Mog Stocker] Requesting Feared One phantom gem from Trisvain. Hold still for a moment.
+[   2.00] out 0x01A Category=0 Param=0 Target=17500001 Target Index=401
+[   2.50] in  0x034 Menu ID=800 NPC=17500001 Zone=77 params=0,0,5
+[   2.50] chat: [Mog Stocker] Not enough merit points for Feared One phantom gem (have 5, need 10).
+[   2.50]     (the addon suppressed it)
+[   3.00] out 0x05B Automated Message=false Menu ID=800 Option Index=0 Target=17500001 Target Index=401 Zone=77 _unknown1=0
+---- gems.lua
+return {"Avatar phantom gem", "Feared One phantom gem", "Sim gem 16"}
+==== gems_switched_off
+
+---- gems.lua
+return {"Avatar phantom gem"}
+---- toggles.lua
+return {gems = false}
+==== gems_unrecorded
+[   1.00] chat: [Mog Stocker] Gem slot numbers do not match the recordings, so gem buying is off. Run //ms gem verify.
+[   1.00] chat: [Mog Stocker] Mimble-Pimble has nothing recorded yet for: gems. Run //ms record, do it by hand once, then //ms record off and share addons/mogstocker/record.log.
+---- gems.lua
+return {"Avatar phantom gem", "Feared One phantom gem", "Sim gem 16"}
+==== delve_trade
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Trading Alizarin Yggrete rock to Anomaly Expert. Hold still for a moment.
+[   1.00] out 0x036 Item Count 1=1 Item Index 1=1 Number of Items=1 Target=17600002 Target Index=302
+[   1.00] world: key item Alizarin yantric planchette (2529) received
+[   1.50] in  0x034 Menu ID=6003 NPC=17600002 Zone=77 params=0,2529
+[   1.50]     (the addon suppressed it)
+[   2.00] out 0x05B Automated Message=false Menu ID=6003 Option Index=2529 Target=17600002 Target Index=302 Zone=77 _unknown1=0
+[   3.00] run false
+[   3.00] chat: [Mog Stocker] Trading Zaffre Yggrete rock to Anomaly Expert. Hold still for a moment.
+[   3.00] out 0x036 Item Count 1=1 Item Index 1=2 Number of Items=1 Target=17600002 Target Index=302
+[   3.00] world: key item Zaffre yantric planchette (2530) received
+[   3.50] in  0x034 Menu ID=6003 NPC=17600002 Zone=77 params=0,2530
+[   3.50]     (the addon suppressed it)
+[   4.00] out 0x05B Automated Message=false Menu ID=6003 Option Index=2530 Target=17600002 Target Index=302 Zone=77 _unknown1=0
+==== shami_deposit_and_orbs
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Depositing 2 stack(s) of seals and crests with Shami. Hold still for a moment.
+[   1.00] out 0x036 Item Count 1=50 Item Count 2=20 Item Index 1=1 Item Index 2=2 Number of Items=2 Target=17400001 Target Index=501
+[   1.00] world: Shami balances 60,40,35,0,0
+[   1.50] in  0x034 Menu ID=321 NPC=17400001 Zone=77 params=2621500,35,0
+[   1.50]     (the addon suppressed it)
+[   2.00] out 0x05B Automated Message=false Menu ID=321 Option Index=0 Target=17400001 Target Index=501 Zone=77 _unknown1=0
+[   3.00] run false
+[   3.00] chat: [Mog Stocker] Requesting Cloudy Orb from Shami. Hold still for a moment.
+[   3.00] out 0x01A Category=0 Param=0 Target=17400001 Target Index=501
+[   3.50] in  0x034 Menu ID=322 NPC=17400001 Zone=77 params=2621500,35,0
+[   3.50]     (the addon suppressed it)
+[   4.00] out 0x05B Automated Message=false Menu ID=322 Option Index=1 Target=17400001 Target Index=501 Zone=77 _unknown1=0
+[   4.00] world: Cloudy Orb handed over
+[   4.75] chat: [Mog Stocker] Deposit done.
+[   5.00] run false
+[   5.00] chat: [Mog Stocker] Requesting Phobos Orb from Shami. Hold still for a moment.
+[   5.00] out 0x01A Category=0 Param=0 Target=17400001 Target Index=501
+[   5.50] in  0x034 Menu ID=322 NPC=17400001 Zone=77 params=2621480,35,0
+[   5.50]     (the addon suppressed it)
+[   6.00] out 0x05B Automated Message=false Menu ID=322 Option Index=10 Target=17400001 Target Index=501 Zone=77 _unknown1=0
+[   6.00] world: Phobos Orb handed over
+[   6.75] chat: [Mog Stocker] Bought Cloudy Orb.
+[   8.75] chat: [Mog Stocker] Bought Phobos Orb.
+---- orbs.lua
+return {"Cloudy Orb", "Phobos Orb", "Themis Orb"}
+==== shami_edges
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Depositing 8 stack(s) of seals and crests with Shami. Hold still for a moment.
+[   1.00] out 0x036 Item Count 1=1 Item Count 2=1 Item Count 3=1 Item Count 4=1 Item Count 5=1 Item Count 6=1 Item Count 7=1 Item Count 8=1 Item Index 1=1 Item Index 2=2 Item Index 3=3 Item Index 4=4 Item Index 5=5 Item Index 6=6 Item Index 7=7 Item Index 8=8 Number of Items=8 Target=17400001 Target Index=501
+[   1.00] world: Shami balances 18,29,0,0,50
+[   1.50] in  0x034 Menu ID=321 NPC=17400001 Zone=77 params=1900562,0,50
+[   1.50]     (the addon suppressed it)
+[   2.00] out 0x05B Automated Message=false Menu ID=321 Option Index=0 Target=17400001 Target Index=501 Zone=77 _unknown1=0
+[   3.00] run false
+[   3.00] chat: [Mog Stocker] Requesting Cloudy Orb from Shami. Hold still for a moment.
+[   3.00] out 0x01A Category=0 Param=0 Target=17400001 Target Index=501
+[   3.50] in  0x034 Menu ID=322 NPC=17400001 Zone=77 params=1900562,0,50
+[   3.50] chat: [Mog Stocker] Not enough stored Beastmen's Seals for Cloudy Orb (have 18, need 20).
+[   3.50]     (the addon suppressed it)
+[   4.00] out 0x05B Automated Message=false Menu ID=322 Option Index=0 Target=17400001 Target Index=501 Zone=77 _unknown1=0
+[   4.00] run false
+[   4.00] chat: [Mog Stocker] Requesting Microcosmic Orb from Shami. Hold still for a moment.
+[   4.00] out 0x01A Category=0 Param=0 Target=17400001 Target Index=501
+[   4.50] in  0x034 Menu ID=322 NPC=17400001 Zone=77 params=1900562,0,50
+[   4.50]     (the addon suppressed it)
+[   4.75] chat: [Mog Stocker] Deposit done.
+[   5.00] out 0x05B Automated Message=false Menu ID=322 Option Index=14 Target=17400001 Target Index=501 Zone=77 _unknown1=0
+[   6.00] run false
+[   6.00] chat: [Mog Stocker] Depositing 2 stack(s) of seals and crests with Shami. Hold still for a moment.
+[   6.00] out 0x036 Item Count 1=1 Item Count 2=1 Item Index 1=9 Item Index 2=10 Number of Items=2 Target=17400001 Target Index=501
+[   6.00] world: Shami balances 20,29,0,0,50
+[   6.50] in  0x034 Menu ID=321 NPC=17400001 Zone=77 params=1900564,0,50
+[   6.50]     (the addon suppressed it)
+[   7.00] out 0x05B Automated Message=false Menu ID=321 Option Index=0 Target=17400001 Target Index=501 Zone=77 _unknown1=0
+[   7.75] chat: [Mog Stocker] Microcosmic Orb did not arrive. Try //ms why, or record it with //ms record.
+[   8.00] run false
+[   8.00] chat: [Mog Stocker] Requesting Cloudy Orb from Shami. Hold still for a moment.
+[   8.00] out 0x01A Category=0 Param=0 Target=17400001 Target Index=501
+[   8.50] in  0x034 Menu ID=322 NPC=17400001 Zone=77 params=1900564,0,50
+[   8.50]     (the addon suppressed it)
+[   9.00] out 0x05B Automated Message=false Menu ID=322 Option Index=1 Target=17400001 Target Index=501 Zone=77 _unknown1=0
+[   9.00] world: Cloudy Orb handed over
+[   9.75] chat: [Mog Stocker] Deposit done.
+[  10.00] run false
+[  10.00] chat: [Mog Stocker] Requesting Atropos Orb from Shami. Hold still for a moment.
+[  10.00] out 0x01A Category=0 Param=0 Target=17400001 Target Index=501
+[  10.50] in  0x034 Menu ID=322 NPC=17400001 Zone=77 params=1900544,0,50
+[  10.50] chat: [Mog Stocker] Not enough stored Kindred's Seals for Atropos Orb (have 29, need 30).
+[  10.50]     (the addon suppressed it)
+[  11.00] out 0x05B Automated Message=false Menu ID=322 Option Index=0 Target=17400001 Target Index=501 Zone=77 _unknown1=0
+[  11.00] run false
+[  11.00] chat: [Mog Stocker] Requesting Microcosmic Orb from Shami. Hold still for a moment.
+[  11.00] out 0x01A Category=0 Param=0 Target=17400001 Target Index=501
+[  11.50] in  0x034 Menu ID=322 NPC=17400001 Zone=77 params=1900544,0,50
+[  11.50]     (the addon suppressed it)
+[  11.75] chat: [Mog Stocker] Bought Cloudy Orb.
+[  12.00] out 0x05B Automated Message=false Menu ID=322 Option Index=14 Target=17400001 Target Index=501 Zone=77 _unknown1=0
+[  14.75] chat: [Mog Stocker] Microcosmic Orb did not arrive. Try //ms why, or record it with //ms record.
+---- orbs.lua
+return {"Cloudy Orb", "Atropos Orb", "Microcosmic Orb"}
+==== curio_shop_bags_full
+[   1.00] chat: [Mog Stocker] Skipped: No such item (unknown item)
+[   1.00] chat: [Mog Stocker] Order cancelled: needs 1 free slot(s), only 0 free. Make space, then //ms resume.
+[  10.00] command: //ms resume
+[  10.00] chat: [Mog Stocker] Resumed.
+---- stock.lua
+return {["Sim item 4112"] = {stacks = 1}, ["No such item"] = {stacks = 1}}
+---- toggles.lua
+return {curio = true}
+==== curio_shop
+[   1.00] chat: [Mog Stocker] Buying 12x Sim item 4112, 24x Sim item 4219 for about 13200 gil. Hold still for a moment.
+[   1.00] run false
+[   1.00] out 0x01A Category=0 Param=0 Target=17300001 Target Index=601
+[   1.50] in  0x034 Menu ID=900 NPC=17300001 Zone=77
+[   1.50]     (the addon suppressed it)
+[   2.00] out 0x05B Automated Message=false Menu ID=900 Option Index=1 Target=17300001 Target Index=601 Zone=77 _unknown1=0
+[   2.50] in  0x03C Item 1=4112 Item 10=4145 Item 11=4148 Item 12=4149 Item 13=4150 Item 14=4151 Item 15=4153 Item 16=4154 Item 17=4155 Item 18=4156 Item 19=4164 Item 2=4116 Item 20=4165 Item 21=4166 Item 22=4172 Item 23=4173 Item 24=4174 Item 25=4175 Item 26=4213 Item 3=4120 Item 4=4124 Item 5=4128 Item 6=4132 Item 7=4136 Item 8=4140 Item 9=4144 Price 1=300 Price 10=15000 Price 11=300 Price 12=20000 Price 13=1000 Price 14=700 Price 15=1000 Price 16=1000 Price 17=3000 Price 18=500 Price 19=700 Price 2=600 Price 20=700 Price 21=250 Price 22=1000 Price 23=1500 Price 24=20000 Price 25=40000 Price 26=15000 Price 3=1200 Price 4=10350 Price 5=1250 Price 6=2000 Price 7=3000 Price 8=7000 Price 9=20000 Shop Slot 1=512 Shop Slot 10=521 Shop Slot 11=522 Shop Slot 12=523 Shop Slot 13=524 Shop Slot 14=525 Shop Slot 15=526 Shop Slot 16=527 Shop Slot 17=528 Shop Slot 18=529 Shop Slot 19=530 Shop Slot 2=513 Shop Slot 20=531 Shop Slot 21=532 Shop Slot 22=533 Shop Slot 23=534 Shop Slot 24=535 Shop Slot 25=536 Shop Slot 26=537 Shop Slot 3=514 Shop Slot 4=515 Shop Slot 5=516 Shop Slot 6=517 Shop Slot 7=518 Shop Slot 8=519 Shop Slot 9=520
+[   2.50]     (the addon suppressed it)
+[   3.50] out 0x083 Count=12 Shop Slot=0
+[   4.25] chat: [Mog Stocker] Requested 12x Sim item 4112.
+[   5.25] out 0x01A Category=0 Param=0 Target=17300001 Target Index=601
+[   5.75] in  0x034 Menu ID=900 NPC=17300001 Zone=77
+[   5.75]     (the addon suppressed it)
+[   6.25] out 0x05B Automated Message=false Menu ID=900 Option Index=2 Target=17300001 Target Index=601 Zone=77 _unknown1=0
+[   6.75] in  0x03C Item 1=4219 Item 10=4228 Item 11=4229 Item 12=5332 Item 13=5333 Item 14=5334 Item 15=5335 Item 16=5336 Item 17=5337 Item 18=5338 Item 19=5339 Item 2=4220 Item 20=5340 Item 21=5341 Item 22=5342 Item 23=5353 Item 24=5359 Item 25=5363 Item 26=5416 Item 27=5819 Item 28=5820 Item 29=5821 Item 3=4221 Item 30=5822 Item 31=5823 Item 32=5871 Item 33=5872 Item 34=5873 Item 35=5912 Item 36=5913 Item 37=5914 Item 38=5915 Item 39=6137 Item 4=4222 Item 40=6138 Item 41=6139 Item 42=6140 Item 43=6141 Item 44=6142 Item 45=6143 Item 46=6200 Item 47=6201 Item 48=6202 Item 49=6204 Item 5=4223 Item 50=6205 Item 51=6206 Item 52=6208 Item 53=6209 Item 54=6210 Item 55=6269 Item 56=6270 Item 57=6271 Item 58=6278 Item 59=6279 Item 6=4224 Item 60=6280 Item 61=6281 Item 62=6282 Item 63=6297 Item 64=6298 Item 65=6299 Item 66=6302 Item 67=6303 Item 68=6304 Item 69=6306 Item 7=4225 Item 70=6308 Item 71=6309 Item 72=6310 Item 73=6311 Item 8=4226 Item 9=4227 Price 1=400 Price 10=3500 Price 11=5580 Price 12=8800 Price 13=3150 Price 14=1200 Price 15=1250 Price 16=2400 Price 17=1500 Price 18=2100 Price 19=2100 Price 2=680 Price 20=4800 Price 21=2400 Price 22=7100 Price 23=4800 Price 24=600 Price 25=1920 Price 26=7600 Price 27=9900 Price 28=9460 Price 29=9790 Price 3=1350 Price 30=9680 Price 31=9900 Price 32=11880 Price 33=11880 Price 34=12000 Price 35=13910 Price 36=13780 Price 37=13910 Price 38=14040 Price 39=15400 Price 4=2340 Price 40=15820 Price 41=15400 Price 42=15820 Price 43=15400 Price 44=15400 Price 45=15820 Price 46=18450 Price 47=17610 Price 48=18450 Price 49=18450 Price 5=3500 Price 50=17610 Price 51=18450 Price 52=18450 Price 53=17610 Price 54=18450 Price 55=19050 Price 56=19050 Price 57=19050 Price 58=19050 Price 59=19050 Price 6=7000 Price 60=18750 Price 61=18750 Price 62=18750 Price 63=2280 Price 64=4640 Price 65=1400 Price 66=7000 Price 67=9900 Price 68=17610 Price 69=19050 Price 7=1200 Price 70=19050 Price 71=19050 Price 72=18750 Price 73=18750 Price 8=2040 Price 9=400 Shop Slot 1=512 Shop Slot 10=539 Shop Slot 11=540 Shop Slot 12=521 Shop Slot 13=518 Shop Slot 14=533 Shop Slot 15=534 Shop Slot 16=538 Shop Slot 17=535 Shop Slot 18=537 Shop Slot 19=536 Shop Slot 2=513 Shop Slot 20=560 Shop Slot 21=558 Shop Slot 22=561 Shop Slot 23=559 Shop Slot 24=556 Shop Slot 25=557 Shop Slot 26=562 Shop Slot 27=522 Shop Slot 28=541 Shop Slot 29=542 Shop Slot 3=515 Shop Slot 30=563 Shop Slot 31=564 Shop Slot 32=523 Shop Slot 33=543 Shop Slot 34=565 Shop Slot 35=524 Shop Slot 36=544 Shop Slot 37=566 Shop Slot 38=567 Shop Slot 39=525 Shop Slot 4=517 Shop Slot 40=526 Shop Slot 41=546 Shop Slot 42=547 Shop Slot 43=545 Shop Slot 44=568 Shop Slot 45=569 Shop Slot 46=529 Shop Slot 47=527 Shop Slot 48=528 Shop Slot 49=550 Shop Slot 5=519 Shop Slot 50=548 Shop Slot 51=549 Shop Slot 52=572 Shop Slot 53=570 Shop Slot 54=571 Shop Slot 55=531 Shop Slot 56=555 Shop Slot 57=575 Shop Slot 58=553 Shop Slot 59=554 Shop Slot 6=520 Shop Slot 60=530 Shop Slot 61=552 Shop Slot 62=574 Shop Slot 63=577 Shop Slot 64=578 Shop Slot 65=576 Shop Slot 66=579 Shop Slot 67=580 Shop Slot 68=581 Shop Slot 69=582 Shop Slot 7=514 Shop Slot 70=583 Shop Slot 71=584 Shop Slot 72=551 Shop Slot 73=573 Shop Slot 8=516 Shop Slot 9=532
+[   6.75]     (the addon suppressed it)
+[   7.75] out 0x083 Count=12 Shop Slot=0
+[   8.50] out 0x083 Count=12 Shop Slot=0
+[   9.25] chat: [Mog Stocker] Requested 24x Sim item 4219.
+[  10.25] chat: [Mog Stocker] Restock finished.
+---- stock.lua
+return {["Sim item 4112"] = {enabled = true, stacks = 1}, ["Sim item 4219"] = {stacks = 2}}
+---- toggles.lua
+return {curio = true}
+==== limbus_click
+[   1.00] chat: [Mog Stocker] Clicking ??? in Apollyon.
+[   1.00] out 0x01A Category=0 Param=0 Target=17200649 Target Index=649
+[   8.00] chat: [Mog Stocker] Received Apollyon Code.
+---- limbus.lua
+-- per character and zone: when the weekly code was last received, and a retry-after time
+return {
+    ["Simtester"] = {
+        ["Apollyon"] = {backoff = 0, received = 1765400008},
+    },
+}
+==== commands
+[   2.00] command: //ms why
+[   2.00] chat: [Mog Stocker] zone=Port Jeuno status=0 busy=false paused=false recording=false enabled=true
+[   2.00] chat: [Mog Stocker] Shami: found at 30.0 yalms (range 5.5)
+[   2.00] chat: [Mog Stocker]   seal_deposit: needed=true, retry wait 0s
+[   2.00] chat: [Mog Stocker]   Cloudy Orb: needed=true, retry wait 0s
+[   2.00] command: //ms check
+[   2.00] chat: [Mog Stocker] All names resolve.
+[   2.00] command: //ms selftest
+[   2.00] chat: [Mog Stocker] Self-test: 205 checks, 0 problem(s).
+[   2.00] command: //ms status
+[   2.00] chat: [Mog Stocker] enabled=true paused=false recording=false range=5.5 zone=Port Jeuno
+[   2.00] command: //ms toggles
+[   2.00] chat: [Mog Stocker]   curio        off
+[   2.00] chat: [Mog Stocker]   moglophone   on
+[   2.00] chat: [Mog Stocker]   moglophone2  on
+[   2.00] chat: [Mog Stocker]   canteen      on
+[   2.00] chat: [Mog Stocker]   sinister     on
+[   2.00] chat: [Mog Stocker]   wildskeeper  on
+[   2.00] chat: [Mog Stocker]   gems         on
+[   2.00] chat: [Mog Stocker]   delve        on
+[   2.00] chat: [Mog Stocker]   limbus       on
+[   2.00] chat: [Mog Stocker]   deposit      on
+[   2.00] chat: [Mog Stocker]   orbs         on
+[   2.00] chat: [Mog Stocker] //ms toggle <name> on|off
+[   2.00] command: //ms list
+[   2.00] chat: [Mog Stocker] Stock list is empty.
+[   2.00] command: //ms orb list
+[   2.00] chat: [Mog Stocker] 1. Cloudy Orb [missing]
+[   2.00] chat: [Mog Stocker] Stored balances are read when the NPC next opens its menu (not seen yet).
+[   2.00] command: //ms gem list
+[   2.00] chat: [Mog Stocker] 1. Avatar phantom gem [missing]
+[   2.00] command: //ms delve list
+[   2.00] chat: [Mog Stocker] 1. Alizarin planchette [missing], rocks in inventory: 0
+[   2.00] chat: [Mog Stocker] 2. Zaffre planchette [missing], rocks in inventory: 0
+[   2.00] chat: [Mog Stocker] 3. Celadon planchette [missing], rocks in inventory: 0
+[   2.00] chat: [Mog Stocker] 4. Russet planchette [missing], rocks in inventory: 0
+[   2.00] chat: [Mog Stocker] 5. Phlox planchette [missing], rocks in inventory: 0
+[   2.00] chat: [Mog Stocker] 6. Aster planchette [missing], rocks in inventory: 0
+---- gems.lua
+return {"Avatar phantom gem"}
+---- orbs.lua
+return {"Cloudy Orb"}

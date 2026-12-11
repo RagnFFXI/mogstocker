@@ -5,7 +5,10 @@ through recorded menu packets. Author: RagnAsura. Read `HANDOFF.md` first (what 
 
 ## Always
 - Run `python tools/preflight.py` after every change. It must report **0 failures**.
-- If a Lua compiler (`luajit` or `luac`) is installed, the preflight uses it for a real syntax check.
+- If a Lua compiler (`luajit` or `luac`) is installed, the preflight uses it for a real syntax check. With LuaJIT it also
+  runs the addon through `tools/sim/` and compares every packet and chat line with `tools/sim/expected.txt`. Only
+  accept a new transcript (`--update-sim`) for a change of behaviour you meant, after reading the difference.
+- Never take an id, option or name from `tools/sim/`: its resources and NPC replies are invented.
 - Keep `README.md` in step with any visible change: new commands, switches and files are flagged if undocumented.
 - Update `DEVELOPING.md` when the structure changes.
 
@@ -24,7 +27,7 @@ through recorded menu packets. Author: RagnAsura. Read `HANDOFF.md` first (what 
 ## Where things are
 `mogstocker.lua` (the addon), `npc_data.lua` (NPCs and recorded steps), `*_data.lua` and `curio_catalog.lua` (game
 tables), `mogstocker_rows.lua` (what the window shows), `mogstocker_ui.lua` and `mogstocker_nui.lua` (two ways to draw it),
-`tools/preflight.py` (checks).
+`tools/preflight.py` (checks), `tools/sim/` (the game stand-in).
 
 ## Testing in the game (the player does this)
 `//lua reload mogstocker`, then `//ms selftest`, `//ms ui`, `//ms status`. Anything Windower prints on load: send the whole line.
