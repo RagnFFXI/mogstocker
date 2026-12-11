@@ -79,3 +79,4 @@ reproduce each recorded transaction is roadmap stage 5 in `DEVELOPING.md`.
 3. Roadmap stage 5: the recordings replay check.
 4. ~~Roadmap stages 3 and 4~~ (done; each step smoke-tested in game, except stage 4 step 5 until it is run).
 5. Build the nui DLL if the player wants the game-style window.
+6. When the player has time (asked 2026-12-11): research the game's recurring event mechanics and recommend where Mog Stocker could expand next. Use BG Wiki as a lead and the player's knowledge; nothing gets built without a recording.
