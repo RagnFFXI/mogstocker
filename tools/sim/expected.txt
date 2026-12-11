@@ -374,7 +374,7 @@ return {"Cloudy Orb"}
 ==== commands_all
 [   0.00] in  0x111 RoE Quest ID 1=817 RoE Quest ID 2=4001
 [   2.00] command: //ms bogus
-[   2.00] chat: [Mog Stocker] //ms on|off|resume|now|status|why|check|ki <name>|record [off]|stock add|remove|list|gem add|remove|list|known|verify|delve add|remove|list|verify|orb add|remove|list|known|seals|verify|click on|off|toggle|ui|selftest|timer|unm here|find|check
+[   2.00] chat: [Mog Stocker] //ms on|off|resume|now|status|why|check|ki <name>|record [off]|chatlog on|off|stock add|remove|list|gem add|remove|list|known|verify|delve add|remove|list|verify|orb add|remove|list|known|seals|verify|click on|off|toggle|ui|selftest|timer|unm here|find|check
 [   2.50] command: //ms off
 [   2.50] settings saved
 [   2.50] chat: [Mog Stocker] Auto-restock off
@@ -397,239 +397,253 @@ return {"Cloudy Orb"}
 [   6.50] chat: [Mog Stocker] Recording ON (automation paused). Do the transaction by hand. Log: addons/mogstocker/record.log
 [   7.00] command: //ms record off
 [   7.00] chat: [Mog Stocker] Recording OFF Log: addons/mogstocker/record.log
-[   7.50] command: //ms stock add Sim item 4112 2
-[   7.50] chat: [Mog Stocker] Keeping 2 stack(s) of Sim item 4112.
-[   7.50] chat: [Mog Stocker] The Curio shop is switched off, so nothing is bought yet: //ms toggle curio on (or the Curio tab of //ms ui).
-[   8.00] command: //ms stock add Sim item 4116 0
-[   8.00] chat: [Mog Stocker] Usage: //ms stock add <item name> <stacks>
-[   8.50] command: //ms add "Sim item 4120" 1
-[   8.50] chat: [Mog Stocker] Keeping 1 stack(s) of Sim item 4120.
-[   8.50] chat: [Mog Stocker] The Curio shop is switched off, so nothing is bought yet: //ms toggle curio on (or the Curio tab of //ms ui).
-[   9.00] command: //ms stock list
-[   9.00] chat: [Mog Stocker] [x] Sim item 4112: 2 stack(s)
-[   9.00] chat: [Mog Stocker] [x] Sim item 4120: 1 stack(s)
-[   9.50] command: //ms list
-[   9.50] chat: [Mog Stocker] [x] Sim item 4112: 2 stack(s)
-[   9.50] chat: [Mog Stocker] [x] Sim item 4120: 1 stack(s)
-[  10.00] command: //ms stock remove Sim item 4112
-[  10.00] chat: [Mog Stocker] Removed sim item 4112
-[  10.50] command: //ms remove Sim item 4120
-[  10.50] chat: [Mog Stocker] Removed sim item 4120
-[  11.00] command: //ms stock list
-[  11.00] chat: [Mog Stocker] Stock list is empty.
-[  11.50] command: //ms gem add avatar
-[  11.50] chat: [Mog Stocker] Keeping stocked: Avatar phantom gem
-[  12.00] command: //ms gem add feared
-[  12.00] chat: [Mog Stocker] Keeping stocked: Feared One phantom gem
-[  12.50] command: //ms gem add nothing like it
-[  12.50] chat: [Mog Stocker] No known gem matches "nothing like it". //ms gem known lists them.
-[  13.00] command: //ms gem list
-[  13.00] chat: [Mog Stocker] 1. Avatar phantom gem [missing]
-[  13.00] chat: [Mog Stocker] 2. Feared One phantom gem [missing]
-[  13.50] command: //ms gem known
-[  13.50] chat: [Mog Stocker] 24 phantom gems the NPCs sell, in menu order (slot: name, merit cost):
-[  13.50] chat: [Mog Stocker] 0: Sim gem 0, 10 merits
-[  13.50] chat: [Mog Stocker] 1: Sim gem 1, 10 merits
-[  13.50] chat: [Mog Stocker] 2: Sim gem 2, 10 merits
-[  13.50] chat: [Mog Stocker] 3: Sim gem 3, 15 merits
-[  13.50] chat: [Mog Stocker] 4: Sim gem 4, 15 merits
-[  13.50] chat: [Mog Stocker] 5: Sim gem 5, 15 merits
-[  13.50] chat: [Mog Stocker] 6: Sim gem 6, 15 merits
-[  13.50] chat: [Mog Stocker] 7: Sim gem 7, 15 merits
-[  13.50] chat: [Mog Stocker] 8: Sim gem 8, 20 merits
-[  13.50] chat: [Mog Stocker] 9: Sim gem 9, 10 merits
-[  13.50] chat: [Mog Stocker] 10: Sim gem 10, 10 merits
-[  13.50] chat: [Mog Stocker] 11: Sim gem 11, 10 merits
-[  13.50] chat: [Mog Stocker] 12: Sim gem 12, 10 merits
-[  13.50] chat: [Mog Stocker] 13: Sim gem 13, 10 merits
-[  13.50] chat: [Mog Stocker] 14: Avatar phantom gem, 10 merits
-[  13.50] chat: [Mog Stocker] 15: Sim gem 15, 10 merits
-[  13.50] chat: [Mog Stocker] 16: Sim gem 16, 10 merits
-[  13.50] chat: [Mog Stocker] 17: Sim gem 17, 10 merits
-[  13.50] chat: [Mog Stocker] 18: Feared One phantom gem, 10 merits
-[  13.50] chat: [Mog Stocker] 19: Sim gem 19, 10 merits
-[  13.50] chat: [Mog Stocker] 20: Sim gem 20, 10 merits
-[  13.50] chat: [Mog Stocker] 21: Sim gem 21, 10 merits
-[  13.50] chat: [Mog Stocker] 22: Sim gem 22, 10 merits
-[  13.50] chat: [Mog Stocker] 23: Sim gem 23, 10 merits
-[  14.00] command: //ms gem verify
-[  14.00] chat: [Mog Stocker] Avatar phantom gem: table slot 14, recorded slot 14 -> OK
-[  14.00] chat: [Mog Stocker] Feared One phantom gem: table slot 18, recorded slot 18 -> OK
-[  14.00] chat: [Mog Stocker] Slots match the recordings.
-[  14.50] command: //ms gem remove avatar
-[  14.50] chat: [Mog Stocker] Removed Avatar phantom gem
-[  15.00] command: //ms gem list
-[  15.00] chat: [Mog Stocker] 1. Feared One phantom gem [missing]
-[  15.50] command: //ms delve remove aster
-[  15.50] chat: [Mog Stocker] Removed Aster
-[  16.00] command: //ms delve add aster
-[  16.00] chat: [Mog Stocker] Keeping stocked: Aster yantric planchette
-[  16.50] command: //ms delve add plaid
-[  16.50] chat: [Mog Stocker] Pick one color: Alizarin, Zaffre, Celadon, Russet, Phlox, Aster
-[  17.00] command: //ms delve list
-[  17.00] chat: [Mog Stocker] 1. Alizarin planchette [missing], rocks in inventory: 0
-[  17.00] chat: [Mog Stocker] 2. Zaffre planchette [missing], rocks in inventory: 0
-[  17.00] chat: [Mog Stocker] 3. Celadon planchette [missing], rocks in inventory: 0
-[  17.00] chat: [Mog Stocker] 4. Russet planchette [missing], rocks in inventory: 0
-[  17.00] chat: [Mog Stocker] 5. Phlox planchette [missing], rocks in inventory: 0
-[  17.00] chat: [Mog Stocker] 6. Aster planchette [missing], rocks in inventory: 0
-[  17.50] command: //ms delve verify
-[  17.50] chat: [Mog Stocker] Alizarin: rock Alizarin Yggrete rock (8755), planchette key item 2529
-[  17.50] chat: [Mog Stocker] Zaffre: rock Zaffre Yggrete rock (8756), planchette key item 2530
-[  17.50] chat: [Mog Stocker] Celadon: rock Celadon Yggrete rock (8757), planchette key item 2531
-[  17.50] chat: [Mog Stocker] Russet: rock Russet Yggrete rock (8758), planchette key item 2532
-[  17.50] chat: [Mog Stocker] Phlox: rock Phlox Yggrete rock (8759), planchette key item 2533
-[  17.50] chat: [Mog Stocker] Aster: rock Aster Yggrete rock (8760), planchette key item 2534
-[  17.50] chat: [Mog Stocker] Matches the recorded trades (rock 8755 to 2529, rock 8756 to 2530).
-[  18.00] command: //ms unm here
-[  18.00] chat: [Mog Stocker] Unity NMs here: Hugemaw Harold (lv 75, 200 accolades, Wanted 1, junctions (H-9), (J-8), (J-10), Unity Warp (G-9))
-[  18.50] command: //ms unm find harold
-[  18.50] chat: [Mog Stocker] Hugemaw Harold: East Ronfaure, 200 accolades, objective id 817
-[  19.00] command: //ms unm status
-[  19.00] chat: [Mog Stocker] mode=junction, range=30, active objectives: 2/30
-[  19.00] chat: [Mog Stocker]   Hugemaw Harold: id 817, active
-[  19.00] chat: [Mog Stocker] Ethereal Junction within range: true
-[  19.00] chat: [Mog Stocker]   nearby: Ethereal Junction (8 yalms)
-[  19.50] command: //ms unm check
-[  19.50] chat: [Mog Stocker] 56 Unity NMs; every zone name resolves.
-[  20.00] command: //ms unm set Hugemaw Harold
-[  20.00] out 0x10C RoE Quest=817
-[  20.00] chat: [Mog Stocker] Set Hugemaw Harold.
-[  20.50] command: //ms unm unset Hugemaw Harold
-[  20.50] out 0x10D RoE Quest=817
-[  20.50] chat: [Mog Stocker] Cancelled Hugemaw Harold.
-[  21.00] command: //ms unm learn Hugemaw Harold
-[  21.00] chat: [Mog Stocker] Now set the Wanted objective for Hugemaw Harold by hand in the Records of Eminence menu; I will remember its id.
-[  21.50] command: //ms unm mode zone
-[  21.50] settings saved
-[  21.50] chat: [Mog Stocker] Unity NM objectives: zone
-[  22.00] command: //ms unm mode off
-[  22.00] settings saved
-[  22.00] chat: [Mog Stocker] Unity NM objectives: off
-[  22.50] command: //ms unm mode junction
-[  22.50] settings saved
-[  22.50] chat: [Mog Stocker] Unity NM objectives: junction
-[  23.00] command: //ms unm cleanup off
-[  23.00] settings saved
-[  23.00] chat: [Mog Stocker] Objective cleanup after you zone: off
-[  23.50] command: //ms unm cleanup on
-[  23.50] settings saved
-[  23.50] chat: [Mog Stocker] Objective cleanup after you zone: on
-[  24.00] command: //ms unm
-[  24.00] chat: [Mog Stocker] //ms unm here | find <text> | learn|set|unset <name> | mode off|junction|zone | cleanup on|all|off | status | check
-[  24.50] command: //ms orb add cloudy
-[  24.50] chat: [Mog Stocker] Keeping stocked: Cloudy Orb
-[  25.00] command: //ms orb add atropos
-[  25.00] chat: [Mog Stocker] Keeping stocked: Atropos Orb
-[  25.50] command: //ms orb remove cloudy
-[  25.50] chat: [Mog Stocker] Removed Cloudy Orb
-[  26.00] command: //ms orb list
-[  26.00] chat: [Mog Stocker] 1. Atropos Orb [missing]
-[  26.00] chat: [Mog Stocker] Stored balances are read when the NPC next opens its menu (not seen yet).
-[  26.50] command: //ms orb known
-[  26.50] chat: [Mog Stocker] 1: Cloudy Orb, 20 Beastmen's Seals
-[  26.50] chat: [Mog Stocker] 2: Sky Orb, 30 Beastmen's Seals
-[  26.50] chat: [Mog Stocker] 3: Star Orb, 40 Beastmen's Seals
-[  26.50] chat: [Mog Stocker] 4: Comet Orb, 50 Beastmen's Seals
-[  26.50] chat: [Mog Stocker] 5: Moon Orb, 60 Beastmen's Seals
-[  26.50] chat: [Mog Stocker] 6: Atropos Orb, 30 Kindred's Seals
-[  26.50] chat: [Mog Stocker] 7: Clotho Orb, 30 Kindred's Seals
-[  26.50] chat: [Mog Stocker] 8: Lachesis Orb, 30 Kindred's Seals
-[  26.50] chat: [Mog Stocker] 9: Themis Orb, 99 Kindred's Seals
-[  26.50] chat: [Mog Stocker] 10: Phobos Orb, 30 Kindred's Crests
-[  26.50] chat: [Mog Stocker] 11: Deimos Orb, 50 Kindred's Crests
-[  26.50] chat: [Mog Stocker] 12: Zelos Orb, 30 High Kindred's Crests
-[  26.50] chat: [Mog Stocker] 13: Bia Orb, 50 High Kindred's Crests
-[  26.50] chat: [Mog Stocker] 14: Microcosmic Orb, 10 Sacred Kindred's Crests
-[  26.50] chat: [Mog Stocker] 15: Macrocosmic Orb, 20 Sacred Kindred's Crests
-[  27.00] command: //ms orb seals
-[  27.00] chat: [Mog Stocker] Stored balances are read when the NPC next opens its menu (not seen yet).
-[  27.50] command: //ms orb verify
-[  27.50] chat: [Mog Stocker] Beastmen's Seal: resolves
-[  27.50] chat: [Mog Stocker] Kindred's Seal: resolves
-[  27.50] chat: [Mog Stocker] Kindred's Crest: resolves
-[  27.50] chat: [Mog Stocker] High Kindred's Crest: resolves
-[  27.50] chat: [Mog Stocker] Sacred Kindred's Crest: resolves
-[  27.50] chat: [Mog Stocker] All orb names resolve.
-[  28.00] command: //ms click off
-[  28.00] chat: [Mog Stocker] Clicking the listed "???" NPCs: off
-[  28.50] command: //ms click on
-[  28.50] chat: [Mog Stocker] Clicking the listed "???" NPCs: on
-[  29.00] command: //ms toggle
-[  29.00] chat: [Mog Stocker]   curio        off
-[  29.00] chat: [Mog Stocker]   moglophone   on
-[  29.00] chat: [Mog Stocker]   moglophone2  on
-[  29.00] chat: [Mog Stocker]   canteen      on
-[  29.00] chat: [Mog Stocker]   sinister     on
-[  29.00] chat: [Mog Stocker]   wildskeeper  on
-[  29.00] chat: [Mog Stocker]   gems         on
-[  29.00] chat: [Mog Stocker]   delve        on
-[  29.00] chat: [Mog Stocker]   limbus       on
-[  29.00] chat: [Mog Stocker]   deposit      on
-[  29.00] chat: [Mog Stocker]   orbs         on
-[  29.00] chat: [Mog Stocker] //ms toggle <name> on|off
-[  29.50] command: //ms toggle gems off
-[  29.50] chat: [Mog Stocker] gems: off
-[  30.00] command: //ms toggles
-[  30.00] chat: [Mog Stocker]   curio        off
-[  30.00] chat: [Mog Stocker]   moglophone   on
-[  30.00] chat: [Mog Stocker]   moglophone2  on
-[  30.00] chat: [Mog Stocker]   canteen      on
-[  30.00] chat: [Mog Stocker]   sinister     on
-[  30.00] chat: [Mog Stocker]   wildskeeper  on
-[  30.00] chat: [Mog Stocker]   gems         off
-[  30.00] chat: [Mog Stocker]   delve        on
-[  30.00] chat: [Mog Stocker]   limbus       on
-[  30.00] chat: [Mog Stocker]   deposit      on
-[  30.00] chat: [Mog Stocker]   orbs         on
-[  30.00] chat: [Mog Stocker] //ms toggle <name> on|off
-[  30.50] command: //ms toggle gems on
-[  30.50] chat: [Mog Stocker] gems: on
-[  31.00] command: //ms toggle nonsense on
-[  31.00] chat: [Mog Stocker]   curio        off
-[  31.00] chat: [Mog Stocker]   moglophone   on
-[  31.00] chat: [Mog Stocker]   moglophone2  on
-[  31.00] chat: [Mog Stocker]   canteen      on
-[  31.00] chat: [Mog Stocker]   sinister     on
-[  31.00] chat: [Mog Stocker]   wildskeeper  on
-[  31.00] chat: [Mog Stocker]   gems         on
-[  31.00] chat: [Mog Stocker]   delve        on
-[  31.00] chat: [Mog Stocker]   limbus       on
-[  31.00] chat: [Mog Stocker]   deposit      on
-[  31.00] chat: [Mog Stocker]   orbs         on
-[  31.00] chat: [Mog Stocker] //ms toggle <name> on|off
-[  31.50] command: //ms ui
-[  31.50] chat: [Mog Stocker] No window could be loaded: no window in the simulator
-[  32.00] command: //ms ui status
-[  32.00] chat: [Mog Stocker] window: none (setting: auto)
-[  32.00] chat: [Mog Stocker]   nui module failed to load: no window in the simulator
-[  32.00] chat: [Mog Stocker]   plain window failed to load: no window in the simulator
-[  32.50] command: //ms ui backend texts
-[  32.50] settings saved
-[  32.50] chat: [Mog Stocker] Window style: texts. Close and reopen the window (//ms ui) to switch.
-[  33.00] command: //ms ui backend auto
-[  33.00] settings saved
-[  33.00] chat: [Mog Stocker] Window style: auto. Close and reopen the window (//ms ui) to switch.
-[  33.50] command: //ms timer
-[  33.50] chat: [Mog Stocker] Moglophone at Pilgrim Moogle (Rabao): no history yet (assumed ready)
-[  33.50] chat: [Mog Stocker] Mystical canteen at Incantrix (Reisenjima): no history yet (assumed ready)
-[  33.50] chat: [Mog Stocker] Estimates come from collections seen on this character, not read from the NPC.
-[  34.00] command: //ms timer set moglophone 5
-[  34.00] chat: [Mog Stocker] Moglophone timer updated.
-[  34.50] command: //ms timer
-[  34.50] chat: [Mog Stocker] Moglophone at Pilgrim Moogle (Rabao): none ready, next in 5h 00m
-[  34.50] chat: [Mog Stocker] Mystical canteen at Incantrix (Reisenjima): no history yet (assumed ready)
-[  34.50] chat: [Mog Stocker] Estimates come from collections seen on this character, not read from the NPC.
-[  35.00] command: //ms timer clear moglophone
-[  35.00] chat: [Mog Stocker] Moglophone marked as ready.
-[  35.50] command: //ms timer set canteen 2
-[  35.50] chat: [Mog Stocker] Mystical canteen timer updated.
-[  36.00] command: //ms timer
-[  36.00] chat: [Mog Stocker] Moglophone at Pilgrim Moogle (Rabao): 1 of 1 ready
-[  36.00] chat: [Mog Stocker] Mystical canteen at Incantrix (Reisenjima): 2 of 3 ready, next charge back in 1h 59m
-[  36.00] chat: [Mog Stocker] Estimates come from collections seen on this character, not read from the NPC.
-[  36.50] command: //ms selftest
-[  36.50] chat: [Mog Stocker] Self-test: 205 checks, 0 problem(s).
+[   7.50] command: //ms chatlog
+[   7.50] chat: [Mog Stocker] Chat log: off. //ms chatlog on | off
+[   8.00] command: //ms chatlog on
+[   8.00] settings saved
+[   8.00] chat: [Mog Stocker] Chat log ON: every Mog Stocker line also goes to addons/mogstocker/chat.log
+[   8.50] command: //ms status
+[   8.50] chat: [Mog Stocker] enabled=true paused=false recording=false range=5.5 zone=East Ronfaure
+[   9.00] command: //ms chatlog
+[   9.00] chat: [Mog Stocker] Chat log: on. //ms chatlog on | off
+[   9.50] command: //ms chatlog off
+[   9.50] settings saved
+[   9.50] chat: [Mog Stocker] Chat log OFF
+[  10.00] command: //ms chatlog nonsense
+[  10.00] chat: [Mog Stocker] Chat log: off. //ms chatlog on | off
+[  10.50] command: //ms stock add Sim item 4112 2
+[  10.50] chat: [Mog Stocker] Keeping 2 stack(s) of Sim item 4112.
+[  10.50] chat: [Mog Stocker] The Curio shop is switched off, so nothing is bought yet: //ms toggle curio on (or the Curio tab of //ms ui).
+[  11.00] command: //ms stock add Sim item 4116 0
+[  11.00] chat: [Mog Stocker] Usage: //ms stock add <item name> <stacks>
+[  11.50] command: //ms add "Sim item 4120" 1
+[  11.50] chat: [Mog Stocker] Keeping 1 stack(s) of Sim item 4120.
+[  11.50] chat: [Mog Stocker] The Curio shop is switched off, so nothing is bought yet: //ms toggle curio on (or the Curio tab of //ms ui).
+[  12.00] command: //ms stock list
+[  12.00] chat: [Mog Stocker] [x] Sim item 4112: 2 stack(s)
+[  12.00] chat: [Mog Stocker] [x] Sim item 4120: 1 stack(s)
+[  12.50] command: //ms list
+[  12.50] chat: [Mog Stocker] [x] Sim item 4112: 2 stack(s)
+[  12.50] chat: [Mog Stocker] [x] Sim item 4120: 1 stack(s)
+[  13.00] command: //ms stock remove Sim item 4112
+[  13.00] chat: [Mog Stocker] Removed sim item 4112
+[  13.50] command: //ms remove Sim item 4120
+[  13.50] chat: [Mog Stocker] Removed sim item 4120
+[  14.00] command: //ms stock list
+[  14.00] chat: [Mog Stocker] Stock list is empty.
+[  14.50] command: //ms gem add avatar
+[  14.50] chat: [Mog Stocker] Keeping stocked: Avatar phantom gem
+[  15.00] command: //ms gem add feared
+[  15.00] chat: [Mog Stocker] Keeping stocked: Feared One phantom gem
+[  15.50] command: //ms gem add nothing like it
+[  15.50] chat: [Mog Stocker] No known gem matches "nothing like it". //ms gem known lists them.
+[  16.00] command: //ms gem list
+[  16.00] chat: [Mog Stocker] 1. Avatar phantom gem [missing]
+[  16.00] chat: [Mog Stocker] 2. Feared One phantom gem [missing]
+[  16.50] command: //ms gem known
+[  16.50] chat: [Mog Stocker] 24 phantom gems the NPCs sell, in menu order (slot: name, merit cost):
+[  16.50] chat: [Mog Stocker] 0: Sim gem 0, 10 merits
+[  16.50] chat: [Mog Stocker] 1: Sim gem 1, 10 merits
+[  16.50] chat: [Mog Stocker] 2: Sim gem 2, 10 merits
+[  16.50] chat: [Mog Stocker] 3: Sim gem 3, 15 merits
+[  16.50] chat: [Mog Stocker] 4: Sim gem 4, 15 merits
+[  16.50] chat: [Mog Stocker] 5: Sim gem 5, 15 merits
+[  16.50] chat: [Mog Stocker] 6: Sim gem 6, 15 merits
+[  16.50] chat: [Mog Stocker] 7: Sim gem 7, 15 merits
+[  16.50] chat: [Mog Stocker] 8: Sim gem 8, 20 merits
+[  16.50] chat: [Mog Stocker] 9: Sim gem 9, 10 merits
+[  16.50] chat: [Mog Stocker] 10: Sim gem 10, 10 merits
+[  16.50] chat: [Mog Stocker] 11: Sim gem 11, 10 merits
+[  16.50] chat: [Mog Stocker] 12: Sim gem 12, 10 merits
+[  16.50] chat: [Mog Stocker] 13: Sim gem 13, 10 merits
+[  16.50] chat: [Mog Stocker] 14: Avatar phantom gem, 10 merits
+[  16.50] chat: [Mog Stocker] 15: Sim gem 15, 10 merits
+[  16.50] chat: [Mog Stocker] 16: Sim gem 16, 10 merits
+[  16.50] chat: [Mog Stocker] 17: Sim gem 17, 10 merits
+[  16.50] chat: [Mog Stocker] 18: Feared One phantom gem, 10 merits
+[  16.50] chat: [Mog Stocker] 19: Sim gem 19, 10 merits
+[  16.50] chat: [Mog Stocker] 20: Sim gem 20, 10 merits
+[  16.50] chat: [Mog Stocker] 21: Sim gem 21, 10 merits
+[  16.50] chat: [Mog Stocker] 22: Sim gem 22, 10 merits
+[  16.50] chat: [Mog Stocker] 23: Sim gem 23, 10 merits
+[  17.00] command: //ms gem verify
+[  17.00] chat: [Mog Stocker] Avatar phantom gem: table slot 14, recorded slot 14 -> OK
+[  17.00] chat: [Mog Stocker] Feared One phantom gem: table slot 18, recorded slot 18 -> OK
+[  17.00] chat: [Mog Stocker] Slots match the recordings.
+[  17.50] command: //ms gem remove avatar
+[  17.50] chat: [Mog Stocker] Removed Avatar phantom gem
+[  18.00] command: //ms gem list
+[  18.00] chat: [Mog Stocker] 1. Feared One phantom gem [missing]
+[  18.50] command: //ms delve remove aster
+[  18.50] chat: [Mog Stocker] Removed Aster
+[  19.00] command: //ms delve add aster
+[  19.00] chat: [Mog Stocker] Keeping stocked: Aster yantric planchette
+[  19.50] command: //ms delve add plaid
+[  19.50] chat: [Mog Stocker] Pick one color: Alizarin, Zaffre, Celadon, Russet, Phlox, Aster
+[  20.00] command: //ms delve list
+[  20.00] chat: [Mog Stocker] 1. Alizarin planchette [missing], rocks in inventory: 0
+[  20.00] chat: [Mog Stocker] 2. Zaffre planchette [missing], rocks in inventory: 0
+[  20.00] chat: [Mog Stocker] 3. Celadon planchette [missing], rocks in inventory: 0
+[  20.00] chat: [Mog Stocker] 4. Russet planchette [missing], rocks in inventory: 0
+[  20.00] chat: [Mog Stocker] 5. Phlox planchette [missing], rocks in inventory: 0
+[  20.00] chat: [Mog Stocker] 6. Aster planchette [missing], rocks in inventory: 0
+[  20.50] command: //ms delve verify
+[  20.50] chat: [Mog Stocker] Alizarin: rock Alizarin Yggrete rock (8755), planchette key item 2529
+[  20.50] chat: [Mog Stocker] Zaffre: rock Zaffre Yggrete rock (8756), planchette key item 2530
+[  20.50] chat: [Mog Stocker] Celadon: rock Celadon Yggrete rock (8757), planchette key item 2531
+[  20.50] chat: [Mog Stocker] Russet: rock Russet Yggrete rock (8758), planchette key item 2532
+[  20.50] chat: [Mog Stocker] Phlox: rock Phlox Yggrete rock (8759), planchette key item 2533
+[  20.50] chat: [Mog Stocker] Aster: rock Aster Yggrete rock (8760), planchette key item 2534
+[  20.50] chat: [Mog Stocker] Matches the recorded trades (rock 8755 to 2529, rock 8756 to 2530).
+[  21.00] command: //ms unm here
+[  21.00] chat: [Mog Stocker] Unity NMs here: Hugemaw Harold (lv 75, 200 accolades, Wanted 1, junctions (H-9), (J-8), (J-10), Unity Warp (G-9))
+[  21.50] command: //ms unm find harold
+[  21.50] chat: [Mog Stocker] Hugemaw Harold: East Ronfaure, 200 accolades, objective id 817
+[  22.00] command: //ms unm status
+[  22.00] chat: [Mog Stocker] mode=junction, range=30, active objectives: 2/30
+[  22.00] chat: [Mog Stocker]   Hugemaw Harold: id 817, active
+[  22.00] chat: [Mog Stocker] Ethereal Junction within range: true
+[  22.00] chat: [Mog Stocker]   nearby: Ethereal Junction (8 yalms)
+[  22.50] command: //ms unm check
+[  22.50] chat: [Mog Stocker] 56 Unity NMs; every zone name resolves.
+[  23.00] command: //ms unm set Hugemaw Harold
+[  23.00] out 0x10C RoE Quest=817
+[  23.00] chat: [Mog Stocker] Set Hugemaw Harold.
+[  23.50] command: //ms unm unset Hugemaw Harold
+[  23.50] out 0x10D RoE Quest=817
+[  23.50] chat: [Mog Stocker] Cancelled Hugemaw Harold.
+[  24.00] command: //ms unm learn Hugemaw Harold
+[  24.00] chat: [Mog Stocker] Now set the Wanted objective for Hugemaw Harold by hand in the Records of Eminence menu; I will remember its id.
+[  24.50] command: //ms unm mode zone
+[  24.50] settings saved
+[  24.50] chat: [Mog Stocker] Unity NM objectives: zone
+[  25.00] command: //ms unm mode off
+[  25.00] settings saved
+[  25.00] chat: [Mog Stocker] Unity NM objectives: off
+[  25.50] command: //ms unm mode junction
+[  25.50] settings saved
+[  25.50] chat: [Mog Stocker] Unity NM objectives: junction
+[  26.00] command: //ms unm cleanup off
+[  26.00] settings saved
+[  26.00] chat: [Mog Stocker] Objective cleanup after you zone: off
+[  26.50] command: //ms unm cleanup on
+[  26.50] settings saved
+[  26.50] chat: [Mog Stocker] Objective cleanup after you zone: on
+[  27.00] command: //ms unm
+[  27.00] chat: [Mog Stocker] //ms unm here | find <text> | learn|set|unset <name> | mode off|junction|zone | cleanup on|all|off | status | check
+[  27.50] command: //ms orb add cloudy
+[  27.50] chat: [Mog Stocker] Keeping stocked: Cloudy Orb
+[  28.00] command: //ms orb add atropos
+[  28.00] chat: [Mog Stocker] Keeping stocked: Atropos Orb
+[  28.50] command: //ms orb remove cloudy
+[  28.50] chat: [Mog Stocker] Removed Cloudy Orb
+[  29.00] command: //ms orb list
+[  29.00] chat: [Mog Stocker] 1. Atropos Orb [missing]
+[  29.00] chat: [Mog Stocker] Stored balances are read when the NPC next opens its menu (not seen yet).
+[  29.50] command: //ms orb known
+[  29.50] chat: [Mog Stocker] 1: Cloudy Orb, 20 Beastmen's Seals
+[  29.50] chat: [Mog Stocker] 2: Sky Orb, 30 Beastmen's Seals
+[  29.50] chat: [Mog Stocker] 3: Star Orb, 40 Beastmen's Seals
+[  29.50] chat: [Mog Stocker] 4: Comet Orb, 50 Beastmen's Seals
+[  29.50] chat: [Mog Stocker] 5: Moon Orb, 60 Beastmen's Seals
+[  29.50] chat: [Mog Stocker] 6: Atropos Orb, 30 Kindred's Seals
+[  29.50] chat: [Mog Stocker] 7: Clotho Orb, 30 Kindred's Seals
+[  29.50] chat: [Mog Stocker] 8: Lachesis Orb, 30 Kindred's Seals
+[  29.50] chat: [Mog Stocker] 9: Themis Orb, 99 Kindred's Seals
+[  29.50] chat: [Mog Stocker] 10: Phobos Orb, 30 Kindred's Crests
+[  29.50] chat: [Mog Stocker] 11: Deimos Orb, 50 Kindred's Crests
+[  29.50] chat: [Mog Stocker] 12: Zelos Orb, 30 High Kindred's Crests
+[  29.50] chat: [Mog Stocker] 13: Bia Orb, 50 High Kindred's Crests
+[  29.50] chat: [Mog Stocker] 14: Microcosmic Orb, 10 Sacred Kindred's Crests
+[  29.50] chat: [Mog Stocker] 15: Macrocosmic Orb, 20 Sacred Kindred's Crests
+[  30.00] command: //ms orb seals
+[  30.00] chat: [Mog Stocker] Stored balances are read when the NPC next opens its menu (not seen yet).
+[  30.50] command: //ms orb verify
+[  30.50] chat: [Mog Stocker] Beastmen's Seal: resolves
+[  30.50] chat: [Mog Stocker] Kindred's Seal: resolves
+[  30.50] chat: [Mog Stocker] Kindred's Crest: resolves
+[  30.50] chat: [Mog Stocker] High Kindred's Crest: resolves
+[  30.50] chat: [Mog Stocker] Sacred Kindred's Crest: resolves
+[  30.50] chat: [Mog Stocker] All orb names resolve.
+[  31.00] command: //ms click off
+[  31.00] chat: [Mog Stocker] Clicking the listed "???" NPCs: off
+[  31.50] command: //ms click on
+[  31.50] chat: [Mog Stocker] Clicking the listed "???" NPCs: on
+[  32.00] command: //ms toggle
+[  32.00] chat: [Mog Stocker]   curio        off
+[  32.00] chat: [Mog Stocker]   moglophone   on
+[  32.00] chat: [Mog Stocker]   moglophone2  on
+[  32.00] chat: [Mog Stocker]   canteen      on
+[  32.00] chat: [Mog Stocker]   sinister     on
+[  32.00] chat: [Mog Stocker]   wildskeeper  on
+[  32.00] chat: [Mog Stocker]   gems         on
+[  32.00] chat: [Mog Stocker]   delve        on
+[  32.00] chat: [Mog Stocker]   limbus       on
+[  32.00] chat: [Mog Stocker]   deposit      on
+[  32.00] chat: [Mog Stocker]   orbs         on
+[  32.00] chat: [Mog Stocker] //ms toggle <name> on|off
+[  32.50] command: //ms toggle gems off
+[  32.50] chat: [Mog Stocker] gems: off
+[  33.00] command: //ms toggles
+[  33.00] chat: [Mog Stocker]   curio        off
+[  33.00] chat: [Mog Stocker]   moglophone   on
+[  33.00] chat: [Mog Stocker]   moglophone2  on
+[  33.00] chat: [Mog Stocker]   canteen      on
+[  33.00] chat: [Mog Stocker]   sinister     on
+[  33.00] chat: [Mog Stocker]   wildskeeper  on
+[  33.00] chat: [Mog Stocker]   gems         off
+[  33.00] chat: [Mog Stocker]   delve        on
+[  33.00] chat: [Mog Stocker]   limbus       on
+[  33.00] chat: [Mog Stocker]   deposit      on
+[  33.00] chat: [Mog Stocker]   orbs         on
+[  33.00] chat: [Mog Stocker] //ms toggle <name> on|off
+[  33.50] command: //ms toggle gems on
+[  33.50] chat: [Mog Stocker] gems: on
+[  34.00] command: //ms toggle nonsense on
+[  34.00] chat: [Mog Stocker]   curio        off
+[  34.00] chat: [Mog Stocker]   moglophone   on
+[  34.00] chat: [Mog Stocker]   moglophone2  on
+[  34.00] chat: [Mog Stocker]   canteen      on
+[  34.00] chat: [Mog Stocker]   sinister     on
+[  34.00] chat: [Mog Stocker]   wildskeeper  on
+[  34.00] chat: [Mog Stocker]   gems         on
+[  34.00] chat: [Mog Stocker]   delve        on
+[  34.00] chat: [Mog Stocker]   limbus       on
+[  34.00] chat: [Mog Stocker]   deposit      on
+[  34.00] chat: [Mog Stocker]   orbs         on
+[  34.00] chat: [Mog Stocker] //ms toggle <name> on|off
+[  34.50] command: //ms ui
+[  34.50] chat: [Mog Stocker] No window could be loaded: no window in the simulator
+[  35.00] command: //ms ui status
+[  35.00] chat: [Mog Stocker] window: none (setting: auto)
+[  35.00] chat: [Mog Stocker]   nui module failed to load: no window in the simulator
+[  35.00] chat: [Mog Stocker]   plain window failed to load: no window in the simulator
+[  35.50] command: //ms ui backend texts
+[  35.50] settings saved
+[  35.50] chat: [Mog Stocker] Window style: texts. Close and reopen the window (//ms ui) to switch.
+[  36.00] command: //ms ui backend auto
+[  36.00] settings saved
+[  36.00] chat: [Mog Stocker] Window style: auto. Close and reopen the window (//ms ui) to switch.
+[  36.50] command: //ms timer
+[  36.50] chat: [Mog Stocker] Moglophone at Pilgrim Moogle (Rabao): no history yet (assumed ready)
+[  36.50] chat: [Mog Stocker] Mystical canteen at Incantrix (Reisenjima): no history yet (assumed ready)
+[  36.50] chat: [Mog Stocker] Estimates come from collections seen on this character, not read from the NPC.
+[  37.00] command: //ms timer set moglophone 5
+[  37.00] chat: [Mog Stocker] Moglophone timer updated.
+[  37.50] command: //ms timer
+[  37.50] chat: [Mog Stocker] Moglophone at Pilgrim Moogle (Rabao): none ready, next in 5h 00m
+[  37.50] chat: [Mog Stocker] Mystical canteen at Incantrix (Reisenjima): no history yet (assumed ready)
+[  37.50] chat: [Mog Stocker] Estimates come from collections seen on this character, not read from the NPC.
+[  38.00] command: //ms timer clear moglophone
+[  38.00] chat: [Mog Stocker] Moglophone marked as ready.
+[  38.50] command: //ms timer set canteen 2
+[  38.50] chat: [Mog Stocker] Mystical canteen timer updated.
+[  39.00] command: //ms timer
+[  39.00] chat: [Mog Stocker] Moglophone at Pilgrim Moogle (Rabao): 1 of 1 ready
+[  39.00] chat: [Mog Stocker] Mystical canteen at Incantrix (Reisenjima): 2 of 3 ready, next charge back in 1h 59m
+[  39.00] chat: [Mog Stocker] Estimates come from collections seen on this character, not read from the NPC.
+[  39.50] command: //ms selftest
+[  39.50] chat: [Mog Stocker] Self-test: 205 checks, 0 problem(s).
 ---- stock.lua
 return {
 }
@@ -655,7 +669,7 @@ return {
 -- per character: [name][timer key] = {taken = {unix times collected}, backoff = unix time}
 return {
     ["Simtester"] = {
-        ["canteen"] = {backoff = 0, taken = {1765331635}},
+        ["canteen"] = {backoff = 0, taken = {1765331638}},
         ["moglophone"] = {backoff = 0, taken = {}},
     },
 }
@@ -668,3 +682,10 @@ return {
 return {
     "Atropos Orb",
 }
+---- chat.log
+2025-12-10 20:53:28 Chat log ON: every Mog Stocker line also goes to addons/mogstocker/chat.log
+2025-12-10 20:53:28 > //ms status
+2025-12-10 20:53:28 enabled=true paused=false recording=false range=5.5 zone=East Ronfaure
+2025-12-10 20:53:29 > //ms chatlog
+2025-12-10 20:53:29 Chat log: on. //ms chatlog on | off
+2025-12-10 20:53:29 > //ms chatlog off

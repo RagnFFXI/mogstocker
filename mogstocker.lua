@@ -33,6 +33,7 @@ local defaults = {
     ui_w = 520,         -- the nui window's size in pixels (drag the corner)
     ui_h = 460,
     ui_backend = 'auto', -- 'auto': the nui window if it is built, else the plain one; 'texts': always the plain one
+    chat_log   = false,  -- also write every Mog Stocker chat line, and each //ms command typed, to chat.log
 }
 local settings = config.load(defaults)
 
@@ -129,7 +130,18 @@ local function save_orbs() store.save(orbs_path, orbs) end
 ----------------------------------------------------------------------
 -- helpers
 ----------------------------------------------------------------------
-local function say(msg) windower.add_to_chat(207, '[Mog Stocker] ' .. msg) end
+-- //ms chatlog on: a copy of what the addon says goes to chat.log, so a test run can be read back exactly.
+local function chat_log(line)
+    if not settings.chat_log then return end
+    local f = io.open(windower.addon_path .. 'chat.log', 'a')
+    if not f then return end
+    f:write(os.date('%Y-%m-%d %H:%M:%S '), line, '\n')
+    f:close()
+end
+local function say(msg)
+    windower.add_to_chat(207, '[Mog Stocker] ' .. msg)
+    chat_log(msg)
+end
 local function norm(s) return (s or ''):lower() end
 -- uint32 at a 0-based packet offset
 local function u32(data, off)
@@ -1417,13 +1429,14 @@ local command_groups = {
 
 windower.register_event('addon command', function(cmd, ...)
     local args = {...}
+    chat_log('> //ms ' .. table.concat({cmd or '', ...}, ' '))
     cmd = norm(cmd ~= nil and cmd or 'status')
     local handled = false
     for _, group in ipairs(command_groups) do
         if group(cmd, args) then handled = true; break end
     end
     if not handled then
-            say('//ms on|off|resume|now|status|why|check|ki <name>|record [off]|stock add|remove|list|gem add|remove|list|known|verify|delve add|remove|list|verify|orb add|remove|list|known|seals|verify|click on|off|toggle|ui|selftest|timer|unm here|find|check')
+            say('//ms on|off|resume|now|status|why|check|ki <name>|record [off]|chatlog on|off|stock add|remove|list|gem add|remove|list|known|verify|delve add|remove|list|verify|orb add|remove|list|known|seals|verify|click on|off|toggle|ui|selftest|timer|unm here|find|check')
     end
     refresh_ui()
 end)

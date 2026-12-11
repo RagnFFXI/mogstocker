@@ -355,6 +355,7 @@ The window and the commands change the same switches and lists, and the window r
 | `//ms selftest` | Checks every name, id, zone and recorded step in the tables against the game's own data. Run it after an update |
 | `//ms ki <text>` | Lists held key items matching the text, with ids |
 | `//ms record` / `record off` | Start / stop logging packets (pauses automation) |
+| `//ms chatlog on` / `off` | Also write every Mog Stocker chat line, and each `//ms` command typed, to `chat.log` (saved; no argument: show whether it is on) |
 | `//ms stock add <item> <stacks>` | Curio stock list (also `//ms add`) |
 | `//ms stock remove <item>` | (also `//ms remove`) |
 | `//ms stock list` | (also `//ms list`) |
@@ -398,6 +399,7 @@ Saved in `addons/mogstocker/data/settings.xml` (change a few with the commands a
 | `ui_rows`, `ui_cols` | 18, 66 | The plain window's size: rows of text and characters per row (drag the corner grip) |
 | `ui_w`, `ui_h` | 520, 460 | The game-style window's size in pixels (drag the corner) |
 | `ui_backend` | auto | `auto` uses the game-style window when its DLL is built; `texts` always uses the plain one |
+| `chat_log` | false | Copy the addon's chat lines to `chat.log` (`//ms chatlog on/off`) |
 
 ---
 
@@ -434,6 +436,7 @@ Saved in `addons/mogstocker/data/settings.xml` (change a few with the commands a
  ├─ limbus.lua           weekly Limbus code clicks, per character (created automatically)
  ├─ toggles.lua          YOUR on/off switches   (created by the window)
  ├─ record.log           packet log             (created by //ms record)
+ ├─ chat.log             copy of the addon's chat lines (created by //ms chatlog on)
  ├─ visits.log           NPC menu data for timed key items (created automatically)
  └─ data/settings.xml    settings
 ```

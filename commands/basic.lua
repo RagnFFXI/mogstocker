@@ -1,4 +1,4 @@
--- commands/basic.lua: //ms on, off, resume, now, record, check, ki, and the Curio stock list (stock add/remove/list).
+-- commands/basic.lua: //ms on, off, resume, now, record, chatlog, check, ki, and the Curio stock list (stock add/remove/list).
 -- Part of Mog Stocker: mogstocker.lua loads it with the shared table `ms` (see "commands" there) and
 -- asks the returned function about every command; it returns true when it handled the command.
 return function(ms)
@@ -15,6 +15,15 @@ return function(ms)
             state.recording = (norm(args[1]) ~= 'off')
             say('Recording ' .. (state.recording and 'ON (automation paused). Do the transaction by hand.' or 'OFF')
                 .. ' Log: addons/mogstocker/record.log')
+        elseif cmd == 'chatlog' then
+            local sub = norm(args[1])
+            if sub == 'on' or sub == 'off' then
+                settings.chat_log = (sub == 'on'); settings:save()
+                say('Chat log ' .. sub:upper() .. (sub == 'on' and ': every Mog Stocker line also goes to'
+                    .. ' addons/mogstocker/chat.log' or ''))
+            else
+                say('Chat log: ' .. (settings.chat_log and 'on' or 'off') .. '. //ms chatlog on | off')
+            end
         elseif cmd == 'check' then
             local bad = 0
             for _, e in ipairs(npcs) do

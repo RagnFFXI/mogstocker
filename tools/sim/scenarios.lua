@@ -269,6 +269,7 @@ add('commands_all', function(sim)
     sim.run(2)
     for _, c in ipairs({
         'bogus', 'off', 'status', 'on', 'resume', 'now', 'why', 'ki moglo', 'ki no such thing', 'record', 'record off',
+        'chatlog', 'chatlog on', 'status', 'chatlog', 'chatlog off', 'chatlog nonsense',
         'stock add Sim item 4112 2', 'stock add Sim item 4116 0', 'add "Sim item 4120" 1', 'stock list', 'list',
         'stock remove Sim item 4112', 'remove Sim item 4120', 'stock list',
         'gem add avatar', 'gem add feared', 'gem add nothing like it', 'gem list', 'gem known', 'gem verify',

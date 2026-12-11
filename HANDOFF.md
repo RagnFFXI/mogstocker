@@ -16,9 +16,9 @@ shows how NPCs really reply, so every change still ends with the player testing 
 
 | State | What |
 |---|---|
-| **Tested in game, working** | Shami (deposit and orb purchases), Malobra (Sinister Reign), `//ms selftest` (205 checks, 0 problems), Saved lists through `mogstocker_store.lua` (roadmap stage 2: load, and a toggle kept across a reload), Dimmian (all six Wildskeeper items), Pilgrim Moogle (Moglophone and Moglophone II), Incantrix, Curio shop at Port Windurst, phantom gems, Delve trading |
-| **Refactored, identical in the stand-in, loads in game** | Roadmap stage 3: job kinds as one table (`job_kinds`). In game: loads, `//ms selftest` 205 checks, 0 problems; gems tested extensively (the `gems` list, `ki` with the merit check); Malobra (`ki` with recorded steps); Shami (`seal_deposit`, `orb`). Still to see: Moglophone/canteen timers, Moglophone II copies, Dimmian (`ki_set`), Delve (`trade`), Curio (`shop`); all worked in game before the refactor and are identical in the stand-in |
-| **Moved, identical in the stand-in, not yet loaded in game** | Roadmap stage 4 step 2: the commands now live in `commands/*.lua`, loaded with `require('commands.basic')` and so on (the first subfolder this addon loads from). Smoke test: copy the `commands` folder, reload, run a few commands |
+| **Tested in game, working (the baseline, commit `2747424`)** | Shami (deposit and orb purchases), Malobra (Sinister Reign), `//ms selftest` (205 checks, 0 problems), saved lists load and a toggle is kept across a reload, Dimmian (all six Wildskeeper items), Pilgrim Moogle (Moglophone and Moglophone II), Incantrix, Curio shop at Port Windurst, phantom gems, Delve trading |
+| **Refactored, identical in the stand-in, not yet run in game** | Roadmap stage 2 (`mogstocker_store.lua`), stage 3 (`job_kinds`) and stage 4 steps 1 and 2 (`state`, and the commands in `commands/*.lua`, the first subfolder this addon loads from). The in-game results above were from the baseline: on 2026-12-11 the game folder turned out to hold it, not the refactored files. The refactored install went in that day; to do: reload, `//ms selftest`, a few commands, then one real visit each of gems, Malobra, Shami |
+| **New, in the stand-in only** | `//ms chatlog on`: the addon's chat lines and the `//ms` commands typed, copied to `chat.log` with a timestamp (Windower's own error lines are not included) |
 | **Built from a recording, not yet tested** | Unity NM objectives, weekly Limbus `???` click, cooldown timers and reminders, per-approach re-check, merit check for gems, the window (both drawings) |
 | **Written, never built or run** | The nui window: `mogstocker_nui.lua` and `plugin/` (needs a 32-bit DLL built with MinGW) |
 | **Assumed, not seen** | Curio Moogle at Port San d'Oria; gem NPCs Trisvain and Raving Opossum behave like the tested ones |
@@ -65,12 +65,12 @@ reproduce each recorded transaction is roadmap stage 5 in `DEVELOPING.md`.
 ## 5. Working with the player
 - Prefers visual, scannable explanations: tables, diagrams, short sections. Say plainly what was and was not tested.
 - Direct analysis, no diplomatic filtering.
-- Tests in game and pastes back `record.log`, screenshots and chat lines. Ask for the whole error line.
+- Tests in game and pastes back `record.log`, screenshots and chat lines; with `//ms chatlog on`, read `chat.log` from the install instead. Ask for the whole error line.
 - Never guess a packet, option or id: new NPCs are learned from `//ms record` logs.
 
 ## 6. Good first tasks, in order
 1. ~~Run the preflight with LuaJIT~~ (done, 0 failures).
-2. ~~Roadmap stage 2: the persistence helper~~ (done, tested in game).
+2. ~~Roadmap stage 2: the persistence helper~~ (done; not yet run in game, see section 2).
 3. Roadmap stage 5: the recordings replay check.
-4. ~~Roadmap stage 3~~ (done; loads in game, visits still to confirm), then stage 4, with an in-game smoke test after it.
+4. ~~Roadmap stage 3~~ (done; not yet run in game), then stage 4, with an in-game smoke test after it.
 5. Build the nui DLL if the player wants the game-style window.
