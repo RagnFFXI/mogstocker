@@ -18,7 +18,7 @@ run before and after a change.
 | `mogstocker_rows.lua` | What the window shows (rows), independent of drawing | A new window row |
 | `mogstocker_ui.lua` | Window drawn with Windower `texts` (the fallback) | Drawing, mouse, drag, resize |
 | `mogstocker_nui.lua` + `plugin/` | Window drawn with the nui library (needs a built DLL) | Same, for the game-style look |
-| `tools/preflight.py` | Static checks, run before every change is used; with LuaJIT it also compiles every file, runs `tools/store_test.lua` and the game stand-in |
+| `tools/preflight.py` | Static checks, run before every change is used; with LuaJIT it also compiles every file, runs `tools/store_test.lua` and the game stand-in. Fails if `.gitignore` matches a Lua file (saved-data patterns start with `/` for that reason) |
 | `tools/sim/` | A stand-in for Windower and the game: runs the real addon through scripted NPC visits and compares every packet and chat line with `expected.txt` | A new kind of job or NPC wants a scenario; a deliberate behaviour change (`--update-sim`) | A new kind of mistake needs catching |
 | `README.md` | The user guide, also published as a page | Any visible change |
 
