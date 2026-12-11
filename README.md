@@ -23,7 +23,7 @@ Walk up to an NPC and the addon quietly does the shopping for you: Curio Moogle 
 | Phantom gems | Trisvain · Raving Opossum · Mimble-Pimble | Gems **you pick** (merit points) | ✅ Mimble-Pimble · ⚠️ other two assumed |
 | Delve planchettes | Anomaly Expert, Eastern Adoulin | Colors **you pick** (trades a Yggrete rock) | ✅ tested |
 | Sinister Reign | Malobra, Ra'Kaznar Inner Court | Macabre simulacrum | ✅ tested |
-| Seals and orbs | Shami, Port Jeuno | Deposits your seals and crests; buys the orbs **you pick** | 🧪 recorded, not tested yet |
+| Seals and orbs | Shami, Port Jeuno | Deposits your seals and crests; buys the orbs **you pick** | ✅ tested |
 | Limbus `???` | Apollyon and Temenos | Clicks the `???` once a week for the Apollyon / Temenos Code | 🧪 built, untested |
 | Unity NM objectives | Records of Eminence (no NPC) | Objectives for the Unity NMs in your zone (all 56 ids built in) | 🧪 built, untested |
 
@@ -96,7 +96,7 @@ Jobs with nothing recorded wait an hour before trying again, so they never spam.
 | Pilgrim Moogle | Rabao | Shows as **`???`** until examined; addon matches both names |
 | Incantrix | Reisenjima | |
 | Malobra | Ra'Kaznar Inner Court | |
-| Shami | Port Jeuno (H-8) | Recorded, not tested yet |
+| Shami | Port Jeuno (H-8) | Only 4 of the 15 orb choices were recorded; the rest follow the same order |
 | Dimmian | Eastern Adoulin | One menu pick restocks every missing Wildskeeper item |
 | Trisvain | Northern San d'Oria | Phantom gems |
 | Raving Opossum | Port Bastok | Phantom gems |
@@ -497,7 +497,7 @@ The log holds the exact menu choices and packets, which get turned into replay s
 
 ## 13. Not done yet
 
-- **Shami** is recorded but untested; only four of the 15 orb choices were recorded. **Geas Fete** is not started.
+- **Shami:** only four of the 15 orb choices were recorded; the others follow the same order but are unconfirmed. **Geas Fete** is not started.
 - **Limbus `???` NPCs:** the NPC's reply to a click is not recorded; the addon only checks that the code item arrived.
 - **To do:** set Records of Eminence objectives automatically for activities, such as Vagary, first-time Sortie rewards and the Aman monthlies. It reuses what the Unity NM feature already does (set and cancel an objective, learn its id by setting it once by hand), plus a table of which objectives go with which activity and when to set them.
 - **Segments and bayld** are not read yet; a shortage means a harmless failed attempt. (Merit points for gems and the stored seals at Shami are read.)
