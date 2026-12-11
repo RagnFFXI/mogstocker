@@ -45,8 +45,13 @@ replies are invented scripts: never take an id, option or name from it.
 | `unm_data.lua` | Reference table plus 56 objective ids (817 to 924) |
 | Shami balances, merits | Fields of the NPC's menu packet (0x034 parameters), read from recordings |
 
-`recordings/` holds the raw logs (git-ignored on purpose). A replay check that reads them and asserts the tables
-reproduce each recorded transaction is roadmap stage 5 in `DEVELOPING.md`.
+`recordings/` holds the raw logs (git-ignored on purpose): `record_1.log`, `record_aba844.log`, `restock-record.log` (the
+addon's earlier name; gems and Delve), `record-2026-12-11.log` (the game copy's whole log that day) and the three
+Whitegate visits cut out of it. `tools/replay.py` (roadmap stage 5) checks the tables against them, and the preflight
+runs it: 24 of 29 checks pass, 0 fail. The 5 notes are gaps in the recordings, not disagreements: no recorded
+Incantrix collection (only a visit that closed the menu), no Dimmian visit at all, no key item update after the
+Malobra and Neo Nyzul Isle visits, and Moon Orb (option 5) chosen once with nothing bought. All 193 Curio catalog
+items appear in the recorded shop lists, with matching slot, price and category.
 
 ## 4. Open questions and to-do
 
@@ -64,7 +69,7 @@ reproduce each recorded transaction is roadmap stage 5 in `DEVELOPING.md`.
 | Geas Fete | Not started |
 
 | nui DLL | Build (MSYS2 MinGW 32-bit, see `plugin/README.md`) and test; treat the third-party library as unaudited native code |
-| Refactor | Roadmap stage 5 (the recordings replay check, see `DEVELOPING.md`); stage 4 is done |
+| Refactor | Roadmap stages 1 to 5 are done |
 | Shami, seen in the stand-in | A deposit's follow-up runs while the next orb visit is already under way: "Deposit done." lands mid-visit, and it clears the balances just read and every Shami retry wait, so an orb that failed is tried again at once. Harmless so far; worth a look |
 
 ## 5. Working with the player
@@ -76,7 +81,7 @@ reproduce each recorded transaction is roadmap stage 5 in `DEVELOPING.md`.
 ## 6. Good first tasks, in order
 1. ~~Run the preflight with LuaJIT~~ (done, 0 failures).
 2. ~~Roadmap stage 2: the persistence helper~~ (done; smoke-tested in game, see section 2).
-3. Roadmap stage 5: the recordings replay check.
+3. ~~Roadmap stage 5: the recordings replay check~~ (done, `tools/replay.py`). To close its notes: record an Incantrix collection and a Dimmian visit.
 4. ~~Roadmap stages 3 and 4~~ (done; each step smoke-tested in game, except stage 4 step 5 until it is run).
 5. Build the nui DLL if the player wants the game-style window.
 6. When the player has time (asked 2026-12-11): research the game's recurring event mechanics and recommend where Mog Stocker could expand next. Use BG Wiki as a lead and the player's knowledge; nothing gets built without a recording.

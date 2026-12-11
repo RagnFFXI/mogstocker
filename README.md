@@ -431,6 +431,7 @@ Saved in `addons/mogstocker/data/settings.xml` (change a few with the commands a
  ├─ tools/preflight.py   static checks to run before a change is used
  ├─ tools/store_test.lua tests for the save/load helper (run by the preflight)
  ├─ tools/sim/           a stand-in for the game that runs the addon through scripted visits (run by the preflight)
+ ├─ tools/replay.py      checks the data tables against your own recordings in recordings/ (run by the preflight)
  ├─ mogstocker_unm.lua   Unity NM objectives
  ├─ mogstocker_events.lua the game events: the once-a-second tick, packets, record mode
  ├─ jobs/                the NPC visits and each kind of job, in six files (the addon needs this folder)

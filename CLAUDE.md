@@ -8,6 +8,8 @@ through recorded menu packets. Author: RagnAsura. Read `HANDOFF.md` first (what 
 - If a Lua compiler (`luajit` or `luac`) is installed, the preflight uses it for a real syntax check. With LuaJIT it also
   runs the addon through `tools/sim/` and compares every packet and chat line with `tools/sim/expected.txt`. Only
   accept a new transcript (`--update-sim`) for a change of behaviour you meant, after reading the difference.
+- When `recordings/` has logs, the preflight also runs `tools/replay.py`, which checks the data tables against them.
+  Accept new verdicts (`--update-replay`) only after reading `python tools/replay.py`.
 - Never take an id, option or name from `tools/sim/`: its resources and NPC replies are invented.
 - Keep `README.md` in step with any visible change: new commands, switches and files are flagged if undocumented.
 - Update `DEVELOPING.md` when the structure changes.

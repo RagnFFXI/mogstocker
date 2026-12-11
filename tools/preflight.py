@@ -21,6 +21,8 @@ every file, runs tools/store_test.lua, and runs the addon through the game stand
 
 Exit code 0 = no failures (warnings are advice), 1 = at least one failure.
 """
+import difflib
+import glob
 import os
 import re
 import shutil
@@ -356,6 +358,38 @@ def check_sim(update):
     return scenarios
 
 
+def check_replay(update):
+    """Roadmap stage 5: tools/replay.py checks the data tables against the player's recordings (recordings/, kept
+    local). Every FAIL fails here; so does any verdict that differs from tools/replay_expected.txt, because a check
+    with no key item proof can only turn from PASS into NOTE when a table is broken."""
+    logs = glob.glob(os.path.join(ROOT, 'recordings', '*.log'))
+    if not logs or not shutil.which('luajit'):
+        return None
+    r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'replay.py'), '--verdicts'],
+                       capture_output=True, text=True)
+    got = r.stdout
+    if not got.strip() or (r.returncode not in (0, 1)):
+        fail('tools/replay.py did not run: ' + (r.stderr.strip().splitlines() or ['no output'])[-1]); return None
+    for line in got.splitlines():
+        if line.startswith('FAIL'):
+            fail('replay: ' + line)
+    expected_path = os.path.join(ROOT, 'tools', 'replay_expected.txt')
+    if update:
+        open(expected_path, 'w').write(got)
+    elif not os.path.exists(expected_path):
+        fail('tools/replay_expected.txt is missing: check `python tools/replay.py`, then run the preflight with '
+             '--update-replay')
+    else:
+        want = open(expected_path).read()
+        if want != got:
+            diff = list(difflib.unified_diff(want.splitlines(), got.splitlines(), lineterm='', n=0))
+            diff = [l for l in diff if l[:1] in '+-' and l[:3] not in ('+++', '---')]
+            fail(f'replay: {len(diff)} verdict line(s) differ from tools/replay_expected.txt. If the recordings or the '
+                 'tables changed on purpose, check `python tools/replay.py` and run with --update-replay')
+            for l in diff[:20]: fail('replay:   ' + l)
+    return len(logs), sum(1 for l in got.splitlines() if l.startswith('PASS')), len(got.splitlines())
+
+
 def module_view(s):
     """A module file shaped `return function(ms) ... end` (commands/*.lua) is checked as if its body were the top
     level: the limits and names below count the locals it takes from `ms` as its own. Line numbers stay the same."""
@@ -389,12 +423,18 @@ def main():
     compiler = check_syntax(files)
     store_ran = check_store()
     sim_ran = check_sim('--update-sim' in sys.argv)
+    replay_ran = check_replay('--update-replay' in sys.argv)
 
     print('Mog Stocker preflight')
     print('=====================')
     print(f'{len(files)} Lua files checked' + (f', compiled with {compiler}' if compiler else ''))
     if store_ran: print('save/load helper executed by tools/store_test.lua')
     if sim_ran: print(f'addon run through {sim_ran} scripted NPC visits (tools/sim/), compared with expected.txt')
+    if replay_ran:
+        print(f'data tables checked against {replay_ran[0]} recording(s): {replay_ran[1]} of {replay_ran[2]} checks pass, '
+              'verdicts compared with tools/replay_expected.txt')
+    else:
+        print('data tables NOT checked against recordings (no recordings/*.log here; the folder is kept local)')
     for name, (n_locals, worst) in totals.items():
         print(f'  {name:26s} top-level locals {n_locals:3d}/{LOCAL_LIMIT}   largest function uses ~{worst:2d}/{UPVALUE_LIMIT} outer variables')
     for w in warnings: print('WARN ', w)

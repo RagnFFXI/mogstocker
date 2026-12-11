@@ -1,0 +1,29 @@
+PASS | curio | category 1
+PASS | curio | category 2
+PASS | curio | category 3
+PASS | curio | category 4
+PASS | decoder | byte offsets
+PASS | delve | rock 8755 (restock-record.log 22:09:32)
+PASS | delve | rock 8756 (restock-record.log 22:10:11)
+PASS | gems | option 3586 (restock-record.log 17:05:11)
+PASS | gems | option 4610 (restock-record.log 17:05:29)
+NOTE | key items | Malobra: Macabre simulacrum
+PASS | key items | Pilgrim Moogle: Moglophone
+PASS | key items | Pilgrim Moogle: Moglophone II
+PASS | key items | Rytaal: Imperial Army I.D. tag
+NOTE | key items | Sorrowful Sage: Neo Nyzul Isle orders
+PASS | key items | Sorrowful Sage: Nyzul Isle orders
+PASS | orbs | option 1 (record-2026-12-11.log 10:03:22)
+PASS | orbs | option 10 (record-2026-12-11.log 10:03:30)
+PASS | orbs | option 15 (record-2026-12-11.log 10:03:43)
+NOTE | orbs | option 5 (record-2026-12-11.log 10:02:57)
+PASS | orbs | option 6 (record-2026-12-11.log 10:03:10)
+NOTE | steps | Dimmian: Wildskeeper entry items
+NOTE | steps | Incantrix: Mystical canteen
+PASS | steps | Malobra: Macabre simulacrum
+PASS | steps | Pilgrim Moogle: Moglophone
+PASS | steps | Pilgrim Moogle: Moglophone II
+PASS | steps | Rytaal: Imperial Army I.D. tag
+PASS | steps | Shami: seal_deposit
+PASS | steps | Sorrowful Sage: Neo Nyzul Isle orders
+PASS | steps | Sorrowful Sage: Nyzul Isle orders

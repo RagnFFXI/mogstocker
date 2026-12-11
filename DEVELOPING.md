@@ -20,6 +20,7 @@ run before and after a change.
 | `mogstocker_ui.lua` | Window drawn with Windower `texts` (the fallback) | Drawing, mouse, drag, resize |
 | `mogstocker_nui.lua` + `plugin/` | Window drawn with the nui library (needs a built DLL) | Same, for the game-style look |
 | `tools/preflight.py` | Static checks, run before every change is used; with LuaJIT it also compiles every file, runs `tools/store_test.lua` and the game stand-in. Fails if `.gitignore` matches a Lua file (saved-data patterns start with `/` for that reason) |
+| `tools/replay.py` (+ `replay_tables.lua`, `replay_expected.txt`) | Roadmap stage 5: checks the data tables against the player's own recordings in `recordings/` (kept local, never committed). Run by the preflight when that folder has logs | A new recording, or a table changed on purpose (`--update-replay`) |
 | `tools/sim/` | A stand-in for Windower and the game: runs the real addon through scripted NPC visits and compares every packet and chat line with `expected.txt` | A new kind of job or NPC wants a scenario; a deliberate behaviour change (`--update-sim`) | A new kind of mistake needs catching |
 | `README.md` | The user guide, also published as a page | Any visible change |
 
@@ -69,6 +70,26 @@ shop, Limbus, and a set of commands). It compares the transcript, every packet s
 `tools/sim/expected.txt`. A difference fails the preflight and shows the lines. If the change of behaviour is meant,
 read the difference, then accept it with `python tools/preflight.py --update-sim` and commit the new `expected.txt`.
 
+The stand-in checks the code; `tools/replay.py` checks the data. It reads every `recordings/*.log` (the player's own
+`record.log` files, kept local on purpose), decodes the packets from their raw bytes, and checks each table against
+what the game did:
+
+| Check | Passes when |
+|---|---|
+| decoder | Every byte offset it uses gives the value Windower's packets library printed on the same line |
+| steps | A job's menu steps are what was chosen in the visit where its key item arrived (or, for a deposit, the menu that answered the trade). With no such visit, any visit in that zone that made those choices |
+| key items | That visit's key item update shows the job's key item arriving (named from Windower's `key_items.lua`) |
+| gems | A purchase's option is a gem's `oi`, the merit points dropped by its cost, and its key item arrived; anchors name the gem Windower has at that slot |
+| delve | Menu 6003 shows the anchors' rock and planchette, and the client answered with the planchette id |
+| orbs | The stored balance of the orb's currency dropped by exactly its cost |
+| curio | Every item in a recorded shop list has the catalog's slot, price and category |
+
+A check with no recording to judge it by is a NOTE, not a failure. The preflight fails on any FAIL, and also on any
+verdict that differs from `tools/replay_expected.txt`: where the recordings hold no key item proof (Malobra, Neo Nyzul
+Isle), a broken table can only turn a PASS into a NOTE. After adding a recording or changing a table on purpose, read
+`python tools/replay.py`, then accept with `python tools/preflight.py --update-replay`. Without a `recordings/` folder
+(a fresh clone) the replay is skipped, and the preflight says so.
+
 What the stand-in cannot do: say how the game replies. The NPC replies are scripts modelled on the recordings, and the
 resources (item and key item ids and names) are invented, so it proves the addon reacts the same way to the same
 replies, nothing more. It is the safety net for refactoring; the in-game test is still the test. It also never draws
@@ -92,6 +113,6 @@ the window: do the click-through after every change that touches it.
 | 2 (done; smoke-tested in game) | `mogstocker_store.lua` replaces nine near-identical load/save blocks | About 120 fewer lines in the main file, one place to fix, and the only code executed outside the game | Low: same file format (keys inside a line are now sorted; the data read back is identical) |
 | 3 (done; smoke-tested in game, one Shami orb visit) | `job_kinds`: one table entry per kind instead of `if kind == ...` chains in five functions and the menu handler. Checked by `tools/sim/`: identical transcripts before and after | A new job kind becomes one entry | Medium: touches the core loop |
 | 4 (done; steps 1-4 smoke-tested in game) | Split `mogstocker.lua` into modules sharing one context table (`ms`). Done: step 1, the flags that change in `state`; step 2, the commands in `commands/` (main file 2,024 → 1,467 lines); step 3, Unity NMs in `mogstocker_unm.lua` (→ 1,343 lines; the stand-in gained a `unity_nm` scenario first, since nothing ran that code before); step 4, the job code in `jobs/` (→ 731 lines; first seven scenarios so that 25 of 28 deliberate breakages of the job code are caught, up from 10). step 5, the tick, packet handlers and record mode in `mogstocker_events.lua` (→ 602 lines; first a `record_mode` scenario and injected packets in the stand-in, so 15 of 15 deliberate breakages are caught, up from 9). Each step identical in the stand-in | Small files, no limit worries | Medium-high: many cross-references; an in-game smoke test per step |
-| 5 | A replay check: read `record.log` files and assert the data tables reproduce each recorded transaction | The data is checked against the recordings it came from | Low: Python only |
+| 5 (done) | `tools/replay.py`: reads the recordings and checks the data tables against them (menu steps, gem options, merit costs and key items, Delve anchors, orb costs and stores, the Curio catalog) | The data is checked against the recordings it came from | Low: Python only |
 
 Do them in order, one at a time, with the preflight green and an in-game smoke test between stages.
