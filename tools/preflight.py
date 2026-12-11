@@ -22,6 +22,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -281,6 +282,21 @@ def check_syntax(files):
     return None
 
 
+def check_store():
+    """Run tools/store_test.lua: the save/load helper is plain Lua, so LuaJIT can execute it here."""
+    path = shutil.which('luajit')
+    if not path:
+        warn('LuaJIT not found: tools/store_test.lua (the save/load helper) was NOT run')
+        return False
+    with tempfile.TemporaryDirectory() as tmp:
+        r = subprocess.run([path, os.path.join(ROOT, 'tools', 'store_test.lua'), ROOT, tmp],
+                           capture_output=True, text=True)
+    if r.returncode != 0:
+        for line in (r.stdout + r.stderr).strip().splitlines() or ['(no output)']:
+            fail(f'store_test.lua: {line}')
+    return True
+
+
 # ---------------------------------------------------------------- run
 def main():
     files = lua_files()
@@ -297,10 +313,12 @@ def main():
     check_window()
     check_docs()
     compiler = check_syntax(files)
+    store_ran = check_store()
 
     print('Mog Stocker preflight')
     print('=====================')
     print(f'{len(files)} Lua files checked' + (f', compiled with {compiler}' if compiler else ''))
+    if store_ran: print('save/load helper executed by tools/store_test.lua')
     for name, (n_locals, worst) in totals.items():
         print(f'  {name:26s} top-level locals {n_locals:3d}/{LOCAL_LIMIT}   largest function uses ~{worst:2d}/{UPVALUE_LIMIT} outer variables')
     for w in warnings: print('WARN ', w)

@@ -16,13 +16,14 @@ Nothing can be run outside the game, so every change ends with the player testin
 | State | What |
 |---|---|
 | **Tested in game, working** | Dimmian (all six Wildskeeper items), Pilgrim Moogle (Moglophone and Moglophone II), Incantrix, Curio shop at Port Windurst, phantom gems, Delve trading |
+| **Loads in game; saving not yet confirmed there** | `mogstocker_store.lua` (save/load helper, roadmap stage 2): the addon loads with it in game; outside the game LuaJIT ran it against files written by the old code and got identical data back. Confirm a save (switch a toggle, reload) |
 | **Built from a recording, not yet tested** | Malobra (Sinister Reign), Shami (deposit and orbs), Unity NM objectives, weekly Limbus `???` click, cooldown timers and reminders, per-approach re-check, merit check for gems, the window (both drawings), `//ms selftest` |
 | **Written, never built or run** | The nui window: `mogstocker_nui.lua` and `plugin/` (needs a 32-bit DLL built with MinGW) |
 | **Assumed, not seen** | Curio Moogle at Port San d'Oria; gem NPCs Trisvain and Raving Opossum behave like the tested ones |
 | **Unknown** | See section 4 |
 
-No Lua has ever been executed outside the game. `tools/preflight.py` checks structure and limits only; install
-LuaJIT so it also compiles every file.
+`tools/preflight.py` checks structure and limits; with LuaJIT installed (it is on the development machine) it also
+compiles every file and runs `tools/store_test.lua`. The save/load helper is the only Lua executed outside the game.
 
 ## 3. Where the data came from (so it can be checked, not guessed)
 
@@ -63,8 +64,8 @@ reproduce each recorded transaction is roadmap stage 5 in `DEVELOPING.md`.
 - Never guess a packet, option or id: new NPCs are learned from `//ms record` logs.
 
 ## 6. Good first tasks, in order
-1. Run `python tools/preflight.py`; install LuaJIT so it compiles every file; fix anything it finds.
-2. Roadmap stage 2: one persistence helper replacing the ten near-identical load/save blocks (same file format).
+1. ~~Run the preflight with LuaJIT~~ (done, 0 failures).
+2. ~~Roadmap stage 2: the persistence helper~~ (done; loads in game, confirm a save before stage 3).
 3. Roadmap stage 5: the recordings replay check.
 4. Roadmap stages 3 then 4, one at a time, with an in-game smoke test between each.
 5. Build the nui DLL if the player wants the game-style window.

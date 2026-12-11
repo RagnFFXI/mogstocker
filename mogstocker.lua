@@ -40,14 +40,15 @@ local busy, recording, paused = nil, false, false
 local last_try, warned, reminded = {}, {}, {}
 local approached = {}   -- [npc@zone] = the last time we saw the player within range of it
 
--- Stock list lives in its own file: the config library writes XML, and item
--- names with spaces/apostrophes cannot be XML element names.
+-- Saved lists live in plain Lua files next to the addon (mogstocker_store.lua reads and writes them): the
+-- config library writes XML, and item names with spaces/apostrophes cannot be XML element names.
+local store = require('mogstocker_store')
+local function saved_path(file) return windower.addon_path .. file end
+
 -- stock[name] = {enabled = true, stacks = 2}
-local stock_path = windower.addon_path .. 'stock.lua'
-local stock = (function()
-    local f = loadfile(stock_path)
-    return f and f() or {}
-end)()
+local stock_path = saved_path('stock.lua')
+local stock = store.load(stock_path)
+local function save_stock() store.save(stock_path, stock, {inline_at = 1}) end
 
 local function sorted_stock_names()
     local names = {}
@@ -56,168 +57,59 @@ local function sorted_stock_names()
     return names
 end
 
-local function save_stock()
-    local f = io.open(stock_path, 'w')
-    if not f then return end
-    f:write('return {\n')
-    for _, name in ipairs(sorted_stock_names()) do
-        local s = stock[name]
-        f:write(('    [%q] = {enabled = %s, stacks = %d},\n'):format(name, tostring(s.enabled ~= false), s.stacks))
-    end
-    f:write('}\n')
-    f:close()
-end
-
 -- Phantom gems the player wants kept stocked, in priority order: {'Avatar phantom gem', ...}
-local gems_path = windower.addon_path .. 'gems.lua'
-local gems = (function()
-    local f = loadfile(gems_path)
-    return f and f() or {}
-end)()
+local gems_path = saved_path('gems.lua')
+local gems = store.load(gems_path)
+local function save_gems() store.save(gems_path, gems) end
 
-local function save_gems()
-    local f = io.open(gems_path, 'w')
-    if not f then return end
-    f:write('return {\n')
-    for _, name in ipairs(gems) do f:write(('    %q,\n'):format(name)) end
-    f:write('}\n')
-    f:close()
-end
-
--- Delve planchette colors the player wants kept stocked: {'Celadon', 'Zaffre', ...}
-local delves_path = windower.addon_path .. 'delves.lua'
-local delves = (function()
-    local f = loadfile(delves_path)
-    if f then return f() end
-    local all = {}                                    -- first run: every color is on
+-- Delve planchette colors the player wants kept stocked: {'Celadon', 'Zaffre', ...}; on the first run every color is on
+local delves_path = saved_path('delves.lua')
+local delves = store.load(delves_path, function()
+    local all = {}
     for _, c in ipairs(delve_data.colors) do all[#all + 1] = c end
     return all
-end)()
-
-local function save_delves()
-    local f = io.open(delves_path, 'w')
-    if not f then return end
-    f:write('return {\n')
-    for _, name in ipairs(delves) do f:write(('    %q,\n'):format(name)) end
-    f:write('}\n')
-    f:close()
-end
+end)
+local function save_delves() store.save(delves_path, delves) end
 
 -- Records of Eminence objective ids learned for each Unity NM: unm_ids['Emperor Arthro'] = 825
-local unm_ids_path = windower.addon_path .. 'unm_ids.lua'
-local unm_ids = (function()
-    local f = loadfile(unm_ids_path)
-    return f and f() or {}
-end)()
+local unm_ids_path = saved_path('unm_ids.lua')
+local unm_ids = store.load(unm_ids_path)
+local function save_unm_ids() store.save(unm_ids_path, unm_ids) end
 
 -- an NM's objective id: a learned/overridden one wins, otherwise the id built into unm_data.lua
 local function unm_id_of(u) return unm_ids[u.name] or u.id end
-
-local function save_unm_ids()
-    local names = {}
-    for name in pairs(unm_ids) do names[#names + 1] = name end
-    table.sort(names)
-    local f = io.open(unm_ids_path, 'w')
-    if not f then return end
-    f:write('return {\n')
-    for _, name in ipairs(names) do f:write(('    [%q] = %d,\n'):format(name, unm_ids[name])) end
-    f:write('}\n')
-    f:close()
-end
 
 -- the active Records of Eminence objectives, from the latest Eminence Update packet (0x111)
 local roe_active, roe_count, roe_known = {}, 0, false
 local learning = nil     -- Unity NM name waiting for the next objective the player sets by hand
 -- objectives this addon set itself, per character, kept on disk so cleanup still works after a
 -- reload or relog: unm_active_all[character][objective id] = NM name
-local unm_active_path = windower.addon_path .. 'unm_active.lua'
-local unm_active_all = (function()
-    local f = loadfile(unm_active_path)
-    return f and f() or {}
-end)()
-
-local function save_unm_active()
-    local f = io.open(unm_active_path, 'w')
-    if not f then return end
-    f:write('return {\n')
-    for c, ids in pairs(unm_active_all) do
-        f:write(('    [%q] = {\n'):format(c))
-        for id, name in pairs(ids) do f:write(('        [%d] = %q,\n'):format(id, name)) end
-        f:write('    },\n')
-    end
-    f:write('}\n')
-    f:close()
-end
+local unm_active_path = saved_path('unm_active.lua')
+local unm_active_all = store.load(unm_active_path)
+local function save_unm_active() store.save(unm_active_path, unm_active_all) end
 
 -- When timed key items (Moglophone, Mystical canteen) were collected, per character:
 -- timers[name][key] = {taken = {unix times}, backoff = unix time}
-local timers_path = windower.addon_path .. 'timers.lua'
-local timers = (function()
-    local f = loadfile(timers_path)
-    return f and f() or {}
-end)()
-
+local timers_path = saved_path('timers.lua')
+local timers = store.load(timers_path)
 local function save_timers()
-    local f = io.open(timers_path, 'w')
-    if not f then return end
-    f:write('-- per character: [name][timer key] = {taken = {unix times collected}, backoff = unix time}\nreturn {\n')
-    local chars = {}
-    for c in pairs(timers) do chars[#chars + 1] = c end
-    table.sort(chars)
-    for _, c in ipairs(chars) do
-        f:write(('    [%q] = {\n'):format(c))
-        local keys = {}
-        for k in pairs(timers[c]) do keys[#keys + 1] = k end
-        table.sort(keys)
-        for _, k in ipairs(keys) do
-            local r = timers[c][k]
-            f:write(('        [%q] = {taken = {%s}, backoff = %d},\n'):format(
-                k, table.concat(r.taken or {}, ', '), r.backoff or 0))
-        end
-        f:write('    },\n')
-    end
-    f:write('}\n')
-    f:close()
+    store.save(timers_path, timers,
+        {header = '-- per character: [name][timer key] = {taken = {unix times collected}, backoff = unix time}'})
 end
 
 -- Weekly Limbus ??? clicks, per character and zone: limbus[name][zone] = {received = unix, backoff = unix}
-local limbus_path = windower.addon_path .. 'limbus.lua'
-local limbus = (function()
-    local f = loadfile(limbus_path)
-    return f and f() or {}
-end)()
-
+local limbus_path = saved_path('limbus.lua')
+local limbus = store.load(limbus_path)
 local function save_limbus()
-    local f = io.open(limbus_path, 'w')
-    if not f then return end
-    f:write('-- per character and zone: when the weekly code was last received, and a retry-after time\nreturn {\n')
-    for c, zones in pairs(limbus) do
-        f:write(('    [%q] = {\n'):format(c))
-        for z, r in pairs(zones) do
-            f:write(('        [%q] = {received = %d, backoff = %d},\n'):format(z, r.received or 0, r.backoff or 0))
-        end
-        f:write('    },\n')
-    end
-    f:write('}\n')
-    f:close()
+    store.save(limbus_path, limbus,
+        {header = '-- per character and zone: when the weekly code was last received, and a retry-after time'})
 end
 
 -- On/off switches for each automatic job (set in the //ms ui window), kept in toggles.lua.
 -- Everything is on unless switched off, except the Curio shop, which starts off.
-local toggles_path = windower.addon_path .. 'toggles.lua'
-local toggles = (function()
-    local f = loadfile(toggles_path)
-    return f and f() or {}
-end)()
-
-local function save_toggles()
-    local f = io.open(toggles_path, 'w')
-    if not f then return end
-    f:write('return {\n')
-    for k, v in pairs(toggles) do f:write(('    [%q] = %s,\n'):format(k, tostring(v))) end
-    f:write('}\n')
-    f:close()
-end
+local toggles_path = saved_path('toggles.lua')
+local toggles = store.load(toggles_path)
+local function save_toggles() store.save(toggles_path, toggles) end
 
 local function toggle_on(name)
     if not name then return true end
@@ -227,20 +119,9 @@ local function toggle_on(name)
 end
 
 -- Orbs to keep stocked from Shami: {'Cloudy Orb', 'Atropos Orb', ...}
-local orbs_path = windower.addon_path .. 'orbs.lua'
-local orbs = (function()
-    local f = loadfile(orbs_path)
-    return f and f() or {}
-end)()
-
-local function save_orbs()
-    local f = io.open(orbs_path, 'w')
-    if not f then return end
-    f:write('return {\n')
-    for _, name in ipairs(orbs) do f:write(('    %q,\n'):format(name)) end
-    f:write('}\n')
-    f:close()
-end
+local orbs_path = saved_path('orbs.lua')
+local orbs = store.load(orbs_path)
+local function save_orbs() store.save(orbs_path, orbs) end
 
 ----------------------------------------------------------------------
 -- helpers
