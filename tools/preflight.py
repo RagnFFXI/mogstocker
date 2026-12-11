@@ -277,6 +277,18 @@ def check_docs():
             warn(f'README.md: the command `{cmd}` is not documented')
 
 
+# ---------------------------------------------------------------- git
+def check_not_ignored(files):
+    """A code file that .gitignore matches is silently left out of every commit (jobs/timers.lua once was, by
+    a pattern meant for the saved timers.lua)."""
+    git = shutil.which('git')
+    if not git or not os.path.isdir(os.path.join(ROOT, '.git')):
+        return
+    r = subprocess.run([git, '-C', ROOT, 'check-ignore', '--'] + [rel(f) for f in files], capture_output=True, text=True)
+    for line in r.stdout.splitlines():
+        fail(f'{line}: ignored by .gitignore, so it would never be committed')
+
+
 # ---------------------------------------------------------------- real syntax check, if a Lua is installed
 def check_syntax(files):
     """Compile every file with a real Lua if one is on the PATH (LuaJIT is what Windower embeds)."""
@@ -373,6 +385,7 @@ def main():
     check_data()
     check_window()
     check_docs()
+    check_not_ignored(files)
     compiler = check_syntax(files)
     store_ran = check_store()
     sim_ran = check_sim('--update-sim' in sys.argv)

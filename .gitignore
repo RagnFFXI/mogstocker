@@ -1,17 +1,18 @@
-# the player's own saved data and logs (per character, never commit)
-stock.lua
-gems.lua
-delves.lua
-orbs.lua
-toggles.lua
-timers.lua
-limbus.lua
-unm_ids.lua
-unm_active.lua
-record.log
-visits.log
-chat.log
-data/settings.xml
+# the player's own saved data and logs (per character, never commit). Anchored with / so that
+# jobs/timers.lua and jobs/limbus.lua, which are code, are not ignored
+/stock.lua
+/gems.lua
+/delves.lua
+/orbs.lua
+/toggles.lua
+/timers.lua
+/limbus.lua
+/unm_ids.lua
+/unm_active.lua
+/record.log
+/visits.log
+/chat.log
+/data/settings.xml
 
 # raw packet recordings from the player's own sessions: keep local
 recordings/
