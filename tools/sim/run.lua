@@ -26,7 +26,8 @@ local sim = require('sim')
 local dir = tmp .. '/' .. only
 os.execute(('rm -rf %q && mkdir -p %q'):format(dir, dir))
 sim.root = root
-sim.build_resources(root, {no_gems = (only == 'gems_unrecorded')})
+sim.build_resources(root, {no_gems = (only == 'gems_unrecorded'),
+                           no_ki = (only == 'unknown_key_item') and 'Macabre simulacrum' or nil})
 sim.install(dir)
 sim.files = function(files)
     for name, text in pairs(files) do

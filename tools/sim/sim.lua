@@ -107,6 +107,7 @@ function sim.build_resources(root, opts)
         for _, j in ipairs(e.jobs) do
             if j.kind == 'ki' and j.name == 'Moglophone II' then
                 for id = 3234, 3236 do add_ki(id, j.name) end       -- one id per copy held (npc_data.lua)
+            elseif j.kind == 'ki' and j.name == opts.no_ki then      -- a name the game does not know
             elseif j.kind == 'ki' then ki(j.name)
             elseif j.kind == 'ki_set' then for _, n in ipairs(j.names) do ki(n) end
             end
@@ -149,6 +150,23 @@ function sim.give_ki_copy(name)
             if not held then return sim.give_ki(name, id) end
         end
     end
+end
+
+-- the player uses up (or otherwise loses) a key item
+function sim.take_ki(name)
+    for i, id in ipairs(world.kis) do
+        if res.key_items[id].en == name then
+            table.remove(world.kis, i)
+            note('world: key item %s (%d) gone', name, id)
+            return
+        end
+    end
+end
+
+-- an NPC or other mob moves to `dist` yalms from the player
+function sim.move(m, dist)
+    m.distance = dist ^ 2
+    note('world: %s now %s yalms away', m.name, tostring(dist))
 end
 
 local function bag(b)
@@ -222,6 +240,12 @@ function sim.outgoing(id, fields)
     parsed[data] = fields
     note('player out 0x%03X %s', id, fields_text(fields))
     dispatch('outgoing chunk', id, data, data, false, false)
+end
+
+-- the player logs in (again): the addon gets its login event
+function sim.login()
+    note('login')
+    dispatch('login', world.player)
 end
 
 -- the player zones: the world moves to `name` and the addon gets its zone change event

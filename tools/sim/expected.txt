@@ -115,6 +115,11 @@ return {
 [   2.75] out 0x05B Automated Message=false Menu ID=600 Option Index=3 Target=17700001 Target Index=201 Zone=77 _unknown1=0
 [   2.75] world: key item Mystical canteen (60001) received
 [   4.00] chat: [Mog Stocker] Noted: Mystical canteen collected. That charge is back in 21 hours.
+[  40.00] command: //ms timer
+[  40.00] chat: [Mog Stocker] Moglophone at Pilgrim Moogle (Rabao): no history yet (assumed ready)
+[  40.00] chat: [Mog Stocker] Mystical canteen at Incantrix (Reisenjima): 2 of 3 ready, next charge back in 20h 59m [you hold one]
+[  40.00] chat: [Mog Stocker]     last menu reading: 3 of 3 ready (unconfirmed decoding)
+[  40.00] chat: [Mog Stocker] Estimates come from collections seen on this character, not read from the NPC.
 ---- timers.lua
 -- per character: [name][timer key] = {taken = {unix times collected}, backoff = unix time}
 return {
@@ -226,6 +231,12 @@ return {"Avatar phantom gem", "Feared One phantom gem", "Sim gem 16"}
 [   6.00] world: Phobos Orb handed over
 [   6.75] chat: [Mog Stocker] Bought Cloudy Orb.
 [   8.75] chat: [Mog Stocker] Bought Phobos Orb.
+[  90.00] command: //ms orb seals
+[  90.00] chat: [Mog Stocker]   stored Beastmen's Seals: 20
+[  90.00] chat: [Mog Stocker]   stored Kindred's Seals: 40
+[  90.00] chat: [Mog Stocker]   stored Kindred's Crests: 5
+[  90.00] chat: [Mog Stocker]   stored High Kindred's Crests: 0
+[  90.00] chat: [Mog Stocker]   stored Sacred Kindred's Crests: 0
 ---- orbs.lua
 return {"Cloudy Orb", "Phobos Orb", "Themis Orb"}
 ==== shami_edges
@@ -286,14 +297,19 @@ return {"Cloudy Orb", "Atropos Orb", "Microcosmic Orb"}
 ==== curio_shop_bags_full
 [   1.00] chat: [Mog Stocker] Skipped: No such item (unknown item)
 [   1.00] chat: [Mog Stocker] Order cancelled: needs 1 free slot(s), only 0 free. Make space, then //ms resume.
-[  10.00] command: //ms resume
-[  10.00] chat: [Mog Stocker] Resumed.
+[  10.00] command: //ms status
+[  10.00] chat: [Mog Stocker] enabled=true paused=true recording=false range=5.5 zone=Port Bastok
+[  40.00] command: //ms resume
+[  40.00] chat: [Mog Stocker] Resumed.
+[  41.00] chat: [Mog Stocker] Skipped: No such item (unknown item)
+[  41.00] chat: [Mog Stocker] Order cancelled: needs 1 free slot(s), only 0 free. Make space, then //ms resume.
 ---- stock.lua
 return {["Sim item 4112"] = {stacks = 1}, ["No such item"] = {stacks = 1}}
 ---- toggles.lua
 return {curio = true}
 ==== curio_shop
-[   1.00] chat: [Mog Stocker] Buying 12x Sim item 4112, 24x Sim item 4219 for about 13200 gil. Hold still for a moment.
+[   1.00] chat: [Mog Stocker] Skipped: Sim item 6311 (short 21, not enough gil)
+[   1.00] chat: [Mog Stocker] Buying 12x Sim item 4112, 12x Sim item 5308, 3x Sim item 6311 for about 95850 gil. Hold still for a moment.
 [   1.00] run false
 [   1.00] out 0x01A Category=0 Param=0 Target=17300001 Target Index=601
 [   1.50] in  0x034 Menu ID=900 NPC=17300001 Zone=77
@@ -309,12 +325,19 @@ return {curio = true}
 [   6.25] out 0x05B Automated Message=false Menu ID=900 Option Index=2 Target=17300001 Target Index=601 Zone=77 _unknown1=0
 [   6.75] in  0x03C Item 1=4219 Item 10=4228 Item 11=4229 Item 12=5332 Item 13=5333 Item 14=5334 Item 15=5335 Item 16=5336 Item 17=5337 Item 18=5338 Item 19=5339 Item 2=4220 Item 20=5340 Item 21=5341 Item 22=5342 Item 23=5353 Item 24=5359 Item 25=5363 Item 26=5416 Item 27=5819 Item 28=5820 Item 29=5821 Item 3=4221 Item 30=5822 Item 31=5823 Item 32=5871 Item 33=5872 Item 34=5873 Item 35=5912 Item 36=5913 Item 37=5914 Item 38=5915 Item 39=6137 Item 4=4222 Item 40=6138 Item 41=6139 Item 42=6140 Item 43=6141 Item 44=6142 Item 45=6143 Item 46=6200 Item 47=6201 Item 48=6202 Item 49=6204 Item 5=4223 Item 50=6205 Item 51=6206 Item 52=6208 Item 53=6209 Item 54=6210 Item 55=6269 Item 56=6270 Item 57=6271 Item 58=6278 Item 59=6279 Item 6=4224 Item 60=6280 Item 61=6281 Item 62=6282 Item 63=6297 Item 64=6298 Item 65=6299 Item 66=6302 Item 67=6303 Item 68=6304 Item 69=6306 Item 7=4225 Item 70=6308 Item 71=6309 Item 72=6310 Item 73=6311 Item 8=4226 Item 9=4227 Price 1=400 Price 10=3500 Price 11=5580 Price 12=8800 Price 13=3150 Price 14=1200 Price 15=1250 Price 16=2400 Price 17=1500 Price 18=2100 Price 19=2100 Price 2=680 Price 20=4800 Price 21=2400 Price 22=7100 Price 23=4800 Price 24=600 Price 25=1920 Price 26=7600 Price 27=9900 Price 28=9460 Price 29=9790 Price 3=1350 Price 30=9680 Price 31=9900 Price 32=11880 Price 33=11880 Price 34=12000 Price 35=13910 Price 36=13780 Price 37=13910 Price 38=14040 Price 39=15400 Price 4=2340 Price 40=15820 Price 41=15400 Price 42=15820 Price 43=15400 Price 44=15400 Price 45=15820 Price 46=18450 Price 47=17610 Price 48=18450 Price 49=18450 Price 5=3500 Price 50=17610 Price 51=18450 Price 52=18450 Price 53=17610 Price 54=18450 Price 55=19050 Price 56=19050 Price 57=19050 Price 58=19050 Price 59=19050 Price 6=7000 Price 60=18750 Price 61=18750 Price 62=18750 Price 63=2280 Price 64=4640 Price 65=1400 Price 66=7000 Price 67=9900 Price 68=17610 Price 69=19050 Price 7=1200 Price 70=19050 Price 71=19050 Price 72=18750 Price 73=18750 Price 8=2040 Price 9=400 Shop Slot 1=512 Shop Slot 10=539 Shop Slot 11=540 Shop Slot 12=521 Shop Slot 13=518 Shop Slot 14=533 Shop Slot 15=534 Shop Slot 16=538 Shop Slot 17=535 Shop Slot 18=537 Shop Slot 19=536 Shop Slot 2=513 Shop Slot 20=560 Shop Slot 21=558 Shop Slot 22=561 Shop Slot 23=559 Shop Slot 24=556 Shop Slot 25=557 Shop Slot 26=562 Shop Slot 27=522 Shop Slot 28=541 Shop Slot 29=542 Shop Slot 3=515 Shop Slot 30=563 Shop Slot 31=564 Shop Slot 32=523 Shop Slot 33=543 Shop Slot 34=565 Shop Slot 35=524 Shop Slot 36=544 Shop Slot 37=566 Shop Slot 38=567 Shop Slot 39=525 Shop Slot 4=517 Shop Slot 40=526 Shop Slot 41=546 Shop Slot 42=547 Shop Slot 43=545 Shop Slot 44=568 Shop Slot 45=569 Shop Slot 46=529 Shop Slot 47=527 Shop Slot 48=528 Shop Slot 49=550 Shop Slot 5=519 Shop Slot 50=548 Shop Slot 51=549 Shop Slot 52=572 Shop Slot 53=570 Shop Slot 54=571 Shop Slot 55=531 Shop Slot 56=555 Shop Slot 57=575 Shop Slot 58=553 Shop Slot 59=554 Shop Slot 6=520 Shop Slot 60=530 Shop Slot 61=552 Shop Slot 62=574 Shop Slot 63=577 Shop Slot 64=578 Shop Slot 65=576 Shop Slot 66=579 Shop Slot 67=580 Shop Slot 68=581 Shop Slot 69=582 Shop Slot 7=514 Shop Slot 70=583 Shop Slot 71=584 Shop Slot 72=551 Shop Slot 73=573 Shop Slot 8=516 Shop Slot 9=532
 [   6.75]     (the addon suppressed it)
-[   7.75] out 0x083 Count=12 Shop Slot=0
-[   8.50] out 0x083 Count=12 Shop Slot=0
-[   9.25] chat: [Mog Stocker] Requested 24x Sim item 4219.
-[  10.25] chat: [Mog Stocker] Restock finished.
+[   7.75] out 0x083 Count=3 Shop Slot=61
+[   8.50] chat: [Mog Stocker] Requested 3x Sim item 6311.
+[   9.50] out 0x01A Category=0 Param=0 Target=17300001 Target Index=601
+[  10.00] in  0x034 Menu ID=900 NPC=17300001 Zone=77
+[  10.00]     (the addon suppressed it)
+[  10.50] out 0x05B Automated Message=false Menu ID=900 Option Index=3 Target=17300001 Target Index=601 Zone=77 _unknown1=0
+[  11.00] in  0x03C Item 1=5308 Item 10=5317 Item 11=5318 Item 12=5319 Item 13=5417 Item 14=5734 Item 15=5863 Item 16=5864 Item 17=5865 Item 18=5866 Item 19=5867 Item 2=5309 Item 20=5868 Item 21=5869 Item 22=6265 Item 23=6266 Item 3=5310 Item 4=5311 Item 5=5312 Item 6=5313 Item 7=5314 Item 8=5315 Item 9=5316 Price 1=3000 Price 10=5000 Price 11=5000 Price 12=3850 Price 13=3850 Price 14=5000 Price 15=5000 Price 16=5000 Price 17=5000 Price 18=5000 Price 19=14000 Price 2=3000 Price 20=19000 Price 21=19000 Price 22=5000 Price 23=5000 Price 3=3000 Price 4=3000 Price 5=3000 Price 6=3000 Price 7=5000 Price 8=5000 Price 9=5000 Shop Slot 1=512 Shop Slot 10=521 Shop Slot 11=522 Shop Slot 12=523 Shop Slot 13=524 Shop Slot 14=525 Shop Slot 15=526 Shop Slot 16=527 Shop Slot 17=528 Shop Slot 18=529 Shop Slot 19=530 Shop Slot 2=513 Shop Slot 20=531 Shop Slot 21=532 Shop Slot 22=533 Shop Slot 23=534 Shop Slot 3=514 Shop Slot 4=515 Shop Slot 5=516 Shop Slot 6=517 Shop Slot 7=518 Shop Slot 8=519 Shop Slot 9=520
+[  11.00]     (the addon suppressed it)
+[  12.00] out 0x083 Count=12 Shop Slot=0
+[  12.75] chat: [Mog Stocker] Requested 12x Sim item 5308.
+[  13.75] chat: [Mog Stocker] Restock finished.
 ---- stock.lua
-return {["Sim item 4112"] = {enabled = true, stacks = 1}, ["Sim item 4219"] = {stacks = 2}}
+return {["Sim item 4112"] = {enabled = true, stacks = 1}, ["Sim item 6311"] = {stacks = 2}, ["Sim item 5308"] = {stacks = 1}}
 ---- toggles.lua
 return {curio = true}
 ==== limbus_click
@@ -371,6 +394,102 @@ return {
 return {"Avatar phantom gem"}
 ---- orbs.lua
 return {"Cloudy Orb"}
+==== malobra_fresh_approach
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Requesting Macabre simulacrum from Malobra. Hold still for a moment.
+[   1.00] out 0x01A Category=0 Param=0 Target=17900001 Target Index=101
+[   1.50] in  0x034 Menu ID=500 NPC=17900001 Zone=77
+[   1.50]     (the addon suppressed it)
+[   2.00] out 0x05B Automated Message=true Menu ID=500 Option Index=1 Target=17900001 Target Index=101 Zone=77 _unknown1=0
+[   3.00] out 0x05B Automated Message=true Menu ID=500 Option Index=2 Target=17900001 Target Index=101 Zone=77 _unknown1=0
+[   4.00] out 0x05B Automated Message=false Menu ID=500 Option Index=2 Target=17900001 Target Index=101 Zone=77 _unknown1=0
+[   4.00] world: key item Macabre simulacrum (60002) received
+[  20.00] world: key item Macabre simulacrum (60002) gone
+[  80.00] world: Malobra now 50 yalms away
+[ 120.00] world: Malobra now 3 yalms away
+[ 121.00] run false
+[ 121.00] chat: [Mog Stocker] Requesting Macabre simulacrum from Malobra. Hold still for a moment.
+[ 121.00] out 0x01A Category=0 Param=0 Target=17900001 Target Index=101
+[ 121.50] in  0x034 Menu ID=500 NPC=17900001 Zone=77
+[ 121.50]     (the addon suppressed it)
+[ 122.00] out 0x05B Automated Message=true Menu ID=500 Option Index=1 Target=17900001 Target Index=101 Zone=77 _unknown1=0
+[ 123.00] out 0x05B Automated Message=true Menu ID=500 Option Index=2 Target=17900001 Target Index=101 Zone=77 _unknown1=0
+[ 124.00] out 0x05B Automated Message=false Menu ID=500 Option Index=2 Target=17900001 Target Index=101 Zone=77 _unknown1=0
+[ 124.00] world: key item Macabre simulacrum (60002) received
+==== npc_silent
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Requesting Macabre simulacrum from Malobra. Hold still for a moment.
+[   1.00] out 0x01A Category=0 Param=0 Target=17900001 Target Index=101
+[  16.00] chat: [Mog Stocker] Timed out waiting for Malobra
+==== curio_silent
+[   1.00] chat: [Mog Stocker] Buying 12x Sim item 4112 for about 3600 gil. Hold still for a moment.
+[   1.00] run false
+[   1.00] out 0x01A Category=0 Param=0 Target=17300001 Target Index=601
+[  11.00] chat: [Mog Stocker] Shop did not respond. Aborting. Re-run //ms record if this keeps happening.
+---- stock.lua
+return {["Sim item 4112"] = {stacks = 1}}
+---- toggles.lua
+return {curio = true}
+==== unknown_key_item
+[   1.00] chat: [Mog Stocker] Unknown key item name: Macabre simulacrum (run //ms check)
+==== limbus_nothing
+[   1.00] chat: [Mog Stocker] Clicking ??? in Apollyon.
+[   1.00] out 0x01A Category=0 Param=0 Target=17200649 Target Index=649
+[   8.00] chat: [Mog Stocker] No Apollyon Code received (probably already clicked this week). Trying again in an hour.
+[3608.00] chat: [Mog Stocker] Clicking ??? in Apollyon.
+[3608.00] out 0x01A Category=0 Param=0 Target=17200649 Target Index=649
+[3615.00] chat: [Mog Stocker] No Apollyon Code received (probably already clicked this week). Trying again in an hour.
+---- limbus.lua
+-- per character and zone: when the weekly code was last received, and a retry-after time
+return {
+    ["Simtester"] = {
+        ["Apollyon"] = {backoff = 1765407215, received = 0},
+    },
+}
+==== limbus_code_held
+
+==== timers_by_hand
+[  25.00] world: key item Mystical canteen (60001) received
+[  26.00] chat: [Mog Stocker] Noted: Mystical canteen collected. That charge is back in 21 hours.
+[  35.00] world: key item Moglophone (60000) received
+[  36.00] chat: [Mog Stocker] Noted: Moglophone collected. That charge is back in 21 hours.
+[ 145.00] zone change: Rabao
+[ 178.00] login
+[ 211.00] world: key item Mystical canteen (60001) gone
+[ 230.00] chat: [Mog Stocker] Mystical canteen is ready to collect from Incantrix (Reisenjima), about 2 waiting there.
+[ 311.00] world: key item Mystical canteen (60001) received
+[ 316.00] chat: [Mog Stocker] Noted: Mystical canteen collected. That charge is back in 21 hours.
+[ 321.00] world: key item Mystical canteen (60001) gone
+[ 341.00] world: key item Mystical canteen (60001) received
+[ 351.00] world: key item Mystical canteen (60001) gone
+[ 380.00] chat: [Mog Stocker] Mystical canteen is ready to collect from Incantrix (Reisenjima).
+[ 451.00] world: key item Mystical canteen (60001) received
+[ 456.00] chat: [Mog Stocker] Noted: Mystical canteen collected. That charge is back in 21 hours.
+[ 461.00] world: key item Mystical canteen (60001) gone
+[ 561.00] world: key item Mystical canteen (60001) received
+[ 566.00] chat: [Mog Stocker] Noted: Mystical canteen collected. That charge is back in 21 hours.
+[ 571.00] command: //ms timer
+[ 571.00] chat: [Mog Stocker] Moglophone at Pilgrim Moogle (Rabao): none ready, next in 20h 51m [you hold one]
+[ 571.00] chat: [Mog Stocker] Mystical canteen at Incantrix (Reisenjima): none ready, next in 20h 55m [you hold one]
+[ 571.00] chat: [Mog Stocker] Estimates come from collections seen on this character, not read from the NPC.
+[ 571.00] world: key item Moglophone (60000) gone
+[72571.00] command: //ms timer
+[72571.00] chat: [Mog Stocker] Moglophone at Pilgrim Moogle (Rabao): none ready, next in 0h 51m
+[72571.00] chat: [Mog Stocker] Mystical canteen at Incantrix (Reisenjima): none ready, next in 0h 55m [you hold one]
+[72571.00] chat: [Mog Stocker] Estimates come from collections seen on this character, not read from the NPC.
+[75650.00] chat: [Mog Stocker] Moglophone is ready to collect from Pilgrim Moogle (Rabao).
+[76171.00] command: //ms timer
+[76171.00] chat: [Mog Stocker] Moglophone at Pilgrim Moogle (Rabao): 1 of 1 ready
+[76171.00] chat: [Mog Stocker] Mystical canteen at Incantrix (Reisenjima): 3 of 3 ready [you hold one]
+[76171.00] chat: [Mog Stocker] Estimates come from collections seen on this character, not read from the NPC.
+---- timers.lua
+-- per character: [name][timer key] = {taken = {unix times collected}, backoff = unix time}
+return {
+    ["Simtester"] = {
+        ["canteen"] = {backoff = 0, taken = {1765400316, 1765400456, 1765400566}},
+        ["moglophone"] = {backoff = 0, taken = {1765400036}},
+    },
+}
 ==== unity_nm
 [   0.00] in  0x111 RoE Quest ID 1=4001
 [   1.00] chat: [Mog Stocker] Setting the Records of Eminence objective for Hugemaw Harold.

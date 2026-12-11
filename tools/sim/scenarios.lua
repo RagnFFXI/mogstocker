@@ -72,6 +72,7 @@ add('incantrix_canteen', function(sim)
     end})
     sim.start()
     sim.run(40)
+    sim.command('timer')                                          -- shows what the NPC's menu reported
 end)
 
 add('dimmian_ki_set', function(sim)
@@ -158,6 +159,7 @@ add('shami_deposit_and_orbs', function(sim)
         end})
     sim.start()
     sim.run(90)
+    sim.command('orb seals')                                      -- balances after the purchases
 end)
 
 -- ten single seals (two trades of up to 8), a balance exactly at the cost, one short, one that never arrives
@@ -203,6 +205,8 @@ add('curio_shop_bags_full', function(sim)
     sim.add_mob({id = 17300001, index = 601, name = 'Curio Vendor Moogle', dist = 3})
     sim.start()
     sim.run(10)
+    sim.command('status')                                         -- paused by the cancelled order
+    sim.run(30)                                                   -- and stays paused: no new attempt
     sim.command('resume')
     sim.run(3)
 end)
@@ -211,11 +215,15 @@ add('curio_shop', function(sim)
     sim.world.zone = 'Port Bastok'
     sim.world.gil = 100000
     local cat = dofile(sim.root .. '/curio_catalog.lua')
-    local opt2
-    for id, c in pairs(cat) do if c.option == 2 and (not opt2 or id < opt2) then opt2 = id end end
+    -- three menu categories, whose names sort 1, 3, 2: the visit still goes category 1, 2, 3
+    local opt2, opt3
+    for id, c in pairs(cat) do
+        if c.option == 2 and (not opt2 or id > opt2) then opt2 = id end
+        if c.option == 3 and (not opt3 or id < opt3) then opt3 = id end
+    end
     sim.files({['toggles.lua'] = 'return {curio = true}',
-               ['stock.lua'] = ('return {["Sim item 4112"] = {enabled = true, stacks = 1}, ["Sim item %d"] = {stacks = 2}}')
-                   :format(opt2)})
+               ['stock.lua'] = ('return {["Sim item 4112"] = {enabled = true, stacks = 1}, ["Sim item %d"] = {stacks = 2},'
+                   .. ' ["Sim item %d"] = {stacks = 1}}'):format(opt2, opt3)})
     local npc = sim.add_mob({id = 17300001, index = 601, name = 'Curio Vendor Moogle', dist = 3})
     local live = {}
     replies(sim, npc, {menu = 900,
@@ -258,6 +266,103 @@ add('commands', function(sim)
     for _, c in ipairs({'why', 'check', 'selftest', 'status', 'toggles', 'list', 'orb list', 'gem list', 'delve list'}) do
         sim.command(c)
     end
+end)
+
+-- Malobra again: a used key item is replaced at once when the player comes back to the NPC, but not while they
+-- stay beside it (the retry wait applies then)
+add('malobra_fresh_approach', function(sim)
+    sim.world.zone = "Ra'Kaznar Inner Court"
+    local npc = sim.add_mob({id = 17900001, index = 101, name = 'Malobra', dist = 3})
+    replies(sim, npc, {menu = 500, on_choice = function(f)
+        if f['Option Index'] == 2 and not f['Automated Message'] then sim.give_ki('Macabre simulacrum') end
+    end})
+    sim.start()
+    sim.run(20)
+    sim.take_ki('Macabre simulacrum')
+    sim.run(60)                                                   -- still beside it: no new request
+    sim.move(npc, 50)
+    sim.run(40)
+    sim.move(npc, 3)
+    sim.run(20)                                                   -- back again: asks at once
+end)
+
+-- an NPC that never answers the poke, and a Curio shop that never answers either
+add('npc_silent', function(sim)
+    sim.world.zone = "Ra'Kaznar Inner Court"
+    sim.add_mob({id = 17900001, index = 101, name = 'Malobra', dist = 3})
+    sim.start()
+    sim.run(30)
+end)
+add('curio_silent', function(sim)
+    sim.world.zone = 'Port Bastok'
+    sim.world.gil = 100000
+    sim.files({['toggles.lua'] = 'return {curio = true}', ['stock.lua'] = 'return {["Sim item 4112"] = {stacks = 1}}'})
+    sim.add_mob({id = 17300001, index = 601, name = 'Curio Vendor Moogle', dist = 3})
+    sim.start()
+    sim.run(30)
+end)
+
+-- a job whose key item name the game does not know: one warning, no visit
+add('unknown_key_item', function(sim)
+    sim.world.zone = "Ra'Kaznar Inner Court"
+    sim.add_mob({id = 17900001, index = 101, name = 'Malobra', dist = 3})
+    sim.start()
+    sim.run(30)
+end)
+
+-- Limbus: a click that brings nothing waits an hour; a code already held means no click at all
+add('limbus_nothing', function(sim)
+    sim.world.zone = 'Apollyon'
+    local npc = sim.add_mob({id = 17200649, index = 649, name = '???', dist = 3})
+    replies(sim, npc, {})
+    sim.start()
+    sim.run(20)
+    sim.run(1200)                                                 -- past the 10-minute click guard: still waiting
+    sim.run(2500)                                                 -- past the hour: clicks again
+end)
+add('limbus_code_held', function(sim)
+    sim.world.zone = 'Apollyon'
+    sim.put_item('Apollyon Code', 1)
+    sim.add_mob({id = 17200649, index = 649, name = '???', dist = 3})
+    sim.start()
+    sim.run(20)
+end)
+
+-- timed key items collected by hand, away from the NPC: each collection is noticed and starts its timer; a key
+-- item list that empties and refills after a zone change or a login is not taken for a collection; the canteen
+-- keeps only its last three collections, and two noticed within 90 s count once; a reminder comes once a used item can be collected again
+add('timers_by_hand', function(sim)
+    sim.world.zone = 'Rabao'
+    sim.start()
+    sim.run(25)                                                   -- past the quiet time after loading
+    sim.give_ki('Mystical canteen')
+    sim.run(10)
+    sim.give_ki('Moglophone')
+    sim.run(10)
+    local function flicker()                                     -- the list is empty for a moment, then refills
+        local kis = sim.world.kis
+        sim.world.kis = {}
+        sim.run(3)
+        sim.world.kis = kis
+        sim.run(30)
+    end
+    sim.run(100)                                                  -- past the 90 s guard, so it cannot hide a mistake
+    sim.zone_to('Rabao')
+    flicker()
+    sim.login()
+    flicker()
+    for i, gap in ipairs({100, 20, 100, 100}) do                  -- more canteens, each used first; the one 20 s
+        sim.take_ki('Mystical canteen')                           -- after the last is within the 90 s guard
+        sim.run(gap)
+        sim.give_ki('Mystical canteen')
+        sim.run(10)
+    end
+    sim.command('timer')
+    sim.take_ki('Moglophone')
+    sim.run(20 * 3600)
+    sim.command('timer')                                          -- about an hour left
+    sim.run(3600)                                                 -- ready: one reminder
+    sim.command('timer')
 end)
 
 -- every command in the README, so moving the command code can be checked line by line
