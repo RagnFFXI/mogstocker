@@ -215,6 +215,22 @@ end
 
 sim.on_outgoing = function() end        -- set by the scenario: the NPC's scripted replies
 
+-- a packet the player's own client sends (the player acting by hand, not the addon): the addon sees it uninjected
+function sim.outgoing(id, fields)
+    packet_n = packet_n + 1
+    local data = ('player-%d'):format(packet_n)
+    parsed[data] = fields
+    note('player out 0x%03X %s', id, fields_text(fields))
+    dispatch('outgoing chunk', id, data, data, false, false)
+end
+
+-- the player zones: the world moves to `name` and the addon gets its zone change event
+function sim.zone_to(name)
+    world.zone = name
+    note('zone change: %s', name)
+    dispatch('zone change', zone_by_name[name], 0)
+end
+
 local packets = {
     new = function(dir, id, fields) return {dir = dir, id = id, fields = fields or {}} end,
     inject = function(p)

@@ -261,6 +261,32 @@ add('commands', function(sim)
 end)
 
 -- every command in the README, so moving the command code can be checked line by line
+-- Unity NMs: set the zone's objective near a junction, cancel it after zoning, warn when all 30 slots are used,
+-- and learn an objective id from one the player sets by hand. Objective ids are those in unm_data.lua.
+add('unity_nm', function(sim)
+    sim.world.zone = 'East Ronfaure'
+    sim.add_mob({id = 17100001, index = 701, name = 'Ethereal Junction', dist = 8})
+    sim.start()
+    sim.incoming(0x111, {['RoE Quest ID 1'] = 4001})
+    sim.run(3)                                                    -- sets Hugemaw Harold (817)
+    sim.incoming(0x111, {['RoE Quest ID 1'] = 4001, ['RoE Quest ID 2'] = 817})
+    sim.run(70)                                                   -- already active: nothing more
+    sim.zone_to('South Gustaberg')
+    sim.run(8)                                                    -- clears 817, names the zone's NMs, sets 818
+    local full = {}
+    for i = 1, 30 do full['RoE Quest ID ' .. i] = 5000 + i end
+    sim.incoming(0x111, full)
+    sim.run(65)                                                   -- 818 dropped and no free slot: one warning
+    sim.incoming(0x111, {['RoE Quest ID 1'] = 4001})
+    sim.command('unm mode off')
+    sim.command('unm learn Bounding Belinda')
+    sim.outgoing(0x10C, {['RoE Quest'] = 900})                     -- the player sets it by hand
+    sim.outgoing(0x10C, {['RoE Quest'] = 4002})                    -- a later one by hand is not learned
+    sim.run(1)
+    sim.command('unm mode junction')
+    sim.run(2)                                                    -- now sets 900, the learned id
+end)
+
 add('commands_all', function(sim)
     sim.world.zone = 'East Ronfaure'
     sim.add_mob({id = 17100001, index = 701, name = 'Ethereal Junction', dist = 8})

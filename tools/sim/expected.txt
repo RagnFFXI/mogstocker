@@ -371,6 +371,44 @@ return {
 return {"Avatar phantom gem"}
 ---- orbs.lua
 return {"Cloudy Orb"}
+==== unity_nm
+[   0.00] in  0x111 RoE Quest ID 1=4001
+[   1.00] chat: [Mog Stocker] Setting the Records of Eminence objective for Hugemaw Harold.
+[   1.00] out 0x10C RoE Quest=817
+[   3.00] in  0x111 RoE Quest ID 1=4001 RoE Quest ID 2=817
+[  73.00] zone change: South Gustaberg
+[  74.00] chat: [Mog Stocker] Setting the Records of Eminence objective for Bounding Belinda.
+[  74.00] out 0x10C RoE Quest=818
+[  78.00] out 0x10D RoE Quest=817
+[  78.00] chat: [Mog Stocker] Cleared the objective for Hugemaw Harold (not in this zone).
+[  78.50] chat: [Mog Stocker] Unity NMs in South Gustaberg: Bounding Belinda (lv 75, 200 accolades, Wanted 1, junctions (E-7), (G-7), (G-8), Unity Warp (E-7))
+[  81.00] in  0x111 RoE Quest ID 1=5001 RoE Quest ID 10=5010 RoE Quest ID 11=5011 RoE Quest ID 12=5012 RoE Quest ID 13=5013 RoE Quest ID 14=5014 RoE Quest ID 15=5015 RoE Quest ID 16=5016 RoE Quest ID 17=5017 RoE Quest ID 18=5018 RoE Quest ID 19=5019 RoE Quest ID 2=5002 RoE Quest ID 20=5020 RoE Quest ID 21=5021 RoE Quest ID 22=5022 RoE Quest ID 23=5023 RoE Quest ID 24=5024 RoE Quest ID 25=5025 RoE Quest ID 26=5026 RoE Quest ID 27=5027 RoE Quest ID 28=5028 RoE Quest ID 29=5029 RoE Quest ID 3=5003 RoE Quest ID 30=5030 RoE Quest ID 4=5004 RoE Quest ID 5=5005 RoE Quest ID 6=5006 RoE Quest ID 7=5007 RoE Quest ID 8=5008 RoE Quest ID 9=5009
+[ 134.00] chat: [Mog Stocker] All 30 Records of Eminence slots are in use, so Bounding Belinda was not set.
+[ 146.00] in  0x111 RoE Quest ID 1=4001
+[ 146.00] command: //ms unm mode off
+[ 146.00] settings saved
+[ 146.00] chat: [Mog Stocker] Unity NM objectives: off
+[ 146.00] command: //ms unm learn Bounding Belinda
+[ 146.00] chat: [Mog Stocker] Now set the Wanted objective for Bounding Belinda by hand in the Records of Eminence menu; I will remember its id.
+[ 146.00] player out 0x10C RoE Quest=900
+[ 146.00] chat: [Mog Stocker] Learned Bounding Belinda = objective 900.
+[ 146.00] player out 0x10C RoE Quest=4002
+[ 147.00] command: //ms unm mode junction
+[ 147.00] settings saved
+[ 147.00] chat: [Mog Stocker] Unity NM objectives: junction
+[ 148.00] chat: [Mog Stocker] Setting the Records of Eminence objective for Bounding Belinda.
+[ 148.00] out 0x10C RoE Quest=900
+---- unm_ids.lua
+return {
+    ["Bounding Belinda"] = 900,
+}
+---- unm_active.lua
+return {
+    ["Simtester"] = {
+        [818] = "Bounding Belinda",
+        [900] = "Bounding Belinda",
+    },
+}
 ==== commands_all
 [   0.00] in  0x111 RoE Quest ID 1=817 RoE Quest ID 2=4001
 [   2.00] command: //ms bogus
