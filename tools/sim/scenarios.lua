@@ -260,4 +260,32 @@ add('commands', function(sim)
     end
 end)
 
+-- every command in the README, so moving the command code can be checked line by line
+add('commands_all', function(sim)
+    sim.world.zone = 'East Ronfaure'
+    sim.add_mob({id = 17100001, index = 701, name = 'Ethereal Junction', dist = 8})
+    sim.start()
+    sim.incoming(0x111, {['RoE Quest ID 1'] = 817, ['RoE Quest ID 2'] = 4001})
+    sim.run(2)
+    for _, c in ipairs({
+        'bogus', 'off', 'status', 'on', 'resume', 'now', 'why', 'ki moglo', 'ki no such thing', 'record', 'record off',
+        'stock add Sim item 4112 2', 'stock add Sim item 4116 0', 'add "Sim item 4120" 1', 'stock list', 'list',
+        'stock remove Sim item 4112', 'remove Sim item 4120', 'stock list',
+        'gem add avatar', 'gem add feared', 'gem add nothing like it', 'gem list', 'gem known', 'gem verify',
+        'gem remove avatar', 'gem list',
+        'delve remove aster', 'delve add aster', 'delve add plaid', 'delve list', 'delve verify',
+        'unm here', 'unm find harold', 'unm status', 'unm check', 'unm set Hugemaw Harold', 'unm unset Hugemaw Harold',
+        'unm learn Hugemaw Harold', 'unm mode zone', 'unm mode off', 'unm mode junction', 'unm cleanup off',
+        'unm cleanup on', 'unm',
+        'orb add cloudy', 'orb add atropos', 'orb remove cloudy', 'orb list', 'orb known', 'orb seals', 'orb verify',
+        'click off', 'click on', 'toggle', 'toggle gems off', 'toggles', 'toggle gems on', 'toggle nonsense on',
+        'ui', 'ui status', 'ui backend texts', 'ui backend auto',
+        'timer', 'timer set moglophone 5', 'timer', 'timer clear moglophone', 'timer set canteen 2', 'timer',
+        'selftest',
+    }) do
+        sim.command(c)
+        sim.run(0.5)
+    end
+end)
+
 return scenarios

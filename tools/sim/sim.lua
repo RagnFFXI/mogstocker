@@ -273,8 +273,8 @@ function sim.install(addon_dir)
     package.preload['packets'] = function() return packets end
     package.preload['resources'] = function() return res end
     package.preload['config'] = settings_lib
-    package.preload['mogstocker_ui'] = function() error('no window in the simulator') end
-    package.preload['mogstocker_nui'] = function() error('no window in the simulator') end
+    package.preload['mogstocker_ui'] = function() error('no window in the simulator', 0) end
+    package.preload['mogstocker_nui'] = function() error('no window in the simulator', 0) end
 end
 
 ------------------------------------------------------------------------ running
