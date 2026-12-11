@@ -35,6 +35,28 @@ Walk up to an NPC and the addon quietly does the shopping for you: Curio Moogle 
 
 ## 2. Setup checklist
 
+### Installing from GitHub
+
+1. Open **https://github.com/RagnFFXI/mogstocker**, then **Code → Download ZIP**.
+2. Unzip it. The folder is called **`mogstocker-main`**: **rename it to `mogstocker`**. The addon will not load
+   under any other folder name.
+3. Move it into `Windower4/addons/`, so that the addon file ends up at
+   `Windower4/addons/mogstocker/mogstocker.lua` (not one folder deeper, in `mogstocker/mogstocker-main/`).
+4. In game: `//lua load mogstocker`, then `//ms selftest`. It should end with *0 problem(s)*.
+
+**Updating:** download the ZIP again and copy its contents over your `mogstocker` folder, replacing the files. The
+ZIP holds none of your own files (your lists, switches, timers and logs: see "YOUR" in section 9), so they are kept.
+Then `//lua reload mogstocker`.
+
+**Reporting a problem:** run `//ms chatlog on`, do what went wrong again, then send
+`addons/mogstocker/chat.log`, or open an issue on the GitHub page (**Issues** tab). Copy any red Windower error line
+in full: it names the file and line.
+
+The game-style window needs a DLL that is not in the download (see `plugin/README.md`); without it, `//ms ui` opens
+the plain window instead, which does the same things.
+
+### Checklist
+
 - [ ] Put all files in `Windower4/addons/mogstocker/`, folders included (see section 9).
 - [ ] Upgrading from the old `restock` folder? Copy `stock.lua`, `gems.lua`, `delves.lua`, `unm_ids.lua` and
       `data/settings.xml` from `addons/restock/` into `addons/mogstocker/`, then delete the old folder and run
