@@ -1,0 +1,314 @@
+#!/usr/bin/env python3
+"""Mog Stocker preflight: static checks to run before a change is delivered or loaded in the game.
+
+    python tools/preflight.py            (from the addon folder, or anywhere: it finds the folder itself)
+
+It needs only Python 3. It cannot run Lua (there is no interpreter here), so it checks the things that
+have actually gone wrong, and that Lua only reports when the addon is loaded or the line runs:
+
+  structure  every file's blocks, braces and brackets balance (strings and comments aware)
+  limits     Lua allows 60 outer variables per function and 200 locals per chunk (we hit the first)
+  names      a name used before its `local` is declared silently becomes a nil global; a name that is
+             never defined at all is usually a typo
+  requires   every require('x') has an x.lua beside it (Windower's own libraries are known)
+  data       the gem table, NPC table, Unity table and Curio catalog are internally consistent
+  window     every field the window code reads from the addon is handed over by the addon
+  docs       every command in the code is mentioned in the README
+
+Exit code 0 = no failures (warnings are advice), 1 = at least one failure.
+"""
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+
+UPVALUE_LIMIT, UPVALUE_WARN = 60, 45
+LOCAL_LIMIT, LOCAL_WARN = 200, 150
+
+LUA_WORDS = set('''and break do else elseif end false for function if in local nil not or repeat return then
+true until while'''.split())
+GLOBALS = set('''windower os io string table math ipairs pairs pcall require tostring tonumber type loadfile
+unpack select next coroutine package _addon print setmetatable getmetatable error assert rawget rawset bit
+nui texts packets res config'''.split())
+WINDOWER_LIBS = {'luau', 'packets', 'resources', 'config', 'texts', 'images', 'lists', 'sets', 'tables',
+                 'strings', 'maths', 'queues', 'files', 'logger', '_mogstocker'}
+
+failures, warnings = [], []
+
+
+def fail(msg): failures.append(msg)
+def warn(msg): warnings.append(msg)
+
+
+def strip(src):
+    """Blank out comments and string contents, keeping every character position and newline."""
+    out, i, n = [], 0, len(src)
+    while i < n:
+        c = src[i]
+        if src.startswith('--', i):
+            j = src.find('\n', i)
+            j = n if j < 0 else j
+            out.append(' ' * (j - i)); i = j
+        elif c in '\'"':
+            q, j = c, i + 1
+            while j < n and src[j] != q:
+                j += 2 if src[j] == '\\' else 1
+            seg = src[i:j + 1]
+            out.append(''.join(ch if ch == '\n' else ' ' for ch in seg)); i = j + 1
+        else:
+            out.append(c); i += 1
+    return ''.join(out)
+
+
+def lua_files():
+    found = []
+    for base, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d not in ('nui', 'tools', '.git', 'libs')]   # nui is third-party C++
+        for f in files:
+            if f.endswith('.lua'):
+                found.append(os.path.join(base, f))
+    return sorted(found)
+
+
+def rel(path): return os.path.relpath(path, ROOT)
+
+
+# ---------------------------------------------------------------- structure
+def block_tokens(s):
+    return [(m.group(0), m.start()) for m in re.finditer(r'\b(function|if|for|while|do|repeat|end|until)\b', s)]
+
+
+def check_structure(path, s):
+    stack, loop_do = [], 0
+    for t, pos in block_tokens(s):
+        if t in ('function', 'if', 'repeat'): stack.append(t)
+        elif t in ('for', 'while'): stack.append(t); loop_do += 1
+        elif t == 'do':
+            if loop_do: loop_do -= 1
+            else: stack.append('do')
+        else:
+            if not stack:
+                fail(f'{rel(path)}: an extra `{t}` near line {s.count(chr(10), 0, pos) + 1}')
+                return
+            stack.pop()
+    if stack:
+        fail(f'{rel(path)}: {len(stack)} block(s) are never closed')
+    for a, b, what in (('{', '}', 'braces'), ('(', ')', 'parentheses'), ('[', ']', 'brackets')):
+        if s.count(a) != s.count(b):
+            fail(f'{rel(path)}: unbalanced {what} ({s.count(a)} open, {s.count(b)} closed)')
+
+
+# ---------------------------------------------------------------- limits
+def top_level_locals(s):
+    names = set()
+    for m in re.finditer(r'^local\s+function\s+([A-Za-z_]\w*)', s, re.M): names.add(m.group(1))
+    for m in re.finditer(r'^local\s+([A-Za-z_][\w, ]*?)\s*(?:=|$)', s, re.M):
+        if m.group(1).startswith('function'): continue
+        for n in re.split(r'\s*,\s*', m.group(1).strip()):
+            if re.fullmatch(r'[A-Za-z_]\w*', n): names.add(n)
+    return names
+
+
+def outermost_functions(s):
+    stack, spans, loop_do = [], [], 0
+    for t, pos in block_tokens(s):
+        if t == 'function': stack.append(('function', pos))
+        elif t in ('if', 'repeat'): stack.append((t, pos))
+        elif t in ('for', 'while'): stack.append((t, pos)); loop_do += 1
+        elif t == 'do':
+            if loop_do: loop_do -= 1
+            else: stack.append(('do', pos))
+        else:
+            if not stack: return spans
+            kind, start = stack.pop()
+            if kind == 'function' and not any(k == 'function' for k, _ in stack):
+                spans.append((start, pos + len(t)))
+    return spans
+
+
+def check_limits(path, s):
+    tl = top_level_locals(s)
+    if len(tl) > LOCAL_LIMIT: fail(f'{rel(path)}: {len(tl)} top-level locals (limit {LOCAL_LIMIT})')
+    elif len(tl) > LOCAL_WARN: warn(f'{rel(path)}: {len(tl)} top-level locals (limit {LOCAL_LIMIT}); time to split a module')
+    worst = []
+    for start, end in outermost_functions(s):
+        body = s[start:end]
+        used = {m.group(1) for m in re.finditer(r'(?<![\w.:])([A-Za-z_]\w*)', body) if m.group(1) in tl}
+        worst.append((len(used), s.count('\n', 0, start) + 1))
+    worst.sort(reverse=True)
+    for count, line in worst[:3]:
+        if count > UPVALUE_LIMIT:
+            fail(f'{rel(path)}: the function at line {line} refers to about {count} outer variables (limit {UPVALUE_LIMIT})')
+        elif count > UPVALUE_WARN:
+            warn(f'{rel(path)}: the function at line {line} refers to about {count} outer variables (limit {UPVALUE_LIMIT})')
+    return len(tl), (worst[0][0] if worst else 0)
+
+
+# ---------------------------------------------------------------- names
+def check_names(path, s):
+    lines = s.split('\n')
+    declared = set()
+    indented_locals = set()
+    for m in re.finditer(r'\blocal\s+function\s+([A-Za-z_]\w*)', s): declared.add(m.group(1))
+    for m in re.finditer(r'\blocal\s+([A-Za-z_][\w\s,]*?)\s*(?:=|\n)', s):
+        for n in re.split(r'\s*,\s*', m.group(1).strip()):
+            if re.fullmatch(r'[A-Za-z_]\w*', n): declared.add(n)
+    for m in re.finditer(r'^[ \t]+local\s+([A-Za-z_][\w\s,]*?)\s*(?:=|\n)', s, re.M):
+        for n in re.split(r'\s*,\s*', m.group(1).strip()):
+            indented_locals.add(n)
+    for m in re.finditer(r'\bfunction\s*[\w.:]*\s*\(([^)]*)\)', s):
+        for n in re.split(r'\s*,\s*', m.group(1).strip()):
+            if re.fullmatch(r'[A-Za-z_]\w*', n): declared.add(n)
+    for m in re.finditer(r'\bfor\s+([A-Za-z_][\w\s,]*?)\s*(?:\bin\b|=)', s):
+        for n in re.split(r'\s*,\s*', m.group(1).strip()):
+            if re.fullmatch(r'[A-Za-z_]\w*', n): declared.add(n)
+    assigned = {m.group(1) for m in re.finditer(r'^\s*([A-Za-z_]\w*)\s*=[^=]', s, re.M)}
+    assigned |= {m.group(1) for m in re.finditer(r'^\s*function\s+([A-Za-z_]\w*)', s, re.M)}
+    first_decl = {}
+    for ln, l in enumerate(lines, 1):
+        m = re.match(r'^local\s+function\s+([A-Za-z_]\w*)', l)
+        if m: first_decl.setdefault(m.group(1), ln); continue
+        m = re.match(r'^local\s+([A-Za-z_][\w\s,]*?)\s*(?:=|$)', l)
+        if m:
+            for n in re.split(r'\s*,\s*', m.group(1).strip()):
+                if re.fullmatch(r'[A-Za-z_]\w*', n): first_decl.setdefault(n, ln)
+    undefined, early = {}, {}
+    for ln, l in enumerate(lines, 1):
+        for m in re.finditer(r'(?<![\w.:])([A-Za-z_]\w*)', l):
+            n = m.group(1)
+            if n in LUA_WORDS or n in GLOBALS: continue
+            followed_by_eq = re.match(r'\s*=(?!=)', l[m.end():]) is not None
+            if followed_by_eq: continue                       # a table key or an assignment
+            if n not in declared and n not in assigned:
+                undefined.setdefault(n, []).append(ln)
+            elif n in first_decl and ln < first_decl[n] and n not in indented_locals:
+                early.setdefault(n, []).append(ln)
+    for n, ls in sorted(undefined.items()):
+        fail(f'{rel(path)}: `{n}` is never defined (lines {ls[:4]})')
+    for n, ls in sorted(early.items()):
+        fail(f'{rel(path)}: `{n}` is used on line {ls[0]} before its local is declared on line {first_decl[n]}'
+             ' (it would be a nil global when that line runs)')
+
+
+# ---------------------------------------------------------------- requires
+def check_requires(path, raw):
+    for m in re.finditer(r"require\(\s*'([\w./]+)'\s*\)", raw):
+        mod = m.group(1)
+        if mod in WINDOWER_LIBS: continue
+        if not os.path.exists(os.path.join(ROOT, mod.replace('.', '/') + '.lua')):
+            fail(f"{rel(path)}: require('{mod}') but there is no {mod}.lua")
+
+
+# ---------------------------------------------------------------- data tables
+def read(name):
+    p = os.path.join(ROOT, name)
+    return open(p, encoding='utf-8').read() if os.path.exists(p) else ''
+
+
+def check_data():
+    gem = read('gem_data.lua')
+    rows = re.findall(r'\[(\d+)\]\s*=\s*\{ki = (\d+), cost = (\d+), oi = (\d+)\}', gem)
+    if len(rows) != 24: fail(f'gem_data.lua: expected 24 gems, found {len(rows)}')
+    for slot, ki, cost, oi in rows:
+        if int(oi) != int(slot) * 256 + 2: fail(f'gem_data.lua: slot {slot} option {oi} is not slot*256+2')
+    if len({r[1] for r in rows}) != len(rows): fail('gem_data.lua: a key item id appears twice')
+    if sorted(int(r[0]) for r in rows) != list(range(len(rows))): fail('gem_data.lua: slots are not 0..N-1')
+
+    unm = read('unm_data.lua')
+    nms = re.findall(r"^\s+nm\((\d+),\s+(\d+),\s+(['\"])(.+?)\3,.*?,\s*(\d+)\),$", unm, re.M)
+    if len(nms) != 56: fail(f'unm_data.lua: expected 56 Unity NMs with objective ids, found {len(nms)}')
+    if len({n[4] for n in nms}) != len(nms): fail('unm_data.lua: an objective id appears twice')
+
+    cat = read('curio_catalog.lua')
+    items = re.findall(r'\[(\d+)\] = \{option = (\d+), slot = (\d+), price = (\d+)\}', cat)
+    if not items: fail('curio_catalog.lua: no items')
+    if any(int(i[1]) not in (1, 2, 3, 4) for i in items): fail('curio_catalog.lua: an option outside 1 to 4')
+    if len({i[0] for i in items}) != len(items): fail('curio_catalog.lua: an item appears twice')
+
+    npc = read('npc_data.lua')
+    rows_src = read('mogstocker_rows.lua')
+    ui_toggles = set(re.findall(r"toggle_row\('(\w+)'", rows_src)) | set(re.findall(r"list_rows\(rows, '(\w+)'", rows_src))
+    ui_toggles |= {'curio', 'limbus'}                             # these two have their own rows
+    npc_toggles = set(re.findall(r"toggle = '(\w+)'", npc))
+    for t in sorted(npc_toggles - ui_toggles): warn(f"npc_data.lua: switch '{t}' has no row in the window")
+    for t in sorted(ui_toggles - npc_toggles): warn(f"window: row '{t}' is not used by any job in npc_data.lua")
+    kinds = set(re.findall(r"kind = '(\w+)'", npc))
+    main = read('mogstocker.lua')
+    handled = set(re.findall(r"job\.kind == '(\w+)'", main)) | {'click'}
+    for k in sorted(kinds - handled): fail(f"npc_data.lua: job kind '{k}' is not handled in mogstocker.lua")
+
+
+# ---------------------------------------------------------------- window <-> addon
+def check_window():
+    main = read('mogstocker.lua')
+    i = main.find('local ui_api = {')
+    if i < 0:
+        fail('mogstocker.lua: no ui_api table'); return
+    j = main.find('\nfor _, backend in ipairs', i)
+    provided = set(re.findall(r'\b(\w+)\s*=(?!=)', main[i:j]))
+    for f in ('mogstocker_rows.lua', 'mogstocker_ui.lua', 'mogstocker_nui.lua'):
+        for field in sorted(set(re.findall(r'\bapi\.(\w+)', read(f)))):
+            if field not in provided: fail(f'{f}: reads api.{field} but mogstocker.lua does not provide it')
+
+
+# ---------------------------------------------------------------- docs
+def check_docs():
+    main, readme = read('mogstocker.lua'), read('README.md')
+    skip = {'toggles'}                                            # an alias
+    for cmd in sorted(set(re.findall(r"cmd == '(\w+)'", main)) - skip):
+        if f'//ms {cmd}' not in readme and f'`{cmd}`' not in readme:
+            warn(f'README.md: the command `{cmd}` is not documented')
+
+
+# ---------------------------------------------------------------- real syntax check, if a Lua is installed
+def check_syntax(files):
+    """Compile every file with a real Lua if one is on the PATH (LuaJIT is what Windower embeds)."""
+    for exe, args in (('luajit', ['-bl']), ('luac', ['-p']), ('luac5.1', ['-p'])):
+        path = shutil.which(exe)
+        if not path:
+            continue
+        for f in files:
+            cmd = [path] + args + [f]
+            r = subprocess.run(cmd, capture_output=True, text=True)
+            if r.returncode != 0:
+                fail(f'{rel(f)}: {exe} says: {(r.stderr or r.stdout).strip().splitlines()[0]}')
+        return exe
+    warn('no Lua compiler found (luajit or luac): syntax is NOT machine-checked. Installing LuaJIT closes this gap')
+    return None
+
+
+# ---------------------------------------------------------------- run
+def main():
+    files = lua_files()
+    totals = {}
+    for path in files:
+        raw = open(path, encoding='utf-8').read()
+        s = strip(raw)
+        check_structure(path, s)
+        n_locals, worst = check_limits(path, s)
+        totals[rel(path)] = (n_locals, worst)
+        check_names(path, s)
+        check_requires(path, raw)
+    check_data()
+    check_window()
+    check_docs()
+    compiler = check_syntax(files)
+
+    print('Mog Stocker preflight')
+    print('=====================')
+    print(f'{len(files)} Lua files checked' + (f', compiled with {compiler}' if compiler else ''))
+    for name, (n_locals, worst) in totals.items():
+        print(f'  {name:26s} top-level locals {n_locals:3d}/{LOCAL_LIMIT}   largest function uses ~{worst:2d}/{UPVALUE_LIMIT} outer variables')
+    for w in warnings: print('WARN ', w)
+    for f in failures: print('FAIL ', f)
+    print('-' * 21)
+    print(f'{len(failures)} failure(s), {len(warnings)} warning(s)')
+    return 1 if failures else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
