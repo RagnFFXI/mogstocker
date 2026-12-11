@@ -15,7 +15,8 @@
 --       option 6  Atropos Orb     30 Kindred's Seals
 --       option 10 Phobos Orb      30 Kindred's Crests
 --       option 15 Macrocosmic Orb 20 Sacred Kindred's Crests
---   Seen in game on 2026-12-11 (not in a recording): option 14 Microcosmic Orb, bought by the addon, the orb arrived.
+--   Seen in game on 2026-12-11 (not in a recording), bought by the addon, the orb arrived: option 14 Microcosmic Orb,
+--   option 2 Sky Orb.
 -- The other options come from the same order (BG Wiki's Shami table) but were not recorded.
 return {
     menu_id = 322,
