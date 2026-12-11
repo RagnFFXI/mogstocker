@@ -1,0 +1,147 @@
+-- mogstocker_events.lua: the game events the addon listens to. The once-a-second tick that drives every job,
+-- the incoming packets (the NPC's menu and shop list during a visit, Records of Eminence, key item updates), the
+-- outgoing ones (an objective set by hand for //ms unm learn), and record mode (//ms record), which writes both
+-- to record.log.
+-- Part of Mog Stocker: mogstocker.lua loads it last, once everything it calls exists, with a table of the names
+-- below. It returns nothing; registering the events is all it does.
+return function(ms)
+    local char_name, click_tick, ki_count, kind_of = ms.char_name, ms.click_tick, ms.ki_count, ms.kind_of
+    local observe_timer_kis, run_steps, say = ms.observe_timer_kis, ms.run_steps, ms.say
+    local send_choice, send_poke, shop_buy, shop_choose = ms.send_choice, ms.send_poke, ms.shop_buy, ms.shop_choose
+    local state, tick, timer_reminders, timer_reported = ms.state, ms.tick, ms.timer_reminders, ms.timer_reported
+    local u32, unm, unm_tick, zone_name = ms.u32, ms.unm, ms.unm_tick, ms.zone_name
+
+    -- once a second: start a visit if one is needed, click a Limbus "???", keep Unity NM objectives, remind of timers
+    local last = 0
+    windower.register_event('prerender', function()
+        local now = os.clock()
+        if now - last < 1 then return end
+        last = now
+        tick()
+        click_tick()
+        unm_tick()
+        timer_reminders()
+    end)
+
+    local function log(dir, id, data)
+        local f = io.open(windower.addon_path .. 'record.log', 'a')
+        if not f then return end
+        local p, parts = packets.parse(dir, data), {}
+        if p then
+            for k, v in pairs(p) do
+                if type(v) ~= 'table' then parts[#parts + 1] = k .. '=' .. tostring(v) end
+            end
+        end
+        f:write(('%s %s 0x%03X zone=%s %s\n    %s\n'):format(
+            os.date('%H:%M:%S'), dir, id, tostring(zone_name()), table.concat(parts, ' '), data:hex()))
+        f:close()
+    end
+
+    windower.register_event('incoming chunk', function(id, data, modified, injected)
+        if injected then return end
+        if id == 0x111 then
+            local p = packets.parse('incoming', data)
+            local set, n = {}, 0
+            for i = 1, 30 do
+                local q = p['RoE Quest ID ' .. i]
+                if q and q ~= 0 then set[q] = true; n = n + 1 end
+            end
+            state.roe_active, state.roe_count, state.roe_known = set, n, true
+        end
+        if id == 0x055 then coroutine.schedule(observe_timer_kis, 1) end
+        -- 0x055 key items, 0x113/0x118 currencies, 0x110/0x111 Records of Eminence, and the NPC event
+        -- packets (0x032, 0x033, 0x036, 0x052, 0x05C) so whatever an NPC does in reply is captured
+        if state.recording and (id == 0x034 or id == 0x03C or id == 0x055 or id == 0x110 or id == 0x111
+                          or id == 0x113 or id == 0x118
+                          or id == 0x032 or id == 0x033 or id == 0x036 or id == 0x052 or id == 0x05C) then
+            log('incoming', id, data)
+        end
+        if id == 0x034 and state.busy and not state.busy.menu then
+            local p = packets.parse('incoming', data)
+            if p['NPC'] == state.busy.npc.id then
+                -- parameters 1 and 2 (uint32 at packet offsets 0x08 and 0x0C; Lua strings are 1-indexed)
+                local params = {}
+                for i = 0, 7 do params[i + 1] = u32(data, 8 + i * 4) end
+                state.busy.menu = {id = p['Menu ID'], zone = p['Zone'],
+                             p1 = data:byte(9) + data:byte(10) * 256,
+                             p2 = data:byte(13) + data:byte(14) * 256, params = params}
+                local report = state.busy.job and state.busy.job.timer and state.busy.job.timer.report_param
+                if report and char_name() then
+                    -- parameter `report_param` looks like a bit mask of the canteens ready (7 = three, 3 = two)
+                    local mask, n = params[report], 0
+                    for i = 0, 15 do
+                        if math.floor(mask / 2 ^ i) % 2 == 1 then n = n + 1 end
+                    end
+                    timer_reported[char_name() .. ':' .. state.busy.job.timer.key] = {ready = n, at = os.time()}
+                end
+                if state.busy.job and state.busy.job.timer then
+                    -- keep the NPC's menu parameters for timed key items: they may encode what is left
+                    local f = io.open(windower.addon_path .. 'visits.log', 'a')
+                    if f then
+                        local ps = {}
+                        for i = 0, 7 do ps[#ps + 1] = ('%X'):format(u32(data, 8 + i * 4)) end
+                        f:write(('%s %s menu=%d held=%s params=%s\n'):format(
+                            os.date('%Y-%m-%d %H:%M:%S'), tostring(state.busy.npc.name), p['Menu ID'],
+                            tostring(ki_count(state.busy.job.name)), table.concat(ps, ' ')))
+                        f:close()
+                    end
+                end
+                local want_menu = state.busy.job and state.busy.job.menu_id
+                if want_menu and p['Menu ID'] ~= want_menu then
+                    -- not the recorded menu (e.g. the "???" examine dialog before the Pilgrim Moogle
+                    -- spawns): close it and poke again, at most three times
+                    local b = state.busy
+                    b.tries = (b.tries or 0) + 1
+                    if b.tries <= 3 then
+                        coroutine.schedule(function()
+                            if state.busy ~= b then return end
+                            send_choice(0)
+                            coroutine.sleep(2.5)
+                            if state.busy ~= b then return end
+                            b.menu = nil
+                            send_poke(b.npc)
+                        end, 0.3)
+                    else
+                        say(('Got menu %d from %s but expected %d. Aborting.'):format(
+                            p['Menu ID'], tostring(b.npc.name), want_menu))
+                        state.busy = nil
+                    end
+                    return true
+                end
+                -- a kind can look at the menu first (merit points, stored seals) and close it instead
+                local menu = state.busy.job and kind_of(state.busy.job).menu
+                if menu and menu(state.busy) then return true end
+                coroutine.schedule(state.busy.shop and shop_choose or run_steps, 0.3)
+                return true  -- suppress the menu; we answer it ourselves
+            end
+        end
+        if id == 0x03C and state.busy and state.busy.shop and state.busy.menu and not state.busy.buying then
+            -- the list can arrive in several packets; collect them, then buy once they stop
+            local p = packets.parse('incoming', data)
+            local i = 1
+            while p['Item ' .. i] and p['Item ' .. i] ~= 0 do
+                -- only the low byte of the slot field is real; the high byte is noise
+                state.busy.live[p['Item ' .. i]] = {slot = p['Shop Slot ' .. i] % 256, price = p['Price ' .. i]}
+                i = i + 1
+            end
+            local b = state.busy
+            b.token = b.token + 1
+            local t = b.token
+            coroutine.schedule(function()
+                if state.busy == b and b.token == t then shop_buy() end
+            end, 1.0)
+            return true  -- suppress the shop window
+        end
+    end)
+
+    windower.register_event('outgoing chunk', function(id, data, modified, injected)
+        if id == 0x10C and state.learning and not injected then
+            unm.learned(packets.parse('outgoing', data)['RoE Quest'])
+        end
+        if not state.recording or injected then return end
+        -- log everything but the constant position updates, so we can spot a shop-close packet
+        if id ~= 0x015 then log('outgoing', id, data) end
+    end)
+
+    return {}
+end

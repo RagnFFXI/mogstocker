@@ -20,6 +20,7 @@ shows how NPCs really reply, so every change still ends with the player testing 
 | **Refactored, identical in the stand-in, run in game (smoke test)** | Roadmap stage 2 (`mogstocker_store.lua`), stage 3 (`job_kinds`) and stage 4 steps 1 and 2 (`state`, the commands in `commands/*.lua`). The in-game results in the row above were from the baseline: until 2026-12-11 the game folder held it, not the refactored files. On 2026-12-11, with the refactored install (read from `chat.log`): loads with no error, `//ms selftest` 205 checks, 0 problems; `status`, `gem list`, `timer`, `toggle`, `record` / `record off`, `ui` all answer; Shami bought a Microcosmic Orb (`orb` kind, option 14, which had never been recorded; the orb arrived). Still to see on the refactored code: Shami deposit, a gem visit, Malobra, Moglophone/canteen, Dimmian, Delve, Curio |
 | **Moved, identical in the stand-in, loads in game** | Roadmap stage 4 step 3: Unity NMs in `mogstocker_unm.lua`. In game 2026-12-11 (Port Jeuno, from `chat.log`): loads, `//ms unm status` and `//ms unm here` answer; no Unity NM zone visited yet. A new stand-in scenario (`unity_nm`) covers setting, clearing after zoning, the 30-slot warning and `//ms unm learn`; the code from before and after the move gives the same transcript. Unity NMs themselves were never tested in game (row below) |
 | **Moved, identical in the stand-in, run in game** | Roadmap stage 4 step 4: the job code in `jobs/*.lua` (visit, timers, shop, shami, key_items, limbus). 26 scenarios give the same transcript before and after; every line that changed is wiring (file headers, name tables, `job_kinds.x =`) plus one call, `note_collected`, that wraps the timer block the `ki` kind ran inline. In game 2026-12-11 (from `chat.log`): loads, `//ms selftest` 205 checks, 0 problems, `//ms timer`; Shami bought a Cloudy Orb and a Sky Orb (option 2, never recorded before), both arrived |
+| **Moved, identical in the stand-in, not yet loaded in game** | Roadmap stage 4 step 5: the tick, the packet handlers and record mode in `mogstocker_events.lua`. 27 scenarios give the same transcript; only wiring lines changed. Smoke test: reload, `//ms selftest`, a real visit, and `//ms record` / `record off` around a visit by hand (`record.log` should gain lines) |
 | **New, tested in game** | `//ms chatlog on`: the addon's chat lines and the `//ms` commands typed, copied to `chat.log` with a timestamp (Windower's own error lines are not included). Worked on 2026-12-11 |
 | **Built from a recording, not yet tested** | Unity NM objectives, weekly Limbus `???` click, cooldown timers and reminders, per-approach re-check, merit check for gems, the window (both drawings) |
 | **Written, never built or run** | The nui window: `mogstocker_nui.lua` and `plugin/` (needs a 32-bit DLL built with MinGW) |
@@ -61,7 +62,7 @@ reproduce each recorded transaction is roadmap stage 5 in `DEVELOPING.md`.
 | Auto-spawning Unity NMs | Parked, separate project |
 | Geas Fete | Not started |
 | nui DLL | Build (MSYS2 MinGW 32-bit, see `plugin/README.md`) and test; treat the third-party library as unaudited native code |
-| Refactor | Roadmap stage 4 (in progress, see `DEVELOPING.md`) and stage 5 |
+| Refactor | Roadmap stage 5 (the recordings replay check, see `DEVELOPING.md`); stage 4 is done |
 | Shami, seen in the stand-in | A deposit's follow-up runs while the next orb visit is already under way: "Deposit done." lands mid-visit, and it clears the balances just read and every Shami retry wait, so an orb that failed is tried again at once. Harmless so far; worth a look |
 
 ## 5. Working with the player
@@ -74,5 +75,5 @@ reproduce each recorded transaction is roadmap stage 5 in `DEVELOPING.md`.
 1. ~~Run the preflight with LuaJIT~~ (done, 0 failures).
 2. ~~Roadmap stage 2: the persistence helper~~ (done; smoke-tested in game, see section 2).
 3. Roadmap stage 5: the recordings replay check.
-4. ~~Roadmap stage 3~~ (done; smoke-tested in game, one Shami orb visit), then stage 4, with an in-game smoke test after it.
+4. ~~Roadmap stages 3 and 4~~ (done; each step smoke-tested in game, except stage 4 step 5 until it is run).
 5. Build the nui DLL if the player wants the game-style window.
