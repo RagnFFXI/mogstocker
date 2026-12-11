@@ -181,16 +181,16 @@ return {
 return {"Avatar phantom gem", "Feared One phantom gem", "Sim gem 16"}
 ==== gems_no_merits_assumed_npc
 [   1.00] chat: [Mog Stocker] Sim gem 16 is slot 16, whose menu page is not confirmed yet; skipping it.
-[   1.00] chat: [Mog Stocker] Trisvain is untested here: assumed to use the same menu choices as Mimble-Pimble. If it misbehaves, run //ms record, do it by hand once, then //ms record off and share addons/mogstocker/record.log.
+[   1.00] chat: [Mog Stocker] Raving Opossum is untested here: assumed to use the same menu choices as Mimble-Pimble. If it misbehaves, run //ms record, do it by hand once, then //ms record off and share addons/mogstocker/record.log.
 [   1.00] run false
-[   1.00] chat: [Mog Stocker] Requesting Avatar phantom gem from Trisvain. Hold still for a moment.
+[   1.00] chat: [Mog Stocker] Requesting Avatar phantom gem from Raving Opossum. Hold still for a moment.
 [   1.00] out 0x01A Category=0 Param=0 Target=17500001 Target Index=401
 [   1.50] in  0x034 Menu ID=800 NPC=17500001 Zone=77 params=0,0,5
 [   1.50] chat: [Mog Stocker] Not enough merit points for Avatar phantom gem (have 5, need 10).
 [   1.50]     (the addon suppressed it)
 [   2.00] out 0x05B Automated Message=false Menu ID=800 Option Index=0 Target=17500001 Target Index=401 Zone=77 _unknown1=0
 [   2.00] run false
-[   2.00] chat: [Mog Stocker] Requesting Feared One phantom gem from Trisvain. Hold still for a moment.
+[   2.00] chat: [Mog Stocker] Requesting Feared One phantom gem from Raving Opossum. Hold still for a moment.
 [   2.00] out 0x01A Category=0 Param=0 Target=17500001 Target Index=401
 [   2.50] in  0x034 Menu ID=800 NPC=17500001 Zone=77 params=0,0,5
 [   2.50] chat: [Mog Stocker] Not enough merit points for Feared One phantom gem (have 5, need 10).

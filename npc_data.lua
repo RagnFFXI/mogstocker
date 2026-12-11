@@ -73,10 +73,9 @@ return {
 
     -- Phantom gem key items for the high-tier battlefields (merit points). The three NPCs sell the
     -- same stock; which gems to buy comes from the player's list (//ms gem add), and the menu slot
-    -- for each gem comes from gem_data.lua. Recorded at Mimble-Pimble only, so the other two are
-    -- assumed to use the same menu choices.
-    {name = 'Trisvain',       zones = {"Northern San d'Oria"}, jobs = {{kind = 'gems', toggle = 'gems'}},
-     assumed = 'assumed to use the same menu choices as Mimble-Pimble'},
+    -- for each gem comes from gem_data.lua. Recorded at Mimble-Pimble; Trisvain worked with the same menu
+    -- choices in game (2026-12-11, phantom gem of rage); Raving Opossum is still assumed to.
+    {name = 'Trisvain',       zones = {"Northern San d'Oria"}, jobs = {{kind = 'gems', toggle = 'gems'}}},
     {name = 'Raving Opossum', zones = {'Port Bastok'},         jobs = {{kind = 'gems', toggle = 'gems'}},
      assumed = 'assumed to use the same menu choices as Mimble-Pimble'},
     {name = 'Mimble-Pimble',  zones = {'Port Windurst'},       jobs = {{kind = 'gems', toggle = 'gems'}}},

@@ -105,7 +105,7 @@ add('dimmian_ki_set', function(sim)
 end)
 
 local function gem_npc(sim, name, merits, files)
-    sim.world.zone = name == 'Trisvain' and "Northern San d'Oria" or 'Port Windurst'
+    sim.world.zone = ({['Trisvain'] = "Northern San d'Oria", ['Raving Opossum'] = 'Port Bastok'})[name] or 'Port Windurst'
     sim.files(files or lists({['gems.lua'] = 'return {"Avatar phantom gem", "Feared One phantom gem", "Sim gem 16"}'}))
     local gem = dofile(sim.root .. '/gem_data.lua')
     local npc = sim.add_mob({id = 17500001, index = 401, name = name, dist = 3})
@@ -121,7 +121,7 @@ local function gem_npc(sim, name, merits, files)
     sim.run(60)
 end
 add('gems_buy', function(sim) gem_npc(sim, 'Mimble-Pimble', 25) end)
-add('gems_no_merits_assumed_npc', function(sim) gem_npc(sim, 'Trisvain', 5) end)
+add('gems_no_merits_assumed_npc', function(sim) gem_npc(sim, 'Raving Opossum', 5) end)
 add('gems_switched_off', function(sim)
     gem_npc(sim, 'Mimble-Pimble', 25, {['gems.lua'] = 'return {"Avatar phantom gem"}', ['toggles.lua'] = 'return {gems = false}'})
 end)

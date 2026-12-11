@@ -20,7 +20,7 @@ Walk up to an NPC and the addon quietly does the shopping for you: Curio Moogle 
 | Moglophone II | Pilgrim Moogle (`???`), Rabao | Up to 3 Moglophone II | ✅ tested |
 | Mystical canteen | Incantrix, Reisenjima | The Omen item (21-hour timer, 3 stored) | ✅ tested |
 | Wildskeeper Reives | Dimmian, Eastern Adoulin | All 6 entry key items | ✅ tested |
-| Phantom gems | Trisvain · Raving Opossum · Mimble-Pimble | Gems **you pick** (merit points) | ✅ Mimble-Pimble · ⚠️ other two assumed |
+| Phantom gems | Trisvain · Raving Opossum · Mimble-Pimble | Gems **you pick** (merit points) | ✅ Mimble-Pimble, Trisvain · ⚠️ Raving Opossum assumed |
 | Delve planchettes | Anomaly Expert, Eastern Adoulin | Colors **you pick** (trades a Yggrete rock) | ✅ tested |
 | Sinister Reign | Malobra, Ra'Kaznar Inner Court | Macabre simulacrum | ✅ tested |
 | Assault | Rytaal, Aht Urhgan Whitegate | Imperial Army I.D. tag (whenever you hold none) | 🧪 recorded, not yet run by the addon |
