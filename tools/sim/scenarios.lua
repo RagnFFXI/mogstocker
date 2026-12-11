@@ -291,7 +291,10 @@ add('npc_silent', function(sim)
     sim.world.zone = "Ra'Kaznar Inner Court"
     sim.add_mob({id = 17900001, index = 101, name = 'Malobra', dist = 3})
     sim.start()
-    sim.run(30)
+    sim.run(3)
+    sim.incoming(0x034, {['NPC'] = 17900099, ['Menu ID'] = 500, ['Zone'] = 77})        -- another NPC's menu: ignored
+    sim.incoming(0x034, {['NPC'] = 17900001, ['Menu ID'] = 500, ['Zone'] = 77}, nil, true)  -- injected: ignored
+    sim.run(27)
 end)
 add('curio_silent', function(sim)
     sim.world.zone = 'Port Bastok'
@@ -336,9 +339,10 @@ add('timers_by_hand', function(sim)
     sim.start()
     sim.run(25)                                                   -- past the quiet time after loading
     sim.give_ki('Mystical canteen')
-    sim.run(10)
+    sim.run(12)
     sim.give_ki('Moglophone')
-    sim.run(10)
+    sim.incoming(0x055, {})                                       -- the key item list update: noticed within a second
+    sim.run(8)
     local function flicker()                                     -- the list is empty for a moment, then refills
         local kis = sim.world.kis
         sim.world.kis = {}
@@ -363,6 +367,26 @@ add('timers_by_hand', function(sim)
     sim.command('timer')                                          -- about an hour left
     sim.run(3600)                                                 -- ready: one reminder
     sim.command('timer')
+end)
+
+-- record mode: automation pauses, and a visit done by hand goes to record.log (NPC packets in, the player's
+-- packets out, but not position updates or unrelated packets)
+add('record_mode', function(sim)
+    sim.world.zone = "Ra'Kaznar Inner Court"
+    sim.add_mob({id = 17900001, index = 101, name = 'Malobra', dist = 3})
+    sim.start()
+    sim.command('record')
+    sim.run(5)                                                    -- paused: no visit
+    sim.outgoing(0x01A, {['Target'] = 17900001, ['Target Index'] = 101, ['Category'] = 0})
+    sim.incoming(0x034, {['NPC'] = 17900001, ['Menu ID'] = 500, ['Zone'] = 77}, {0, 0, 3})
+    sim.incoming(0x00D, {['Player'] = 1})                         -- not an NPC packet: not logged
+    sim.outgoing(0x015, {['X'] = 1})                              -- a position update: not logged
+    sim.outgoing(0x05B, {['Option Index'] = 2, ['Menu ID'] = 500})
+    sim.incoming(0x055, {})
+    sim.incoming(0x052, {['Type'] = 1})
+    sim.command('record off')
+    sim.incoming(0x034, {['NPC'] = 17900001, ['Menu ID'] = 500, ['Zone'] = 77})  -- recording is off: not logged
+    sim.run(1)
 end)
 
 -- every command in the README, so moving the command code can be checked line by line
@@ -390,6 +414,11 @@ add('unity_nm', function(sim)
     sim.run(1)
     sim.command('unm mode junction')
     sim.run(2)                                                    -- now sets 900, the learned id
+    sim.command('unm learn Bounding Belinda')
+    sim.incoming(0x111, {['RoE Quest ID 1'] = 4001})
+    sim.run(65)                                                   -- the addon sets 900 again: not taken as the answer
+    sim.outgoing(0x10C, {['RoE Quest'] = 901})
+    sim.run(1)
 end)
 
 add('commands_all', function(sim)

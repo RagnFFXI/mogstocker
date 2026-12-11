@@ -214,7 +214,7 @@ sim.dispatch = dispatch
 
 local parsed, packet_n = {}, 0
 -- an incoming packet: `fields` is what packets.parse returns, `params` the eight uint32 menu parameters
-function sim.incoming(id, fields, params)
+function sim.incoming(id, fields, params, injected)
     packet_n = packet_n + 1
     local bytes = {}
     for i = 0, 3 do bytes[#bytes + 1] = math.floor(packet_n / 256 ^ i) % 256 end
@@ -226,8 +226,9 @@ function sim.incoming(id, fields, params)
     for _ = #bytes + 1, 0x40 do bytes[#bytes + 1] = 0 end
     local data = string.char(unpack(bytes))
     parsed[data] = fields
-    note('in  0x%03X %s%s', id, fields_text(fields), params and (' params=' .. table.concat(params, ',')) or '')
-    local blocked = dispatch('incoming chunk', id, data, data, false)
+    note('in  0x%03X %s%s%s', id, fields_text(fields), params and (' params=' .. table.concat(params, ',')) or '',
+         injected and ' (injected)' or '')
+    local blocked = dispatch('incoming chunk', id, data, data, injected or false)
     if blocked then note('    (the addon suppressed it)') end
 end
 
@@ -260,6 +261,11 @@ local packets = {
     inject = function(p)
         note('out 0x%03X %s', p.id, fields_text(p.fields))
         sim.on_outgoing(p.id, p.fields)
+        -- as in Windower, an injected outgoing packet also reaches the addon's own outgoing chunk event, marked injected
+        packet_n = packet_n + 1
+        local data = ('injected-%d'):format(packet_n)
+        parsed[data] = p.fields
+        dispatch('outgoing chunk', p.id, data, data, true, false)   -- (id, original, modified, injected, blocked)
     end,
     parse = function(dir, data) return parsed[data] or {} end,
 }
