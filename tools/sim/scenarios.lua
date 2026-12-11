@@ -75,6 +75,23 @@ add('incantrix_canteen', function(sim)
     sim.command('timer')                                          -- shows what the NPC's menu reported
 end)
 
+-- Rytaal: the Assault I.D. tag, replies modelled on the 2026-12-11 recording (menu 268, option 1); fetched again
+-- once it is used up and the player comes back
+add('rytaal_assault_tag', function(sim)
+    sim.world.zone = 'Aht Urhgan Whitegate'
+    local npc = sim.add_mob({id = 16982171, index = 155, name = 'Rytaal', dist = 3})
+    replies(sim, npc, {menu = 268, on_choice = function(f)
+        if f['Option Index'] == 1 then sim.give_ki('Imperial Army I.D. tag') end
+    end})
+    sim.start()
+    sim.run(20)                                                   -- one visit, then nothing: the tag is held
+    sim.take_ki('Imperial Army I.D. tag')                         -- used for an Assault
+    sim.move(npc, 50)
+    sim.run(40)
+    sim.move(npc, 3)
+    sim.run(20)
+end)
+
 add('dimmian_ki_set', function(sim)
     sim.world.zone = 'Eastern Adoulin'
     for _, n in ipairs({'Brier-proof net', 'Compass of transference', 'Magma mitigation set',

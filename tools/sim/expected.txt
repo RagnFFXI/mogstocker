@@ -129,6 +129,24 @@ return {
 }
 ---- visits.log
 2025-12-10 20:53:21 Incantrix menu=600 held=0 params=0 0 0 0 0 0 0 7
+==== rytaal_assault_tag
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Requesting Imperial Army I.D. tag from Rytaal. Hold still for a moment.
+[   1.00] out 0x01A Category=0 Param=0 Target=16982171 Target Index=155
+[   1.50] in  0x034 Menu ID=268 NPC=16982171 Zone=77
+[   1.50]     (the addon suppressed it)
+[   2.00] out 0x05B Automated Message=false Menu ID=268 Option Index=1 Target=16982171 Target Index=155 Zone=77 _unknown1=0
+[   2.00] world: key item Imperial Army I.D. tag (60009) received
+[  20.00] world: key item Imperial Army I.D. tag (60009) gone
+[  20.00] world: Rytaal now 50 yalms away
+[  60.00] world: Rytaal now 3 yalms away
+[  61.00] run false
+[  61.00] chat: [Mog Stocker] Requesting Imperial Army I.D. tag from Rytaal. Hold still for a moment.
+[  61.00] out 0x01A Category=0 Param=0 Target=16982171 Target Index=155
+[  61.50] in  0x034 Menu ID=268 NPC=16982171 Zone=77
+[  61.50]     (the addon suppressed it)
+[  62.00] out 0x05B Automated Message=false Menu ID=268 Option Index=1 Target=16982171 Target Index=155 Zone=77 _unknown1=0
+[  62.00] world: key item Imperial Army I.D. tag (60009) received
 ==== dimmian_ki_set
 [   0.00] world: key item Brier-proof net (60003) received
 [   0.00] world: key item Compass of transference (60004) received
@@ -360,7 +378,7 @@ return {
 [   2.00] command: //ms check
 [   2.00] chat: [Mog Stocker] All names resolve.
 [   2.00] command: //ms selftest
-[   2.00] chat: [Mog Stocker] Self-test: 205 checks, 0 problem(s).
+[   2.00] chat: [Mog Stocker] Self-test: 209 checks, 0 problem(s).
 [   2.00] command: //ms status
 [   2.00] chat: [Mog Stocker] enabled=true paused=false recording=false range=5.5 zone=Port Jeuno
 [   2.00] command: //ms toggles
@@ -370,6 +388,7 @@ return {
 [   2.00] chat: [Mog Stocker]   canteen      on
 [   2.00] chat: [Mog Stocker]   sinister     on
 [   2.00] chat: [Mog Stocker]   wildskeeper  on
+[   2.00] chat: [Mog Stocker]   assault      on
 [   2.00] chat: [Mog Stocker]   gems         on
 [   2.00] chat: [Mog Stocker]   delve        on
 [   2.00] chat: [Mog Stocker]   limbus       on
@@ -773,6 +792,7 @@ return {
 [  32.00] chat: [Mog Stocker]   canteen      on
 [  32.00] chat: [Mog Stocker]   sinister     on
 [  32.00] chat: [Mog Stocker]   wildskeeper  on
+[  32.00] chat: [Mog Stocker]   assault      on
 [  32.00] chat: [Mog Stocker]   gems         on
 [  32.00] chat: [Mog Stocker]   delve        on
 [  32.00] chat: [Mog Stocker]   limbus       on
@@ -788,6 +808,7 @@ return {
 [  33.00] chat: [Mog Stocker]   canteen      on
 [  33.00] chat: [Mog Stocker]   sinister     on
 [  33.00] chat: [Mog Stocker]   wildskeeper  on
+[  33.00] chat: [Mog Stocker]   assault      on
 [  33.00] chat: [Mog Stocker]   gems         off
 [  33.00] chat: [Mog Stocker]   delve        on
 [  33.00] chat: [Mog Stocker]   limbus       on
@@ -803,6 +824,7 @@ return {
 [  34.00] chat: [Mog Stocker]   canteen      on
 [  34.00] chat: [Mog Stocker]   sinister     on
 [  34.00] chat: [Mog Stocker]   wildskeeper  on
+[  34.00] chat: [Mog Stocker]   assault      on
 [  34.00] chat: [Mog Stocker]   gems         on
 [  34.00] chat: [Mog Stocker]   delve        on
 [  34.00] chat: [Mog Stocker]   limbus       on
@@ -840,7 +862,7 @@ return {
 [  39.00] chat: [Mog Stocker] Mystical canteen at Incantrix (Reisenjima): 2 of 3 ready, next charge back in 1h 59m
 [  39.00] chat: [Mog Stocker] Estimates come from collections seen on this character, not read from the NPC.
 [  39.50] command: //ms selftest
-[  39.50] chat: [Mog Stocker] Self-test: 205 checks, 0 problem(s).
+[  39.50] chat: [Mog Stocker] Self-test: 209 checks, 0 problem(s).
 ---- stock.lua
 return {
 }

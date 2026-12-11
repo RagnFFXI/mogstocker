@@ -23,6 +23,7 @@ Walk up to an NPC and the addon quietly does the shopping for you: Curio Moogle 
 | Phantom gems | Trisvain · Raving Opossum · Mimble-Pimble | Gems **you pick** (merit points) | ✅ Mimble-Pimble · ⚠️ other two assumed |
 | Delve planchettes | Anomaly Expert, Eastern Adoulin | Colors **you pick** (trades a Yggrete rock) | ✅ tested |
 | Sinister Reign | Malobra, Ra'Kaznar Inner Court | Macabre simulacrum | ✅ tested |
+| Assault | Rytaal, Aht Urhgan Whitegate | Imperial Army I.D. tag (whenever you hold none) | 🧪 recorded, not yet run by the addon |
 | Seals and orbs | Shami, Port Jeuno | Deposits your seals and crests; buys the orbs **you pick** | ✅ tested |
 | Limbus `???` | Apollyon and Temenos | Clicks the `???` once a week for the Apollyon / Temenos Code | 🧪 built, untested |
 | Unity NM objectives | Records of Eminence (no NPC) | Objectives for the Unity NMs in your zone (all 56 ids built in) | 🧪 built, untested |
@@ -96,7 +97,8 @@ Jobs with nothing recorded wait an hour before trying again, so they never spam.
 | Pilgrim Moogle | Rabao | Shows as **`???`** until examined; addon matches both names |
 | Incantrix | Reisenjima | |
 | Malobra | Ra'Kaznar Inner Court | |
-| Shami | Port Jeuno (H-8) | Only 4 of the 15 orb choices were recorded; the rest follow the same order |
+| Rytaal | Aht Urhgan Whitegate | Keeps up to 4 tags and restocks quickly, so no timer |
+| Shami | Port Jeuno (H-8) | 4 of the 15 orb choices were recorded and 2 more seen working (Sky, Microcosmic); the rest follow the same order |
 | Dimmian | Eastern Adoulin | One menu pick restocks every missing Wildskeeper item |
 | Trisvain | Northern San d'Oria | Phantom gems |
 | Raving Opossum | Port Bastok | Phantom gems |
@@ -316,7 +318,7 @@ The window and the commands change the same switches and lists, and the window r
 |---|---|
 | Top row: automation on / off | `//ms on`, `//ms off` |
 | `[Resume]` (shown when paused) | `//ms resume` |
-| A key item row (Moglophone, canteen, Sinister Reign, Wildskeeper, Shami deposit, Limbus, Curio shop) | `//ms toggle <name> on\|off`, with `//ms toggle` listing the names |
+| A key item row (Moglophone, canteen, Sinister Reign, Wildskeeper, Assault, Shami deposit, Limbus, Curio shop) | `//ms toggle <name> on\|off`, with `//ms toggle` listing the names |
 | Delve colors | `//ms delve add <color>`, `//ms delve remove <color>` |
 | Phantom gems | `//ms gem add <name>`, `//ms gem remove <name>` |
 | Shami orbs | `//ms orb add <name>`, `//ms orb remove <name>` |

@@ -61,6 +61,15 @@ return {
 
     {name = 'Dimmian', zones = {'Eastern Adoulin'}, jobs = dimmian},
 
+    -- Rytaal (Aht Urhgan Whitegate) hands out the Imperial Army I.D. tag for Assaults. He keeps up to four and
+    -- restocks them quickly, so the tag is simply fetched whenever none is held (no timer). Recorded 2026-12-11
+    -- (recordings/2026-12-11-whitegate-imperial-army-id-tag.log, NPC id 16982171, index 155): poke, menu 268,
+    -- option 1 (not automated), then key item 787 in the next key item update. A poke a few seconds before that
+    -- got only a line of dialogue (0x036, message 6200) and no menu; if that happens, the visit times out after
+    -- 15 seconds and is tried again at the next approach.
+    {name = 'Rytaal', zones = {'Aht Urhgan Whitegate'},
+     jobs = {{kind = 'ki', name = 'Imperial Army I.D. tag', toggle = 'assault', menu_id = 268, steps = {{option = 1}}}}},
+
     -- Phantom gem key items for the high-tier battlefields (merit points). The three NPCs sell the
     -- same stock; which gems to buy comes from the player's list (//ms gem add), and the menu slot
     -- for each gem comes from gem_data.lua. Recorded at Mimble-Pimble only, so the other two are
