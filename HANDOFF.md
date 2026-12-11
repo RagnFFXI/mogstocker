@@ -61,6 +61,7 @@ reproduce each recorded transaction is roadmap stage 5 in `DEVELOPING.md`.
 | Auto-set RoE objectives for activities (Vagary, first-time Sortie rewards, Aman monthlies) | To do: reuse the Unity set/cancel mechanism plus an activity-to-objective table (ids learned by setting each by hand) |
 | Auto-spawning Unity NMs | Parked, separate project |
 | Geas Fete | Not started |
+| Nyzul Isle orders | Next: the player records Sorrowful Sage (Whitegate; BG Wiki says (L-9/L-10), exchanges an Imperial Army I.D. tag for key item 878 *Nyzul Isle Assault orders*). Wanted: two window switches, **Nyzul Isle** and **Neo Nyzul Isle**, both **off by default**; no other Assault missions (player, 2026-12-11). Record each mode separately, with the player's note of which option was which |
 
 | nui DLL | Build (MSYS2 MinGW 32-bit, see `plugin/README.md`) and test; treat the third-party library as unaudited native code |
 | Refactor | Roadmap stage 5 (the recordings replay check, see `DEVELOPING.md`); stage 4 is done |
