@@ -8,7 +8,8 @@ run before and after a change.
 
 | File | What it is | Change it when |
 |---|---|---|
-| `mogstocker.lua` | The addon: settings, saved lists, the scan loop, packet handling, jobs, commands | Behaviour changes |
+| `mogstocker.lua` | The addon: settings, saved lists, the scan loop, packet handling, jobs; builds `ms` for the command files | Behaviour changes |
+| `commands/*.lua` | The `//ms` commands in six groups (`basic`, `gems_delve`, `unity`, `timers_orbs`, `switches`, `diagnose`). Each is `return function(ms) ... end`: it takes what it needs from `ms` under the same names, and returns the group's handler | A command changes |
 | `npc_data.lua` | Every NPC: name, zone, jobs, recorded menu steps, switch names | A new NPC, or a new recording |
 | `gem_data.lua`, `orb_data.lua`, `delve_data.lua`, `unm_data.lua`, `curio_catalog.lua` | Game tables, each with the recording or source it came from | The game data was learned or corrected |
 | `mogstocker_store.lua` | Reads and writes the saved lists (`stock.lua`, `timers.lua`, ...). Pure Lua, tested outside the game by `tools/store_test.lua` | How saved files are read or written |
@@ -39,7 +40,7 @@ run before and after a change.
 | Rule | Why |
 |---|---|
 | A function may refer to at most **60 outer variables** | The single command handler passed it and the addon would not load. Commands are in small groups for this reason |
-| A chunk may have at most **200 locals** | The main file is at ~143. Past ~150, split a module |
+| A chunk may have at most **200 locals** | The main file is at ~138. Past ~150, split a module |
 | A `local function` must be **defined above the first function that calls it** | Otherwise the name is a nil global and the line fails only when it runs (this happened with `orb_jobs`). For genuine cycles use a forward declaration: `local f` above, `f = function() ... end` below |
 | Never write to a global by accident | Use `local`; the preflight flags names that are never defined |
 | The window is optional | It loads inside `pcall`; a window bug must not stop the automation |
@@ -76,7 +77,7 @@ the window: do the click-through after every change that touches it.
 |---|---|
 | An NPC that only needs recorded menu choices | `npc_data.lua` (entry, job with `steps`, `toggle`) → `mogstocker_rows.lua` (a `toggle_row`) → README table |
 | A new kind of job | One entry in `job_kinds` in `mogstocker.lua` (the comment above it lists the fields: `needed`, `open`, `menu`, `after`, `expand`, `recorded`, `start`) → a window row → a scenario in `tools/sim/scenarios.lua` → README. `//ms check` and `//ms selftest` still name kinds; add the new one there if it has names to check |
-| A command | A branch in one of the groups in `command_groups` → README command table |
+| A command | A branch in the right file in `commands/`; a name it needs from the addon goes in its `local ... = ms....` lines and in `local ms = {` in `mogstocker.lua` (only values that are never replaced; changing flags go in `state`) → a line in the `commands_all` scenario in `tools/sim/scenarios.lua` → README command table |
 | A saved list | Three lines next to the others in `mogstocker.lua` (`_path`, `store.load`, `save_` calling `store.save`) → window row → command |
 | A game table | A `*_data.lua` file with a header saying where the numbers came from → a check in `preflight.py` |
 
@@ -87,7 +88,7 @@ the window: do the click-through after every change that touches it.
 | 1 (done) | Preflight tool, in-game self-test, this page, command groups | Catches the mistakes that have happened | None |
 | 2 (done, tested in game) | `mogstocker_store.lua` replaces nine near-identical load/save blocks | About 120 fewer lines in the main file, one place to fix, and the only code executed outside the game | Low: same file format (keys inside a line are now sorted; the data read back is identical) |
 | 3 (done; gems, Malobra and Shami tested in game) | `job_kinds`: one table entry per kind instead of `if kind == ...` chains in five functions and the menu handler. Checked by `tools/sim/`: identical transcripts before and after | A new job kind becomes one entry | Medium: touches the core loop |
-| 4 | Split `mogstocker.lua` into modules (`core`, `scan`, `packets`, `commands/`, `jobs/`) sharing one context table | Small files, no limit worries | Medium-high: many cross-references; needs an in-game smoke test per step |
+| 4 (in progress) | Split `mogstocker.lua` into modules sharing one context table (`ms`). Done: step 1, the flags that change in `state`; step 2, the commands in `commands/` (main file 2,024 → 1,467 lines). Next: Unity NMs, then the job code (`jobs/`), then packets and events. Each step identical in the stand-in | Small files, no limit worries | Medium-high: many cross-references; an in-game smoke test per step |
 | 5 | A replay check: read `record.log` files and assert the data tables reproduce each recorded transaction | The data is checked against the recordings it came from | Low: Python only |
 
 Do them in order, one at a time, with the preflight green and an in-game smoke test between stages.

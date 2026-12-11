@@ -33,7 +33,7 @@ Walk up to an NPC and the addon quietly does the shopping for you: Curio Moogle 
 
 ## 2. Setup checklist
 
-- [ ] Put all files in `Windower4/addons/mogstocker/` (see section 9).
+- [ ] Put all files in `Windower4/addons/mogstocker/`, folders included (see section 9).
 - [ ] Upgrading from the old `restock` folder? Copy `stock.lua`, `gems.lua`, `delves.lua`, `unm_ids.lua` and
       `data/settings.xml` from `addons/restock/` into `addons/mogstocker/`, then delete the old folder and run
       `//lua unload restock` so only one copy is loaded.
@@ -406,6 +406,7 @@ Saved in `addons/mogstocker/data/settings.xml` (change a few with the commands a
 ```
  addons/mogstocker/
  ├─ mogstocker.lua       the addon
+ ├─ commands/            the //ms commands, in six files (the addon needs this folder)
  ├─ npc_data.lua         which NPCs, zones, and menu steps
  ├─ DEVELOPING.md        notes for changing the code (limits, checks, how to add things)
  ├─ tools/preflight.py   static checks to run before a change is used

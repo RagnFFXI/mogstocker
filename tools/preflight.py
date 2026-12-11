@@ -266,7 +266,9 @@ def check_window():
 
 # ---------------------------------------------------------------- docs
 def check_docs():
-    main, readme = read('mogstocker.lua'), read('README.md')
+    readme = read('README.md')
+    main = read('mogstocker.lua') + ''.join(read(os.path.join('commands', f))
+                                            for f in sorted(os.listdir(os.path.join(ROOT, 'commands'))) if f.endswith('.lua'))
     skip = {'toggles'}                                            # an alias
     for cmd in sorted(set(re.findall(r"cmd == '(\w+)'", main)) - skip):
         if f'//ms {cmd}' not in readme and f'`{cmd}`' not in readme:
@@ -340,6 +342,19 @@ def check_sim(update):
     return scenarios
 
 
+def module_view(s):
+    """A module file shaped `return function(ms) ... end` (commands/*.lua) is checked as if its body were the top
+    level: the limits and names below count the locals it takes from `ms` as its own. Line numbers stay the same."""
+    lines = s.split('\n')
+    code = [i for i, l in enumerate(lines) if l.strip()]
+    if not code or lines[code[0]].strip() != 'return function(ms)' or lines[code[-1]].strip() != 'end':
+        return s
+    lines[code[0]], lines[code[-1]] = 'local ms', ''
+    for i in range(code[0] + 1, code[-1]):
+        if lines[i].startswith('    '): lines[i] = lines[i][4:]
+    return '\n'.join(lines)
+
+
 # ---------------------------------------------------------------- run
 def main():
     files = lua_files()
@@ -348,9 +363,10 @@ def main():
         raw = open(path, encoding='utf-8').read()
         s = strip(raw)
         check_structure(path, s)
-        n_locals, worst = check_limits(path, s)
+        view = module_view(s)
+        n_locals, worst = check_limits(path, view)
         totals[rel(path)] = (n_locals, worst)
-        check_names(path, s)
+        check_names(path, view)
         check_requires(path, raw)
     check_data()
     check_window()

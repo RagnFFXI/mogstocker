@@ -18,6 +18,7 @@ shows how NPCs really reply, so every change still ends with the player testing 
 |---|---|
 | **Tested in game, working** | Shami (deposit and orb purchases), Malobra (Sinister Reign), `//ms selftest` (205 checks, 0 problems), Saved lists through `mogstocker_store.lua` (roadmap stage 2: load, and a toggle kept across a reload), Dimmian (all six Wildskeeper items), Pilgrim Moogle (Moglophone and Moglophone II), Incantrix, Curio shop at Port Windurst, phantom gems, Delve trading |
 | **Refactored, identical in the stand-in, loads in game** | Roadmap stage 3: job kinds as one table (`job_kinds`). In game: loads, `//ms selftest` 205 checks, 0 problems; gems tested extensively (the `gems` list, `ki` with the merit check); Malobra (`ki` with recorded steps); Shami (`seal_deposit`, `orb`). Still to see: Moglophone/canteen timers, Moglophone II copies, Dimmian (`ki_set`), Delve (`trade`), Curio (`shop`); all worked in game before the refactor and are identical in the stand-in |
+| **Moved, identical in the stand-in, not yet loaded in game** | Roadmap stage 4 step 2: the commands now live in `commands/*.lua`, loaded with `require('commands.basic')` and so on (the first subfolder this addon loads from). Smoke test: copy the `commands` folder, reload, run a few commands |
 | **Built from a recording, not yet tested** | Unity NM objectives, weekly Limbus `???` click, cooldown timers and reminders, per-approach re-check, merit check for gems, the window (both drawings) |
 | **Written, never built or run** | The nui window: `mogstocker_nui.lua` and `plugin/` (needs a 32-bit DLL built with MinGW) |
 | **Assumed, not seen** | Curio Moogle at Port San d'Oria; gem NPCs Trisvain and Raving Opossum behave like the tested ones |
@@ -58,7 +59,7 @@ reproduce each recorded transaction is roadmap stage 5 in `DEVELOPING.md`.
 | Auto-spawning Unity NMs | Parked, separate project |
 | Geas Fete | Not started |
 | nui DLL | Build (MSYS2 MinGW 32-bit, see `plugin/README.md`) and test; treat the third-party library as unaudited native code |
-| Refactor | Roadmap stages 4 and 5 in `DEVELOPING.md` |
+| Refactor | Roadmap stage 4 (in progress, see `DEVELOPING.md`) and stage 5 |
 | Shami, seen in the stand-in | A deposit's follow-up runs while the next orb visit is already under way: "Deposit done." lands mid-visit, and it clears the balances just read and every Shami retry wait, so an orb that failed is tried again at once. Harmless so far; worth a look |
 
 ## 5. Working with the player
