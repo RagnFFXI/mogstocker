@@ -23,7 +23,7 @@ Walk up to an NPC and the addon quietly does the shopping for you: Curio Moogle 
 | Phantom gems | Trisvain · Raving Opossum · Mimble-Pimble | Gems **you pick** (merit points) | ✅ Mimble-Pimble, Trisvain · ⚠️ Raving Opossum assumed |
 | Delve planchettes | Anomaly Expert, Eastern Adoulin | Colors **you pick** (trades a Yggrete rock) | ✅ tested |
 | Sinister Reign | Malobra, Ra'Kaznar Inner Court | Macabre simulacrum | ✅ tested |
-| Assault | Rytaal, Aht Urhgan Whitegate | Imperial Army I.D. tag (whenever you hold none) | 🧪 recorded; ran once, result not yet confirmed |
+| Assault | Rytaal, Aht Urhgan Whitegate | Imperial Army I.D. tag (whenever you hold none) | ✅ tested |
 | Nyzul Isle | Sorrowful Sage, Aht Urhgan Whitegate | Nyzul Isle Assault orders, for Nyzul Isle **or** Neo Nyzul Isle (both off until you pick one) | 🧪 recorded, not yet run by the addon |
 | Seals and orbs | Shami, Port Jeuno | Deposits your seals and crests; buys the orbs **you pick** | ✅ tested |
 | Limbus `???` | Apollyon and Temenos | Clicks the `???` once a week for the Apollyon / Temenos Code | 🧪 built, untested |
