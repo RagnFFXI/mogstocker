@@ -36,7 +36,12 @@ local defaults = {
 }
 local settings = config.load(defaults)
 
-local busy, recording, paused = nil, false, false
+-- Flags and state shared by every part of the addon (and, after stage 4, by its modules):
+--   busy       the visit in progress (nil when idle)       paused     an order was cancelled; //ms resume
+--   recording  //ms record is on                           learning   Unity NM name waiting for an objective set by hand
+--   roe_active / roe_count / roe_known  the active Records of Eminence objectives (from packet 0x111)
+local state = {busy = nil, recording = false, paused = false, learning = nil,
+               roe_active = {}, roe_count = 0, roe_known = false}
 local last_try, warned, reminded = {}, {}, {}
 local approached = {}   -- [npc@zone] = the last time we saw the player within range of it
 
@@ -80,8 +85,6 @@ local function save_unm_ids() store.save(unm_ids_path, unm_ids) end
 local function unm_id_of(u) return unm_ids[u.name] or u.id end
 
 -- the active Records of Eminence objectives, from the latest Eminence Update packet (0x111)
-local roe_active, roe_count, roe_known = {}, 0, false
-local learning = nil     -- Unity NM name waiting for the next objective the player sets by hand
 -- objectives this addon set itself, per character, kept on disk so cleanup still works after a
 -- reload or relog: unm_active_all[character][objective id] = NM name
 local unm_active_path = saved_path('unm_active.lua')
@@ -456,7 +459,7 @@ local function send_trade(npc, slot, count)   -- VERIFY 0x036 fields
 end
 
 local function send_choice(option, unk1, auto) -- 0x05B fields confirmed by record.log
-    local b = busy
+    local b = state.busy
     packets.inject(packets.new('outgoing', 0x05B, {
         ['Target'] = b.npc.id, ['Target Index'] = b.npc.index,
         ['Option Index'] = option, ['_unknown1'] = unk1 or 0,
@@ -669,11 +672,11 @@ local function job_needed(entry, job)
 end
 
 local function finish(b)
-    if busy == b then busy = nil end
+    if state.busy == b then state.busy = nil end
 end
 
 local function run_steps()
-    local b = busy
+    local b = state.busy
     if not b then return end
     local steps = b.job.steps
     if steps and #steps > 0 then
@@ -702,22 +705,22 @@ local function arm_timeout(b, what)
     b.token = (b.token or 0) + 1
     local t = b.token
     coroutine.schedule(function()
-        if busy == b and b.token == t then
+        if state.busy == b and b.token == t then
             say(what .. ' Aborting. Re-run //ms record if this keeps happening.')
-            busy = nil
+            state.busy = nil
         end
     end, 10)
 end
 
 local function shop_choose()
-    local b = busy
+    local b = state.busy
     if not b or not b.group then return end
     send_choice(b.group.option)
     arm_timeout(b, 'Shop list never arrived.')
 end
 
 local function shop_buy()
-    local b = busy
+    local b = state.busy
     if not b or not b.group then return end
     b.buying = true
     for _, it in ipairs(b.group.items) do
@@ -739,16 +742,16 @@ local function shop_buy()
         end
     end
     coroutine.sleep(1)
-    if busy == b then shop_next_group() end
+    if state.busy == b then shop_next_group() end
 end
 
 shop_next_group = function()
-    local b = busy
+    local b = state.busy
     if not b then return end
     local g = table.remove(b.groups, 1)
     if not g then
         say('Restock finished.')
-        busy = nil
+        state.busy = nil
         return
     end
     b.group, b.menu, b.live, b.buying = g, nil, {}, false
@@ -777,7 +780,7 @@ end
 -- close a menu we will not answer, and end the visit
 local function decline(b)
     coroutine.schedule(function()
-        if busy == b then send_choice(0); finish(b) end
+        if state.busy == b then send_choice(0); finish(b) end
     end, 0.3)
 end
 
@@ -882,7 +885,7 @@ job_kinds = {
             local plan = plan_order(entry)
             for _, s in ipairs(plan.skipped) do say('Skipped: ' .. s) end
             if plan.blocked then
-                paused = true
+                state.paused = true
                 say(('Order cancelled: needs %d free slot(s), only %d free. Make space, then //ms resume.')
                     :format(plan.slots, plan.free))
                 return
@@ -902,7 +905,7 @@ job_kinds = {
             say(('Buying %s for about %d gil. Hold still for a moment.')
                 :format(table.concat(parts, ', '), plan.gil))
             windower.ffxi.run(false)
-            busy = {npc = npc, job = job, entry = entry, key = key, shop = true, groups = groups, token = 0}
+            state.busy = {npc = npc, job = job, entry = entry, key = key, shop = true, groups = groups, token = 0}
             shop_next_group()
         end,
     },
@@ -978,17 +981,17 @@ local function begin(entry, npc, job, key)
     last_try[key] = os.time()
     local kind = kind_of(job)
     if kind.start then return kind.start(entry, npc, job, key) end
-    busy = {npc = npc, job = job, entry = entry, key = key}
+    state.busy = {npc = npc, job = job, entry = entry, key = key}
     windower.ffxi.run(false)
-    local b = busy;
+    local b = state.busy;
     (kind.open or request)(b)
     coroutine.schedule(function()
-        if busy == b then say('Timed out waiting for ' .. npc.name); busy = nil end
+        if state.busy == b then say('Timed out waiting for ' .. npc.name); state.busy = nil end
     end, 15)
 end
 
 local function tick()
-    if busy or recording or paused or not settings.enabled then return end
+    if state.busy or state.recording or state.paused or not settings.enabled then return end
     local info, player = windower.ffxi.get_info(), windower.ffxi.get_player()
     if not info.logged_in or not player or player.status ~= 0 or info.mog_house then return end
     local zone = zone_name()
@@ -1051,7 +1054,7 @@ local function limbus_rec(zone, create)
 end
 
 local function click_tick()
-    if busy or recording or paused or not settings.enabled then return end
+    if state.busy or state.recording or state.paused or not settings.enabled then return end
     local info, player = windower.ffxi.get_info(), windower.ffxi.get_player()
     if not info.logged_in or not player or player.status ~= 0 or info.mog_house then return end
     local zone, now = zone_name(), os.time()
@@ -1076,11 +1079,11 @@ local function click_tick()
                         clicked[m.id] = now
                         local b = {npc = m, entry = entry, key = zone .. ':click',
                                    job = {kind = 'click', name = m.name, steps = {{option = 0}}}}
-                        busy = b
+                        state.busy = b
                         local before = cid and held_count(cid) or 0
                         say(('Clicking %s in %s.'):format(m.name, zone))
                         send_poke(m)
-                        coroutine.schedule(function() if busy == b then busy = nil end end, 6)
+                        coroutine.schedule(function() if state.busy == b then state.busy = nil end end, 6)
                         coroutine.schedule(function()
                             local r = limbus_rec(zone, true)
                             if not cid then
@@ -1142,103 +1145,103 @@ windower.register_event('incoming chunk', function(id, data, modified, injected)
             local q = p['RoE Quest ID ' .. i]
             if q and q ~= 0 then set[q] = true; n = n + 1 end
         end
-        roe_active, roe_count, roe_known = set, n, true
+        state.roe_active, state.roe_count, state.roe_known = set, n, true
     end
     if id == 0x055 then coroutine.schedule(observe_timer_kis, 1) end
     -- 0x055 key items, 0x113/0x118 currencies, 0x110/0x111 Records of Eminence, and the NPC event
     -- packets (0x032, 0x033, 0x036, 0x052, 0x05C) so whatever an NPC does in reply is captured
-    if recording and (id == 0x034 or id == 0x03C or id == 0x055 or id == 0x110 or id == 0x111
+    if state.recording and (id == 0x034 or id == 0x03C or id == 0x055 or id == 0x110 or id == 0x111
                       or id == 0x113 or id == 0x118
                       or id == 0x032 or id == 0x033 or id == 0x036 or id == 0x052 or id == 0x05C) then
         log('incoming', id, data)
     end
-    if id == 0x034 and busy and not busy.menu then
+    if id == 0x034 and state.busy and not state.busy.menu then
         local p = packets.parse('incoming', data)
-        if p['NPC'] == busy.npc.id then
+        if p['NPC'] == state.busy.npc.id then
             -- parameters 1 and 2 (uint32 at packet offsets 0x08 and 0x0C; Lua strings are 1-indexed)
             local params = {}
             for i = 0, 7 do params[i + 1] = u32(data, 8 + i * 4) end
-            busy.menu = {id = p['Menu ID'], zone = p['Zone'],
+            state.busy.menu = {id = p['Menu ID'], zone = p['Zone'],
                          p1 = data:byte(9) + data:byte(10) * 256,
                          p2 = data:byte(13) + data:byte(14) * 256, params = params}
-            local report = busy.job and busy.job.timer and busy.job.timer.report_param
+            local report = state.busy.job and state.busy.job.timer and state.busy.job.timer.report_param
             if report and char_name() then
                 -- parameter `report_param` looks like a bit mask of the canteens ready (7 = three, 3 = two)
                 local mask, n = params[report], 0
                 for i = 0, 15 do
                     if math.floor(mask / 2 ^ i) % 2 == 1 then n = n + 1 end
                 end
-                timer_reported[char_name() .. ':' .. busy.job.timer.key] = {ready = n, at = os.time()}
+                timer_reported[char_name() .. ':' .. state.busy.job.timer.key] = {ready = n, at = os.time()}
             end
-            if busy.job and busy.job.timer then
+            if state.busy.job and state.busy.job.timer then
                 -- keep the NPC's menu parameters for timed key items: they may encode what is left
                 local f = io.open(windower.addon_path .. 'visits.log', 'a')
                 if f then
                     local ps = {}
                     for i = 0, 7 do ps[#ps + 1] = ('%X'):format(u32(data, 8 + i * 4)) end
                     f:write(('%s %s menu=%d held=%s params=%s\n'):format(
-                        os.date('%Y-%m-%d %H:%M:%S'), tostring(busy.npc.name), p['Menu ID'],
-                        tostring(ki_count(busy.job.name)), table.concat(ps, ' ')))
+                        os.date('%Y-%m-%d %H:%M:%S'), tostring(state.busy.npc.name), p['Menu ID'],
+                        tostring(ki_count(state.busy.job.name)), table.concat(ps, ' ')))
                     f:close()
                 end
             end
-            local want_menu = busy.job and busy.job.menu_id
+            local want_menu = state.busy.job and state.busy.job.menu_id
             if want_menu and p['Menu ID'] ~= want_menu then
                 -- not the recorded menu (e.g. the "???" examine dialog before the Pilgrim Moogle
                 -- spawns): close it and poke again, at most three times
-                local b = busy
+                local b = state.busy
                 b.tries = (b.tries or 0) + 1
                 if b.tries <= 3 then
                     coroutine.schedule(function()
-                        if busy ~= b then return end
+                        if state.busy ~= b then return end
                         send_choice(0)
                         coroutine.sleep(2.5)
-                        if busy ~= b then return end
+                        if state.busy ~= b then return end
                         b.menu = nil
                         send_poke(b.npc)
                     end, 0.3)
                 else
                     say(('Got menu %d from %s but expected %d. Aborting.'):format(
                         p['Menu ID'], tostring(b.npc.name), want_menu))
-                    busy = nil
+                    state.busy = nil
                 end
                 return true
             end
             -- a kind can look at the menu first (merit points, stored seals) and close it instead
-            local menu = busy.job and kind_of(busy.job).menu
-            if menu and menu(busy) then return true end
-            coroutine.schedule(busy.shop and shop_choose or run_steps, 0.3)
+            local menu = state.busy.job and kind_of(state.busy.job).menu
+            if menu and menu(state.busy) then return true end
+            coroutine.schedule(state.busy.shop and shop_choose or run_steps, 0.3)
             return true  -- suppress the menu; we answer it ourselves
         end
     end
-    if id == 0x03C and busy and busy.shop and busy.menu and not busy.buying then
+    if id == 0x03C and state.busy and state.busy.shop and state.busy.menu and not state.busy.buying then
         -- the list can arrive in several packets; collect them, then buy once they stop
         local p = packets.parse('incoming', data)
         local i = 1
         while p['Item ' .. i] and p['Item ' .. i] ~= 0 do
             -- only the low byte of the slot field is real; the high byte is noise
-            busy.live[p['Item ' .. i]] = {slot = p['Shop Slot ' .. i] % 256, price = p['Price ' .. i]}
+            state.busy.live[p['Item ' .. i]] = {slot = p['Shop Slot ' .. i] % 256, price = p['Price ' .. i]}
             i = i + 1
         end
-        local b = busy
+        local b = state.busy
         b.token = b.token + 1
         local t = b.token
         coroutine.schedule(function()
-            if busy == b and b.token == t then shop_buy() end
+            if state.busy == b and b.token == t then shop_buy() end
         end, 1.0)
         return true  -- suppress the shop window
     end
 end)
 
 windower.register_event('outgoing chunk', function(id, data, modified, injected)
-    if id == 0x10C and learning and not injected then
+    if id == 0x10C and state.learning and not injected then
         local q = packets.parse('outgoing', data)['RoE Quest']
-        unm_ids[learning] = q
+        unm_ids[state.learning] = q
         save_unm_ids()
-        say(('Learned %s = objective %d.'):format(learning, q))
-        learning = nil
+        say(('Learned %s = objective %d.'):format(state.learning, q))
+        state.learning = nil
     end
-    if not recording or injected then return end
+    if not state.recording or injected then return end
     -- log everything but the constant position updates, so we can spot a shop-close packet
     if id ~= 0x015 then log('outgoing', id, data) end
 end)
@@ -1273,7 +1276,7 @@ end
 -- Cancel Unity NM objectives that do not belong to this zone: the ones this addon set, and, with
 -- 'cleanup all', any Unity NM objective. Run inside a coroutine (it pauses between cancels).
 local function unm_cleanup(zone_en)
-    if not settings.unm_cleanup or not roe_known then return end
+    if not settings.unm_cleanup or not state.roe_known then return end
     local keep = {}
     for _, u in ipairs(unms_in(zone_en)) do
         if unm_id_of(u) then keep[unm_id_of(u)] = true end
@@ -1290,7 +1293,7 @@ local function unm_cleanup(zone_en)
     end
     for _, v in ipairs(victims) do
         ours[v.id] = nil
-        if roe_active[v.id] then
+        if state.roe_active[v.id] then
             packets.inject(packets.new('outgoing', 0x10D, {['RoE Quest'] = v.id}))
             say('Cleared the objective for ' .. v.name .. ' (not in this zone).')
             coroutine.sleep(0.5)
@@ -1340,8 +1343,8 @@ end
 local unm_last_set, unm_full_warned, unm_startup_done = {}, 0, false
 windower.register_event('login', function() unm_startup_done = false end)
 unm_tick = function()
-    if recording or paused or busy or not settings.enabled or settings.unm_mode == 'off' then return end
-    if not unm_startup_done and roe_known and char_name() then
+    if state.recording or state.paused or state.busy or not settings.enabled or settings.unm_mode == 'off' then return end
+    if not unm_startup_done and state.roe_known and char_name() then
         -- once per login, once the objective list has arrived: clear leftovers from another zone
         unm_startup_done = true
         coroutine.schedule(function() unm_cleanup(zone_name()) end, 5)
@@ -1354,8 +1357,8 @@ unm_tick = function()
     local now = os.time()
     for _, u in ipairs(list) do
         local id = unm_id_of(u)
-        if id and not roe_active[id] and now - (unm_last_set[id] or 0) >= 60 then
-            if roe_known and roe_count >= 30 then
+        if id and not state.roe_active[id] and now - (unm_last_set[id] or 0) >= 60 then
+            if state.roe_known and state.roe_count >= 30 then
                 if now - unm_full_warned >= 300 then
                     unm_full_warned = now
                     say('All 30 Records of Eminence slots are in use, so ' .. u.name .. ' was not set.')
@@ -1390,8 +1393,8 @@ command_groups[#command_groups + 1] = function(cmd, args)
         settings.enabled = (cmd == 'on'); settings:save()
         say('Auto-restock ' .. cmd)
     elseif cmd == 'record' then
-        recording = (norm(args[1]) ~= 'off')
-        say('Recording ' .. (recording and 'ON (automation paused). Do the transaction by hand.' or 'OFF')
+        state.recording = (norm(args[1]) ~= 'off')
+        say('Recording ' .. (state.recording and 'ON (automation paused). Do the transaction by hand.' or 'OFF')
             .. ' Log: addons/mogstocker/record.log')
     elseif cmd == 'check' then
         local bad = 0
@@ -1412,11 +1415,11 @@ command_groups[#command_groups + 1] = function(cmd, args)
         end
         say(bad == 0 and 'All names resolve.' or (bad .. ' unresolved name(s).'))
     elseif cmd == 'resume' then
-        paused = false
+        state.paused = false
         say('Resumed.')
     elseif cmd == 'now' then
-        last_try = {}
-        paused = false
+        for k in pairs(last_try) do last_try[k] = nil end
+        state.paused = false
         say('Retry timers cleared; jobs will run again when you are near their NPCs.')
     elseif cmd == 'stock' or cmd == 'add' or cmd == 'remove' or cmd == 'list' then
         if cmd ~= 'stock' then table.insert(args, 1, cmd) end
@@ -1604,9 +1607,9 @@ command_groups[#command_groups + 1] = function(cmd, args)
             if #hits ~= 1 then
                 say('Name one Unity NM, e.g. //ms unm ' .. sub .. ' Emperor Arthro')
             elseif sub == 'learn' then
-                learning = hits[1].name
+                state.learning = hits[1].name
                 say(('Now set the Wanted objective for %s by hand in the Records of Eminence menu; '
-                    .. 'I will remember its id.'):format(learning))
+                    .. 'I will remember its id.'):format(state.learning))
             elseif not unm_id_of(hits[1]) then
                 say('No objective id learned for ' .. hits[1].name .. ' yet. Use //ms unm learn.')
             elseif sub == 'set' then
@@ -1635,11 +1638,11 @@ command_groups[#command_groups + 1] = function(cmd, args)
             end
         elseif sub == 'status' then
             say(('mode=%s, range=%d, active objectives: %s'):format(
-                settings.unm_mode, settings.unm_range, roe_known and tostring(roe_count) .. '/30' or 'not synced yet'))
+                settings.unm_mode, settings.unm_range, state.roe_known and tostring(state.roe_count) .. '/30' or 'not synced yet'))
             for _, u in ipairs(unms_in(zone_name())) do
                 local id = unm_id_of(u)
                 say(('  %s: id %s, %s'):format(u.name, tostring(id),
-                    id and (roe_active[id] and 'active' or 'not set') or 'id not learned'))
+                    id and (state.roe_active[id] and 'active' or 'not set') or 'id not learned'))
             end
             say('Ethereal Junction within range: ' .. tostring(nearby_junction()))
             for _, m in pairs(windower.ffxi.get_mob_array()) do
@@ -1892,8 +1895,8 @@ command_groups[#command_groups + 1] = function(cmd, args)
         local player = windower.ffxi.get_player()
         local zone = zone_name()
         say(('zone=%s status=%s busy=%s paused=%s recording=%s enabled=%s'):format(
-            tostring(zone), tostring(player and player.status), tostring(busy ~= nil),
-            tostring(paused), tostring(recording), tostring(settings.enabled)))
+            tostring(zone), tostring(player and player.status), tostring(state.busy ~= nil),
+            tostring(state.paused), tostring(state.recording), tostring(settings.enabled)))
         for _, e in ipairs(npcs) do
             if in_list(e.zones, zone) then
                 local npc = find_npc(e)
@@ -1965,7 +1968,7 @@ command_groups[#command_groups + 1] = function(cmd, args)
         say(('Self-test: %d checks, %d problem(s).'):format(checks, problems))
     elseif cmd == 'status' then
         say(('enabled=%s paused=%s recording=%s range=%.1f zone=%s'):format(
-            tostring(settings.enabled), tostring(paused), tostring(recording), settings.range, tostring(zone_name())))
+            tostring(settings.enabled), tostring(state.paused), tostring(state.recording), settings.range, tostring(zone_name())))
     else
         return false
     end
@@ -1990,8 +1993,8 @@ end)
 local ui_api = {
         res = res, norm = norm, say = say, settings = settings,
         toggle_get = toggle_on,
-        is_paused = function() return paused end,
-        resume = function() paused = false end,
+        is_paused = function() return state.paused end,
+        resume = function() state.paused = false end,
         toggle_set = function(k, v) toggles[k] = v; save_toggles() end,
         stock = stock, save_stock = save_stock,
         curio_catalog = (function()

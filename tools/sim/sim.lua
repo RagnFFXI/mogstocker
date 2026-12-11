@@ -233,7 +233,33 @@ local function settings_lib()
     end}
 end
 
+-- Lua does not fix the order `pairs` walks a table in, and it can change when unrelated code changes. The game does
+-- not care, but a transcript compared line by line does, so the simulation walks every table in sorted key order.
+local raw_pairs = pairs
+local function key_order(a, b)
+    local ta, tb = type(a), type(b)
+    if ta ~= tb then return ta < tb end
+    if ta == 'number' or ta == 'string' then return a < b end
+    return tostring(a) < tostring(b)
+end
+local function sorted_pairs(t)
+    local keys = {}
+    for k in raw_pairs(t) do keys[#keys + 1] = k end
+    table.sort(keys, key_order)
+    local i = 0
+    return function()
+        while true do                      -- skip keys removed during the walk
+            i = i + 1
+            local k = keys[i]
+            if k == nil then return nil end
+            local v = rawget(t, k)
+            if v ~= nil then return k, v end
+        end
+    end, t, nil
+end
+
 function sim.install(addon_dir)
+    pairs = sorted_pairs
     _addon = {}
     windower = {
         addon_path = addon_dir .. '/',
