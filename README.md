@@ -22,7 +22,7 @@ Walk up to an NPC and the addon quietly does the shopping for you: Curio Moogle 
 | Wildskeeper Reives | Dimmian, Eastern Adoulin | All 6 entry key items | ✅ tested |
 | Phantom gems | Trisvain · Raving Opossum · Mimble-Pimble | Gems **you pick** (merit points) | ✅ Mimble-Pimble · ⚠️ other two assumed |
 | Delve planchettes | Anomaly Expert, Eastern Adoulin | Colors **you pick** (trades a Yggrete rock) | ✅ tested |
-| Sinister Reign | Malobra, Ra'Kaznar Inner Court | Macabre simulacrum | 🧪 recorded, not tested yet |
+| Sinister Reign | Malobra, Ra'Kaznar Inner Court | Macabre simulacrum | ✅ tested |
 | Seals and orbs | Shami, Port Jeuno | Deposits your seals and crests; buys the orbs **you pick** | 🧪 recorded, not tested yet |
 | Limbus `???` | Apollyon and Temenos | Clicks the `???` once a week for the Apollyon / Temenos Code | 🧪 built, untested |
 | Unity NM objectives | Records of Eminence (no NPC) | Objectives for the Unity NMs in your zone (all 56 ids built in) | 🧪 built, untested |
@@ -95,7 +95,7 @@ Jobs with nothing recorded wait an hour before trying again, so they never spam.
 | Curio Vendor Moogle | Port Windurst · Port Bastok · Port San d'Oria | 193 known items in 4 menu categories; what you are offered can depend on your progress |
 | Pilgrim Moogle | Rabao | Shows as **`???`** until examined; addon matches both names |
 | Incantrix | Reisenjima | |
-| Malobra | Ra'Kaznar Inner Court | Recorded, not tested yet |
+| Malobra | Ra'Kaznar Inner Court | |
 | Shami | Port Jeuno (H-8) | Recorded, not tested yet |
 | Dimmian | Eastern Adoulin | One menu pick restocks every missing Wildskeeper item |
 | Trisvain | Northern San d'Oria | Phantom gems |
@@ -497,7 +497,6 @@ The log holds the exact menu choices and packets, which get turned into replay s
 
 ## 13. Not done yet
 
-- **Malobra** (Sinister Reign) is recorded but untested.
 - **Shami** is recorded but untested; only four of the 15 orb choices were recorded. **Geas Fete** is not started.
 - **Limbus `???` NPCs:** the NPC's reply to a click is not recorded; the addon only checks that the code item arrived.
 - **To do:** set Records of Eminence objectives automatically for activities, such as Vagary, first-time Sortie rewards and the Aman monthlies. It reuses what the Unity NM feature already does (set and cancel an objective, learn its id by setting it once by hand), plus a table of which objectives go with which activity and when to set them.
