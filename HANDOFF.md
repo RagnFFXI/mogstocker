@@ -17,7 +17,7 @@ shows how NPCs really reply, so every change still ends with the player testing 
 | State | What |
 |---|---|
 | **Tested in game, working** | Saved lists through `mogstocker_store.lua` (roadmap stage 2: load, and a toggle kept across a reload), Dimmian (all six Wildskeeper items), Pilgrim Moogle (Moglophone and Moglophone II), Incantrix, Curio shop at Port Windurst, phantom gems, Delve trading |
-| **Refactored, identical in the stand-in, loads in game** | Roadmap stage 3: job kinds as one table (`job_kinds`). In game: loads, `//ms selftest` 205 checks, 0 problems. Still to see: one visit of each kind you can reach |
+| **Refactored, identical in the stand-in, loads in game** | Roadmap stage 3: job kinds as one table (`job_kinds`). In game: loads, `//ms selftest` 205 checks, 0 problems; gems tested extensively (the `gems` list, `ki` with the merit check). Still to see: Moglophone/canteen timers, Dimmian (`ki_set`), Delve (`trade`), Shami (`seal_deposit`, `orb`), Curio (`shop`) |
 | **Built from a recording, not yet tested** | Malobra (Sinister Reign), Shami (deposit and orbs), Unity NM objectives, weekly Limbus `???` click, cooldown timers and reminders, per-approach re-check, merit check for gems, the window (both drawings), `//ms selftest` |
 | **Written, never built or run** | The nui window: `mogstocker_nui.lua` and `plugin/` (needs a 32-bit DLL built with MinGW) |
 | **Assumed, not seen** | Curio Moogle at Port San d'Oria; gem NPCs Trisvain and Raving Opossum behave like the tested ones |

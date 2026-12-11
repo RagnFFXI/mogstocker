@@ -86,7 +86,7 @@ the window: do the click-through after every change that touches it.
 |---|---|---|---|
 | 1 (done) | Preflight tool, in-game self-test, this page, command groups | Catches the mistakes that have happened | None |
 | 2 (done, tested in game) | `mogstocker_store.lua` replaces nine near-identical load/save blocks | About 120 fewer lines in the main file, one place to fix, and the only code executed outside the game | Low: same file format (keys inside a line are now sorted; the data read back is identical) |
-| 3 (done, loads in game; visits still to confirm) | `job_kinds`: one table entry per kind instead of `if kind == ...` chains in five functions and the menu handler. Checked by `tools/sim/`: identical transcripts before and after | A new job kind becomes one entry | Medium: touches the core loop |
+| 3 (done; gems tested in game, other kinds still to confirm) | `job_kinds`: one table entry per kind instead of `if kind == ...` chains in five functions and the menu handler. Checked by `tools/sim/`: identical transcripts before and after | A new job kind becomes one entry | Medium: touches the core loop |
 | 4 | Split `mogstocker.lua` into modules (`core`, `scan`, `packets`, `commands/`, `jobs/`) sharing one context table | Small files, no limit worries | Medium-high: many cross-references; needs an in-game smoke test per step |
 | 5 | A replay check: read `record.log` files and assert the data tables reproduce each recorded transaction | The data is checked against the recordings it came from | Low: Python only |
 
