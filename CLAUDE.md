@@ -25,7 +25,7 @@ through recorded menu packets. Author: RagnAsura. Read `HANDOFF.md` first (what 
 - Never send an untested change to the game as if it were tested. Say what was and was not run.
 
 ## Where things are
-`mogstocker.lua` (the addon), `commands/*.lua` (the `//ms` commands; each takes what it needs from `ms`), `mogstocker_unm.lua` (Unity NMs), `npc_data.lua` (NPCs and recorded steps), `*_data.lua` and `curio_catalog.lua` (game
+`mogstocker.lua` (the addon), `commands/*.lua` (the `//ms` commands; each takes what it needs from `ms`), `mogstocker_unm.lua` (Unity NMs), `jobs/*.lua` (NPC visits and the job kinds), `npc_data.lua` (NPCs and recorded steps), `*_data.lua` and `curio_catalog.lua` (game
 tables), `mogstocker_rows.lua` (what the window shows), `mogstocker_ui.lua` and `mogstocker_nui.lua` (two ways to draw it),
 `tools/preflight.py` (checks), `tools/sim/` (the game stand-in).
 

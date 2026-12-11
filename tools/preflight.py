@@ -242,13 +242,15 @@ def check_data():
     for t in sorted(npc_toggles - ui_toggles): warn(f"npc_data.lua: switch '{t}' has no row in the window")
     for t in sorted(ui_toggles - npc_toggles): warn(f"window: row '{t}' is not used by any job in npc_data.lua")
     kinds = set(re.findall(r"kind = '(\w+)'", npc))
-    main = read('mogstocker.lua')
-    # the kinds are the entries of the `job_kinds = { ... }` table (indented four spaces, `name = {`)
-    m = re.search(r'^job_kinds = \{\n(.*?)^\}', main, re.S | re.M)
-    if not m:
-        fail('mogstocker.lua: no `job_kinds = {` table'); return
-    handled = set(re.findall(r'^    (\w+)\s*=\s*\{', m.group(1), re.M))
-    for k in sorted(kinds - handled): fail(f"npc_data.lua: job kind '{k}' is not handled in mogstocker.lua")
+    # the kinds are the `job_kinds.<name> = {` entries the files in jobs/ add
+    jobs_dir = os.path.join(ROOT, 'jobs')
+    handled = set()
+    for f in sorted(os.listdir(jobs_dir)):
+        if f.endswith('.lua'):
+            handled |= set(re.findall(r'^\s*job_kinds\.(\w+)\s*=\s*\{', read(os.path.join('jobs', f)), re.M))
+    if not handled:
+        fail('jobs/*.lua: no `job_kinds.<name> = {` entries'); return
+    for k in sorted(kinds - handled): fail(f"npc_data.lua: job kind '{k}' is not handled in jobs/*.lua")
 
 
 # ---------------------------------------------------------------- window <-> addon

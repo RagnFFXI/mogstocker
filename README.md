@@ -415,6 +415,7 @@ Saved in `addons/mogstocker/data/settings.xml` (change a few with the commands a
  ├─ tools/store_test.lua tests for the save/load helper (run by the preflight)
  ├─ tools/sim/           a stand-in for the game that runs the addon through scripted visits (run by the preflight)
  ├─ mogstocker_unm.lua   Unity NM objectives
+ ├─ jobs/                the NPC visits and each kind of job, in six files (the addon needs this folder)
  ├─ mogstocker_store.lua reads and writes the YOUR files below
  ├─ mogstocker_rows.lua  what the window shows (shared by both looks)
  ├─ mogstocker_ui.lua    the plain window (Windower text objects)
