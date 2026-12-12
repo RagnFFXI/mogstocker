@@ -11,6 +11,18 @@ return function(ms)
 
     local function always() return true end
 
+    -- The NPC answers a moment before the key item list updates: check every half second, for up to ~8 s.
+    local function wait_for(check)
+        for _ = 1, 16 do
+            coroutine.sleep(0.5)
+            if check() then return true end
+        end
+        return false
+    end
+    local function not_arrived(what)
+        say(('%s did not arrive. If this keeps happening, //ms record a visit by hand and share record.log.'):format(what))
+    end
+
     -- a key item from the NPC's menu (also each designated phantom gem, with gem_cost)
     job_kinds.ki = {
         needed = function(_, job)
@@ -41,9 +53,15 @@ return function(ms)
             -- are still short, clear the retry timer so the next tick buys another. No progress
             -- (out of segments, say) leaves the normal retry delay in place.
             if job.want then
-                coroutine.sleep(1.5)
+                local got = wait_for(function() local n = ki_count(job.name); return n and n > before end)
                 local now = ki_count(job.name)
-                if now and now > before and now < job.want then last_try[key] = 0 end
+                if got then
+                    say(('Got %s (%d of %d).'):format(job.name, now, job.want))
+                    if now < job.want then last_try[key] = 0 end
+                else
+                    not_arrived(job.name)
+                end
+                return
             end
             -- A timed key item: the NPC answers a moment before the key item list updates, so wait for it (up to
             -- ~8 s) instead of judging after a fixed pause. Arrived: start its timer. Not arrived: it is probably
@@ -64,6 +82,13 @@ return function(ms)
                     say(('%s was not received, so it is probably still on cooldown. Trying again in an hour. '
                         .. 'If you know the time left: //ms timer set %s <hours>'):format(job.name, job.timer.key))
                 end
+                return
+            end
+            -- everything else (Malobra, the gems, Rytaal, the Sage...): say whether it came
+            if wait_for(function() local n = ki_count(job.name); return n and n > before end) then
+                say('Got ' .. job.name .. '.')
+            else
+                not_arrived(job.name)
             end
         end,
     }
@@ -81,6 +106,27 @@ return function(ms)
             end
             return false
         end,
+        open = function(b)
+            b.missing = {}
+            for _, n in ipairs(b.job.names) do
+                if has_ki(n) == false then b.missing[#b.missing + 1] = n end
+            end
+            request(b)
+        end,
+        after = function(b, replayed)
+            if not (replayed and b.missing and #b.missing > 0) then return end
+            local function arrived()
+                local list = {}
+                for _, n in ipairs(b.missing) do if has_ki(n) then list[#list + 1] = n end end
+                return list
+            end
+            if wait_for(function() return #arrived() > 0 end) then
+                coroutine.sleep(1)                     -- the rest of the set may land in the next update
+                say('Got ' .. table.concat(arrived(), ', ') .. '.')
+            else
+                not_arrived(table.concat(b.missing, ', '))
+            end
+        end,
     }
 
     -- trade `item` to the NPC for key item `gives` (each designated Delve color)
@@ -94,6 +140,14 @@ return function(ms)
             local slot, count = find_item(b.job.item)
             say(('Trading %s to %s. Hold still for a moment.'):format(b.job.item, b.npc.name))
             send_trade(b.npc, slot, math.min(b.job.count or 1, count))
+        end,
+        after = function(b, replayed)
+            if not replayed then return end
+            if wait_for(function() return has_ki(b.job.gives) == true end) then
+                say('Got ' .. b.job.gives .. '.')
+            else
+                not_arrived(b.job.gives)
+            end
         end,
     }
 

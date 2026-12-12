@@ -316,7 +316,8 @@ function sim.install(addon_dir)
             table.insert(handlers[name], fn)
         end,
         ffxi = {
-            get_info = function() return {logged_in = true, zone = zone_by_name[world.zone], mog_house = false} end,
+            get_info = function() return {logged_in = true, zone = zone_by_name[world.zone], mog_house = false,
+                                          menu_open = world.menu_open, chat_open = world.chat_open} end,
             get_player = function() return {name = world.player, status = 0} end,
             get_key_items = function()
                 local t = {}

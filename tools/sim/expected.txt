@@ -8,6 +8,7 @@
 [   3.00] out 0x05B Automated Message=true Menu ID=500 Option Index=2 Target=17900001 Target Index=101 Zone=77 _unknown1=0
 [   4.00] out 0x05B Automated Message=false Menu ID=500 Option Index=2 Target=17900001 Target Index=101 Zone=77 _unknown1=0
 [   4.00] world: key item Macabre simulacrum (60002) received
+[   5.25] chat: [Mog Stocker] Got Macabre simulacrum.
 ==== pilgrim_moogle_both
 [   1.00] run false
 [   1.00] chat: [Mog Stocker] Requesting Moglophone from ???. Hold still for a moment.
@@ -28,26 +29,29 @@
 [   6.00] world: key item Moglophone II (3234) received
 [   7.50] out 0x05B Automated Message=true Menu ID=2001 Option Index=267 Target=17800151 Target Index=151 Zone=77 _unknown1=0
 [   8.25] out 0x05B Automated Message=false Menu ID=2001 Option Index=0 Target=17800151 Target Index=151 Zone=77 _unknown1=0
-[  11.00] run false
-[  11.00] chat: [Mog Stocker] Requesting Moglophone II from ???. Hold still for a moment.
-[  11.00] out 0x01A Category=0 Param=0 Target=17800151 Target Index=151
-[  11.50] in  0x034 Menu ID=2001 NPC=17800151 Zone=77
-[  11.50]     (the addon suppressed it)
-[  12.00] out 0x05B Automated Message=true Menu ID=2001 Option Index=11 Target=17800151 Target Index=151 Zone=77 _unknown1=0
-[  13.00] out 0x05B Automated Message=true Menu ID=2001 Option Index=268 Target=17800151 Target Index=151 Zone=77 _unknown1=0
-[  13.00] world: key item Moglophone II (3235) received
-[  14.50] out 0x05B Automated Message=true Menu ID=2001 Option Index=267 Target=17800151 Target Index=151 Zone=77 _unknown1=0
-[  15.25] out 0x05B Automated Message=false Menu ID=2001 Option Index=0 Target=17800151 Target Index=151 Zone=77 _unknown1=0
-[  18.00] run false
-[  18.00] chat: [Mog Stocker] Requesting Moglophone II from ???. Hold still for a moment.
-[  18.00] out 0x01A Category=0 Param=0 Target=17800151 Target Index=151
-[  18.50] in  0x034 Menu ID=2001 NPC=17800151 Zone=77
-[  18.50]     (the addon suppressed it)
-[  19.00] out 0x05B Automated Message=true Menu ID=2001 Option Index=11 Target=17800151 Target Index=151 Zone=77 _unknown1=0
-[  20.00] out 0x05B Automated Message=true Menu ID=2001 Option Index=268 Target=17800151 Target Index=151 Zone=77 _unknown1=0
-[  20.00] world: key item Moglophone II (3236) received
-[  21.50] out 0x05B Automated Message=true Menu ID=2001 Option Index=267 Target=17800151 Target Index=151 Zone=77 _unknown1=0
-[  22.25] out 0x05B Automated Message=false Menu ID=2001 Option Index=0 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[   9.50] chat: [Mog Stocker] Got Moglophone II (1 of 3).
+[  10.00] run false
+[  10.00] chat: [Mog Stocker] Requesting Moglophone II from ???. Hold still for a moment.
+[  10.00] out 0x01A Category=0 Param=0 Target=17800151 Target Index=151
+[  10.50] in  0x034 Menu ID=2001 NPC=17800151 Zone=77
+[  10.50]     (the addon suppressed it)
+[  11.00] out 0x05B Automated Message=true Menu ID=2001 Option Index=11 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[  12.00] out 0x05B Automated Message=true Menu ID=2001 Option Index=268 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[  12.00] world: key item Moglophone II (3235) received
+[  13.50] out 0x05B Automated Message=true Menu ID=2001 Option Index=267 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[  14.25] out 0x05B Automated Message=false Menu ID=2001 Option Index=0 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[  15.50] chat: [Mog Stocker] Got Moglophone II (2 of 3).
+[  16.00] run false
+[  16.00] chat: [Mog Stocker] Requesting Moglophone II from ???. Hold still for a moment.
+[  16.00] out 0x01A Category=0 Param=0 Target=17800151 Target Index=151
+[  16.50] in  0x034 Menu ID=2001 NPC=17800151 Zone=77
+[  16.50]     (the addon suppressed it)
+[  17.00] out 0x05B Automated Message=true Menu ID=2001 Option Index=11 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[  18.00] out 0x05B Automated Message=true Menu ID=2001 Option Index=268 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[  18.00] world: key item Moglophone II (3236) received
+[  19.50] out 0x05B Automated Message=true Menu ID=2001 Option Index=267 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[  20.25] out 0x05B Automated Message=false Menu ID=2001 Option Index=0 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[  21.50] chat: [Mog Stocker] Got Moglophone II (3 of 3).
 ---- timers.lua
 -- per character: [name][timer key] = {taken = {unix times collected}, backoff = unix time}
 return {
@@ -137,6 +141,7 @@ return {
 [   1.50]     (the addon suppressed it)
 [   2.00] out 0x05B Automated Message=false Menu ID=268 Option Index=1 Target=16982171 Target Index=155 Zone=77 _unknown1=0
 [   2.00] world: key item Imperial Army I.D. tag (60009) received
+[   3.25] chat: [Mog Stocker] Got Imperial Army I.D. tag.
 [  20.00] world: key item Imperial Army I.D. tag (60009) gone
 [  20.00] world: Rytaal now 50 yalms away
 [  60.00] world: Rytaal now 3 yalms away
@@ -147,6 +152,7 @@ return {
 [  61.50]     (the addon suppressed it)
 [  62.00] out 0x05B Automated Message=false Menu ID=268 Option Index=1 Target=16982171 Target Index=155 Zone=77 _unknown1=0
 [  62.00] world: key item Imperial Army I.D. tag (60009) received
+[  63.25] chat: [Mog Stocker] Got Imperial Army I.D. tag.
 ==== sorrowful_sage_nyzul
 [   0.00] world: key item Imperial Army I.D. tag (60009) received
 [   5.00] command: //ms toggle nyzul on
@@ -160,6 +166,7 @@ return {
 [   7.00] world: key item Imperial Army I.D. tag (60009) gone
 [   7.00] world: key item Nyzul Isle Assault orders (60010) received
 [   7.00] world: orders for Nyzul Isle
+[   8.25] chat: [Mog Stocker] Got Nyzul Isle Assault orders.
 [  25.00] command: //ms toggle neo_nyzul on
 [  25.00] chat: [Mog Stocker] neo_nyzul: on
 [  25.00] chat: [Mog Stocker] nyzul: off (only one of the two can be on)
@@ -176,6 +183,7 @@ return {
 [  92.00] world: key item Imperial Army I.D. tag (60009) gone
 [  92.00] world: key item Nyzul Isle Assault orders (60010) received
 [  92.00] world: orders for Neo Nyzul Isle
+[  93.25] chat: [Mog Stocker] Got Nyzul Isle Assault orders.
 [  95.00] command: //ms toggle
 [  95.00] chat: [Mog Stocker]   curio        off
 [  95.00] chat: [Mog Stocker]   moglophone   on
@@ -251,6 +259,7 @@ return {
 [   1.50]     (the addon suppressed it)
 [   2.00] out 0x05B Automated Message=false Menu ID=700 Option Index=14 Target=17600001 Target Index=301 Zone=77 _unknown1=0
 [   2.00] world: key item Anti-glaciation gear (60008) received
+[   4.25] chat: [Mog Stocker] Got Anti-glaciation gear.
 ==== gems_buy
 [   1.00] chat: [Mog Stocker] Sim gem 16 is slot 16, whose menu page is not confirmed yet; skipping it.
 [   1.00] run false
@@ -260,14 +269,16 @@ return {
 [   1.50]     (the addon suppressed it)
 [   2.00] out 0x05B Automated Message=false Menu ID=800 Option Index=3586 Target=17500001 Target Index=401 Zone=77 _unknown1=0
 [   2.00] world: key item Avatar phantom gem (2619) received
-[   3.00] run false
-[   3.00] chat: [Mog Stocker] Requesting Feared One phantom gem from Mimble-Pimble. Hold still for a moment.
-[   3.00] out 0x01A Category=0 Param=0 Target=17500001 Target Index=401
-[   3.50] in  0x034 Menu ID=800 NPC=17500001 Zone=77 params=0,0,15
-[   3.50]     (the addon suppressed it)
-[   4.00] out 0x05B Automated Message=true Menu ID=800 Option Index=259 Target=17500001 Target Index=401 Zone=77 _unknown1=0
-[   5.00] out 0x05B Automated Message=false Menu ID=800 Option Index=4610 Target=17500001 Target Index=401 Zone=77 _unknown1=0
-[   5.00] world: key item Feared One phantom gem (2987) received
+[   3.25] chat: [Mog Stocker] Got Avatar phantom gem.
+[   4.00] run false
+[   4.00] chat: [Mog Stocker] Requesting Feared One phantom gem from Mimble-Pimble. Hold still for a moment.
+[   4.00] out 0x01A Category=0 Param=0 Target=17500001 Target Index=401
+[   4.50] in  0x034 Menu ID=800 NPC=17500001 Zone=77 params=0,0,15
+[   4.50]     (the addon suppressed it)
+[   5.00] out 0x05B Automated Message=true Menu ID=800 Option Index=259 Target=17500001 Target Index=401 Zone=77 _unknown1=0
+[   6.00] out 0x05B Automated Message=false Menu ID=800 Option Index=4610 Target=17500001 Target Index=401 Zone=77 _unknown1=0
+[   6.00] world: key item Feared One phantom gem (2987) received
+[   7.25] chat: [Mog Stocker] Got Feared One phantom gem.
 ---- gems.lua
 return {"Avatar phantom gem", "Feared One phantom gem", "Sim gem 16"}
 ==== gems_no_merits_assumed_npc
@@ -308,13 +319,15 @@ return {"Avatar phantom gem", "Feared One phantom gem", "Sim gem 16"}
 [   1.50] in  0x034 Menu ID=6003 NPC=17600002 Zone=77 params=0,2529
 [   1.50]     (the addon suppressed it)
 [   2.00] out 0x05B Automated Message=false Menu ID=6003 Option Index=2529 Target=17600002 Target Index=302 Zone=77 _unknown1=0
-[   3.00] run false
-[   3.00] chat: [Mog Stocker] Trading Zaffre Yggrete rock to Anomaly Expert. Hold still for a moment.
-[   3.00] out 0x036 Item Count 1=1 Item Index 1=2 Number of Items=1 Target=17600002 Target Index=302
-[   3.00] world: key item Zaffre yantric planchette (2530) received
-[   3.50] in  0x034 Menu ID=6003 NPC=17600002 Zone=77 params=0,2530
-[   3.50]     (the addon suppressed it)
-[   4.00] out 0x05B Automated Message=false Menu ID=6003 Option Index=2530 Target=17600002 Target Index=302 Zone=77 _unknown1=0
+[   3.25] chat: [Mog Stocker] Got Alizarin yantric planchette.
+[   4.00] run false
+[   4.00] chat: [Mog Stocker] Trading Zaffre Yggrete rock to Anomaly Expert. Hold still for a moment.
+[   4.00] out 0x036 Item Count 1=1 Item Index 1=2 Number of Items=1 Target=17600002 Target Index=302
+[   4.00] world: key item Zaffre yantric planchette (2530) received
+[   4.50] in  0x034 Menu ID=6003 NPC=17600002 Zone=77 params=0,2530
+[   4.50]     (the addon suppressed it)
+[   5.00] out 0x05B Automated Message=false Menu ID=6003 Option Index=2530 Target=17600002 Target Index=302 Zone=77 _unknown1=0
+[   6.25] chat: [Mog Stocker] Got Zaffre yantric planchette.
 ==== shami_deposit_and_orbs
 [   1.00] run false
 [   1.00] chat: [Mog Stocker] Depositing 2 stack(s) of seals and crests with Shami. Hold still for a moment.
@@ -323,25 +336,25 @@ return {"Avatar phantom gem", "Feared One phantom gem", "Sim gem 16"}
 [   1.50] in  0x034 Menu ID=321 NPC=17400001 Zone=77 params=2621500,35,0
 [   1.50]     (the addon suppressed it)
 [   2.00] out 0x05B Automated Message=false Menu ID=321 Option Index=0 Target=17400001 Target Index=501 Zone=77 _unknown1=0
-[   3.00] run false
-[   3.00] chat: [Mog Stocker] Requesting Cloudy Orb from Shami. Hold still for a moment.
-[   3.00] out 0x01A Category=0 Param=0 Target=17400001 Target Index=501
-[   3.50] in  0x034 Menu ID=322 NPC=17400001 Zone=77 params=2621500,35,0
-[   3.50]     (the addon suppressed it)
-[   4.00] out 0x05B Automated Message=false Menu ID=322 Option Index=1 Target=17400001 Target Index=501 Zone=77 _unknown1=0
-[   4.00] world: Cloudy Orb handed over
 [   4.75] chat: [Mog Stocker] Deposit done.
 [   5.00] run false
-[   5.00] chat: [Mog Stocker] Requesting Phobos Orb from Shami. Hold still for a moment.
+[   5.00] chat: [Mog Stocker] Requesting Cloudy Orb from Shami. Hold still for a moment.
 [   5.00] out 0x01A Category=0 Param=0 Target=17400001 Target Index=501
-[   5.50] in  0x034 Menu ID=322 NPC=17400001 Zone=77 params=2621480,35,0
+[   5.50] in  0x034 Menu ID=322 NPC=17400001 Zone=77 params=2621500,35,0
 [   5.50]     (the addon suppressed it)
-[   6.00] out 0x05B Automated Message=false Menu ID=322 Option Index=10 Target=17400001 Target Index=501 Zone=77 _unknown1=0
-[   6.00] world: Phobos Orb handed over
-[   6.75] chat: [Mog Stocker] Bought Cloudy Orb.
-[   8.75] chat: [Mog Stocker] Bought Phobos Orb.
+[   6.00] out 0x05B Automated Message=false Menu ID=322 Option Index=1 Target=17400001 Target Index=501 Zone=77 _unknown1=0
+[   6.00] world: Cloudy Orb handed over
+[   8.75] chat: [Mog Stocker] Bought Cloudy Orb.
+[   9.00] run false
+[   9.00] chat: [Mog Stocker] Requesting Phobos Orb from Shami. Hold still for a moment.
+[   9.00] out 0x01A Category=0 Param=0 Target=17400001 Target Index=501
+[   9.50] in  0x034 Menu ID=322 NPC=17400001 Zone=77 params=2621480,35,0
+[   9.50]     (the addon suppressed it)
+[  10.00] out 0x05B Automated Message=false Menu ID=322 Option Index=10 Target=17400001 Target Index=501 Zone=77 _unknown1=0
+[  10.00] world: Phobos Orb handed over
+[  12.75] chat: [Mog Stocker] Bought Phobos Orb.
 [  90.00] command: //ms orb seals
-[  90.00] chat: [Mog Stocker]   stored Beastmen's Seals: 20
+[  90.00] chat: [Mog Stocker]   stored Beastmen's Seals: 40
 [  90.00] chat: [Mog Stocker]   stored Kindred's Seals: 40
 [  90.00] chat: [Mog Stocker]   stored Kindred's Crests: 5
 [  90.00] chat: [Mog Stocker]   stored High Kindred's Crests: 0
@@ -356,53 +369,48 @@ return {"Cloudy Orb", "Phobos Orb", "Themis Orb"}
 [   1.50] in  0x034 Menu ID=321 NPC=17400001 Zone=77 params=1900562,0,50
 [   1.50]     (the addon suppressed it)
 [   2.00] out 0x05B Automated Message=false Menu ID=321 Option Index=0 Target=17400001 Target Index=501 Zone=77 _unknown1=0
-[   3.00] run false
-[   3.00] chat: [Mog Stocker] Requesting Cloudy Orb from Shami. Hold still for a moment.
-[   3.00] out 0x01A Category=0 Param=0 Target=17400001 Target Index=501
-[   3.50] in  0x034 Menu ID=322 NPC=17400001 Zone=77 params=1900562,0,50
-[   3.50] chat: [Mog Stocker] Not enough stored Beastmen's Seals for Cloudy Orb (have 18, need 20).
-[   3.50]     (the addon suppressed it)
-[   4.00] out 0x05B Automated Message=false Menu ID=322 Option Index=0 Target=17400001 Target Index=501 Zone=77 _unknown1=0
-[   4.00] run false
-[   4.00] chat: [Mog Stocker] Requesting Microcosmic Orb from Shami. Hold still for a moment.
-[   4.00] out 0x01A Category=0 Param=0 Target=17400001 Target Index=501
-[   4.50] in  0x034 Menu ID=322 NPC=17400001 Zone=77 params=1900562,0,50
-[   4.50]     (the addon suppressed it)
 [   4.75] chat: [Mog Stocker] Deposit done.
-[   5.00] out 0x05B Automated Message=false Menu ID=322 Option Index=14 Target=17400001 Target Index=501 Zone=77 _unknown1=0
-[   6.00] run false
-[   6.00] chat: [Mog Stocker] Depositing 2 stack(s) of seals and crests with Shami. Hold still for a moment.
-[   6.00] out 0x036 Item Count 1=1 Item Count 2=1 Item Index 1=9 Item Index 2=10 Number of Items=2 Target=17400001 Target Index=501
-[   6.00] world: Shami balances 20,29,0,0,50
-[   6.50] in  0x034 Menu ID=321 NPC=17400001 Zone=77 params=1900564,0,50
-[   6.50]     (the addon suppressed it)
-[   7.00] out 0x05B Automated Message=false Menu ID=321 Option Index=0 Target=17400001 Target Index=501 Zone=77 _unknown1=0
-[   7.75] chat: [Mog Stocker] Microcosmic Orb did not arrive. Try //ms why, or record it with //ms record.
-[   8.00] run false
-[   8.00] chat: [Mog Stocker] Requesting Cloudy Orb from Shami. Hold still for a moment.
-[   8.00] out 0x01A Category=0 Param=0 Target=17400001 Target Index=501
-[   8.50] in  0x034 Menu ID=322 NPC=17400001 Zone=77 params=1900564,0,50
-[   8.50]     (the addon suppressed it)
-[   9.00] out 0x05B Automated Message=false Menu ID=322 Option Index=1 Target=17400001 Target Index=501 Zone=77 _unknown1=0
-[   9.00] world: Cloudy Orb handed over
-[   9.75] chat: [Mog Stocker] Deposit done.
-[  10.00] run false
-[  10.00] chat: [Mog Stocker] Requesting Atropos Orb from Shami. Hold still for a moment.
-[  10.00] out 0x01A Category=0 Param=0 Target=17400001 Target Index=501
-[  10.50] in  0x034 Menu ID=322 NPC=17400001 Zone=77 params=1900544,0,50
-[  10.50] chat: [Mog Stocker] Not enough stored Kindred's Seals for Atropos Orb (have 29, need 30).
-[  10.50]     (the addon suppressed it)
-[  11.00] out 0x05B Automated Message=false Menu ID=322 Option Index=0 Target=17400001 Target Index=501 Zone=77 _unknown1=0
-[  11.00] run false
-[  11.00] chat: [Mog Stocker] Requesting Microcosmic Orb from Shami. Hold still for a moment.
-[  11.00] out 0x01A Category=0 Param=0 Target=17400001 Target Index=501
-[  11.50] in  0x034 Menu ID=322 NPC=17400001 Zone=77 params=1900544,0,50
-[  11.50]     (the addon suppressed it)
-[  11.75] chat: [Mog Stocker] Bought Cloudy Orb.
-[  12.00] out 0x05B Automated Message=false Menu ID=322 Option Index=14 Target=17400001 Target Index=501 Zone=77 _unknown1=0
-[  14.75] chat: [Mog Stocker] Microcosmic Orb did not arrive. Try //ms why, or record it with //ms record.
+[   5.00] run false
+[   5.00] chat: [Mog Stocker] Depositing 2 stack(s) of seals and crests with Shami. Hold still for a moment.
+[   5.00] out 0x036 Item Count 1=1 Item Count 2=1 Item Index 1=9 Item Index 2=10 Number of Items=2 Target=17400001 Target Index=501
+[   5.00] world: Shami balances 20,29,0,0,50
+[   5.50] in  0x034 Menu ID=321 NPC=17400001 Zone=77 params=1900564,0,50
+[   5.50]     (the addon suppressed it)
+[   6.00] out 0x05B Automated Message=false Menu ID=321 Option Index=0 Target=17400001 Target Index=501 Zone=77 _unknown1=0
+[   8.75] chat: [Mog Stocker] Deposit done.
+[   9.00] run false
+[   9.00] chat: [Mog Stocker] Requesting Cloudy Orb from Shami. Hold still for a moment.
+[   9.00] out 0x01A Category=0 Param=0 Target=17400001 Target Index=501
+[   9.50] in  0x034 Menu ID=322 NPC=17400001 Zone=77 params=1900564,0,50
+[   9.50]     (the addon suppressed it)
+[  10.00] out 0x05B Automated Message=false Menu ID=322 Option Index=1 Target=17400001 Target Index=501 Zone=77 _unknown1=0
+[  10.00] world: Cloudy Orb handed over
+[  12.75] chat: [Mog Stocker] Bought Cloudy Orb.
+[  13.00] run false
+[  13.00] chat: [Mog Stocker] Requesting Microcosmic Orb from Shami. Hold still for a moment.
+[  13.00] out 0x01A Category=0 Param=0 Target=17400001 Target Index=501
+[  13.50] in  0x034 Menu ID=322 NPC=17400001 Zone=77 params=1900544,0,50
+[  13.50]     (the addon suppressed it)
+[  14.00] out 0x05B Automated Message=false Menu ID=322 Option Index=14 Target=17400001 Target Index=501 Zone=77 _unknown1=0
+[  16.75] chat: [Mog Stocker] Microcosmic Orb did not arrive. Try //ms why, or record it with //ms record.
 ---- orbs.lua
 return {"Cloudy Orb", "Atropos Orb", "Microcosmic Orb"}
+==== shami_orb_short
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Requesting Atropos Orb from Shami. Hold still for a moment.
+[   1.00] out 0x01A Category=0 Param=0 Target=17400001 Target Index=501
+[   1.50] in  0x034 Menu ID=322 NPC=17400001 Zone=77 params=1900544,0,0
+[   1.50] chat: [Mog Stocker] Not enough stored Kindred's Seals for Atropos Orb (have 29, need 30).
+[   1.50]     (the addon suppressed it)
+[   2.00] out 0x05B Automated Message=false Menu ID=322 Option Index=0 Target=17400001 Target Index=501 Zone=77 _unknown1=0
+[  30.00] command: //ms orb seals
+[  30.00] chat: [Mog Stocker]   stored Beastmen's Seals: 0
+[  30.00] chat: [Mog Stocker]   stored Kindred's Seals: 29
+[  30.00] chat: [Mog Stocker]   stored Kindred's Crests: 0
+[  30.00] chat: [Mog Stocker]   stored High Kindred's Crests: 0
+[  30.00] chat: [Mog Stocker]   stored Sacred Kindred's Crests: 0
+---- orbs.lua
+return {"Atropos Orb"}
 ==== curio_shop_bags_full
 [   1.00] chat: [Mog Stocker] Skipped: No such item (unknown item)
 [   1.00] chat: [Mog Stocker] Order cancelled: needs 1 free slot(s), only 0 free. Make space, then //ms resume.
@@ -518,6 +526,7 @@ return {"Cloudy Orb"}
 [   3.00] out 0x05B Automated Message=true Menu ID=500 Option Index=2 Target=17900001 Target Index=101 Zone=77 _unknown1=0
 [   4.00] out 0x05B Automated Message=false Menu ID=500 Option Index=2 Target=17900001 Target Index=101 Zone=77 _unknown1=0
 [   4.00] world: key item Macabre simulacrum (60002) received
+[   5.25] chat: [Mog Stocker] Got Macabre simulacrum.
 [  20.00] world: key item Macabre simulacrum (60002) gone
 [  80.00] world: Malobra now 50 yalms away
 [ 120.00] world: Malobra now 3 yalms away
@@ -530,6 +539,43 @@ return {"Cloudy Orb"}
 [ 123.00] out 0x05B Automated Message=true Menu ID=500 Option Index=2 Target=17900001 Target Index=101 Zone=77 _unknown1=0
 [ 124.00] out 0x05B Automated Message=false Menu ID=500 Option Index=2 Target=17900001 Target Index=101 Zone=77 _unknown1=0
 [ 124.00] world: key item Macabre simulacrum (60002) received
+[ 125.25] chat: [Mog Stocker] Got Macabre simulacrum.
+==== busy_in_menu_then_no_key_item
+[  10.00] world: menu closed, chat line open
+[  20.00] world: chat closed
+[  21.00] run false
+[  21.00] chat: [Mog Stocker] Requesting Macabre simulacrum from Malobra. Hold still for a moment.
+[  21.00] out 0x01A Category=0 Param=0 Target=17900001 Target Index=101
+[  21.50] in  0x034 Menu ID=500 NPC=17900001 Zone=77
+[  21.50]     (the addon suppressed it)
+[  22.00] out 0x05B Automated Message=true Menu ID=500 Option Index=1 Target=17900001 Target Index=101 Zone=77 _unknown1=0
+[  23.00] out 0x05B Automated Message=true Menu ID=500 Option Index=2 Target=17900001 Target Index=101 Zone=77 _unknown1=0
+[  24.00] out 0x05B Automated Message=false Menu ID=500 Option Index=2 Target=17900001 Target Index=101 Zone=77 _unknown1=0
+[  32.75] chat: [Mog Stocker] Macabre simulacrum did not arrive. If this keeps happening, //ms record a visit by hand and share record.log.
+==== slow_menu_long_visit
+[   0.00] world: key item Moglophone (60000) received
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Requesting Moglophone II from ???. Hold still for a moment.
+[   1.00] out 0x01A Category=0 Param=0 Target=17800151 Target Index=151
+[   7.00] in  0x034 Menu ID=2001 NPC=17800151 Zone=77
+[   7.00]     (the addon suppressed it)
+[   7.50] out 0x05B Automated Message=true Menu ID=2001 Option Index=11 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[   8.50] out 0x05B Automated Message=true Menu ID=2001 Option Index=268 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[  10.00] out 0x05B Automated Message=true Menu ID=2001 Option Index=267 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[  10.75] out 0x05B Automated Message=false Menu ID=2001 Option Index=0 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[  19.50] chat: [Mog Stocker] Moglophone II did not arrive. If this keeps happening, //ms record a visit by hand and share record.log.
+==== limbus_waits_for_menu
+[  10.00] world: menu closed
+[  11.00] chat: [Mog Stocker] Clicking ??? in Apollyon.
+[  11.00] out 0x01A Category=0 Param=0 Target=17200649 Target Index=649
+[  18.00] chat: [Mog Stocker] Received Apollyon Code.
+---- limbus.lua
+-- per character and zone: when the weekly code was last received, and a retry-after time
+return {
+    ["Simtester"] = {
+        ["Apollyon"] = {backoff = 0, received = 1765400018},
+    },
+}
 ==== npc_silent
 [   1.00] run false
 [   1.00] chat: [Mog Stocker] Requesting Macabre simulacrum from Malobra. Hold still for a moment.
@@ -635,41 +681,43 @@ return {
 20:53:25 incoming 0x052 zone=Ra'Kaznar Inner Court Type=1
     07000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 ==== unity_nm
-[   0.00] in  0x111 RoE Quest ID 1=4001
-[   1.00] chat: [Mog Stocker] Setting the Records of Eminence objective for Hugemaw Harold.
-[   1.00] out 0x10C RoE Quest=817
-[   3.00] in  0x111 RoE Quest ID 1=4001 RoE Quest ID 2=817
-[  73.00] zone change: South Gustaberg
-[  74.00] chat: [Mog Stocker] Setting the Records of Eminence objective for Bounding Belinda.
-[  74.00] out 0x10C RoE Quest=818
-[  78.00] out 0x10D RoE Quest=817
-[  78.00] chat: [Mog Stocker] Cleared the objective for Hugemaw Harold (not in this zone).
-[  78.50] chat: [Mog Stocker] Unity NMs in South Gustaberg: Bounding Belinda (lv 75, 200 accolades, Wanted 1, junctions (E-7), (G-7), (G-8), Unity Warp (E-7))
-[  81.00] in  0x111 RoE Quest ID 1=5001 RoE Quest ID 10=5010 RoE Quest ID 11=5011 RoE Quest ID 12=5012 RoE Quest ID 13=5013 RoE Quest ID 14=5014 RoE Quest ID 15=5015 RoE Quest ID 16=5016 RoE Quest ID 17=5017 RoE Quest ID 18=5018 RoE Quest ID 19=5019 RoE Quest ID 2=5002 RoE Quest ID 20=5020 RoE Quest ID 21=5021 RoE Quest ID 22=5022 RoE Quest ID 23=5023 RoE Quest ID 24=5024 RoE Quest ID 25=5025 RoE Quest ID 26=5026 RoE Quest ID 27=5027 RoE Quest ID 28=5028 RoE Quest ID 29=5029 RoE Quest ID 3=5003 RoE Quest ID 30=5030 RoE Quest ID 4=5004 RoE Quest ID 5=5005 RoE Quest ID 6=5006 RoE Quest ID 7=5007 RoE Quest ID 8=5008 RoE Quest ID 9=5009
-[ 134.00] chat: [Mog Stocker] All 30 Records of Eminence slots are in use, so Bounding Belinda was not set.
-[ 146.00] in  0x111 RoE Quest ID 1=4001
-[ 146.00] command: //ms unm mode off
-[ 146.00] settings saved
-[ 146.00] chat: [Mog Stocker] Unity NM objectives: off
-[ 146.00] command: //ms unm learn Bounding Belinda
-[ 146.00] chat: [Mog Stocker] Now set the Wanted objective for Bounding Belinda by hand in the Records of Eminence menu; I will remember its id.
-[ 146.00] player out 0x10C RoE Quest=900
-[ 146.00] chat: [Mog Stocker] Learned Bounding Belinda = objective 900.
-[ 146.00] player out 0x10C RoE Quest=4002
-[ 147.00] command: //ms unm mode junction
-[ 147.00] settings saved
-[ 147.00] chat: [Mog Stocker] Unity NM objectives: junction
-[ 148.00] chat: [Mog Stocker] Setting the Records of Eminence objective for Bounding Belinda.
-[ 148.00] out 0x10C RoE Quest=900
-[ 149.00] command: //ms unm learn Bounding Belinda
-[ 149.00] chat: [Mog Stocker] Now set the Wanted objective for Bounding Belinda by hand in the Records of Eminence menu; I will remember its id.
-[ 149.00] in  0x111 RoE Quest ID 1=4001
-[ 208.00] chat: [Mog Stocker] Setting the Records of Eminence objective for Bounding Belinda.
-[ 208.00] out 0x10C RoE Quest=900
-[ 214.00] player out 0x10C RoE Quest=901
-[ 214.00] chat: [Mog Stocker] Learned Bounding Belinda = objective 901.
+[   0.00] in  0x111 RoE Quest ID 1=5101 RoE Quest ID 10=5110 RoE Quest ID 11=5111 RoE Quest ID 12=5112 RoE Quest ID 13=5113 RoE Quest ID 14=5114 RoE Quest ID 15=5115 RoE Quest ID 16=5116 RoE Quest ID 17=5117 RoE Quest ID 18=5118 RoE Quest ID 19=5119 RoE Quest ID 2=5102 RoE Quest ID 20=5120 RoE Quest ID 21=5121 RoE Quest ID 22=5122 RoE Quest ID 23=5123 RoE Quest ID 24=5124 RoE Quest ID 25=5125 RoE Quest ID 26=5126 RoE Quest ID 27=5127 RoE Quest ID 28=5128 RoE Quest ID 3=5103 RoE Quest ID 4=5104 RoE Quest ID 5=5105 RoE Quest ID 6=5106 RoE Quest ID 7=5107 RoE Quest ID 8=5108 RoE Quest ID 9=5109
+[   6.00] chat: [Mog Stocker] Setting the Records of Eminence objective for Hugemaw Harold.
+[   6.00] out 0x10C RoE Quest=817
+[   6.50] in  0x111 RoE Quest ID 1=5101 RoE Quest ID 10=5110 RoE Quest ID 11=5111 RoE Quest ID 12=5112 RoE Quest ID 13=5113 RoE Quest ID 14=5114 RoE Quest ID 15=5115 RoE Quest ID 16=5116 RoE Quest ID 17=5117 RoE Quest ID 18=5118 RoE Quest ID 19=5119 RoE Quest ID 2=5102 RoE Quest ID 20=5120 RoE Quest ID 21=5121 RoE Quest ID 22=5122 RoE Quest ID 23=5123 RoE Quest ID 24=5124 RoE Quest ID 25=5125 RoE Quest ID 26=5126 RoE Quest ID 27=5127 RoE Quest ID 28=5128 RoE Quest ID 29=817 RoE Quest ID 3=5103 RoE Quest ID 4=5104 RoE Quest ID 5=5105 RoE Quest ID 6=5106 RoE Quest ID 7=5107 RoE Quest ID 8=5108 RoE Quest ID 9=5109
+[  80.00] zone change: South Gustaberg
+[  85.00] out 0x10D RoE Quest=817
+[  85.00] chat: [Mog Stocker] Cleared the objective for Hugemaw Harold (not in this zone).
+[  85.50] in  0x111 RoE Quest ID 1=5101 RoE Quest ID 10=5110 RoE Quest ID 11=5111 RoE Quest ID 12=5112 RoE Quest ID 13=5113 RoE Quest ID 14=5114 RoE Quest ID 15=5115 RoE Quest ID 16=5116 RoE Quest ID 17=5117 RoE Quest ID 18=5118 RoE Quest ID 19=5119 RoE Quest ID 2=5102 RoE Quest ID 20=5120 RoE Quest ID 21=5121 RoE Quest ID 22=5122 RoE Quest ID 23=5123 RoE Quest ID 24=5124 RoE Quest ID 25=5125 RoE Quest ID 26=5126 RoE Quest ID 27=5127 RoE Quest ID 28=5128 RoE Quest ID 3=5103 RoE Quest ID 4=5104 RoE Quest ID 5=5105 RoE Quest ID 6=5106 RoE Quest ID 7=5107 RoE Quest ID 8=5108 RoE Quest ID 9=5109
+[  85.50] chat: [Mog Stocker] Unity NMs in South Gustaberg: Bounding Belinda (lv 75, 200 accolades, Wanted 1, junctions (E-7), (G-7), (G-8), Unity Warp (E-7))
+[  86.00] chat: [Mog Stocker] Setting the Records of Eminence objective for Bounding Belinda.
+[  86.00] out 0x10C RoE Quest=818
+[  86.50] in  0x111 RoE Quest ID 1=5101 RoE Quest ID 10=5110 RoE Quest ID 11=5111 RoE Quest ID 12=5112 RoE Quest ID 13=5113 RoE Quest ID 14=5114 RoE Quest ID 15=5115 RoE Quest ID 16=5116 RoE Quest ID 17=5117 RoE Quest ID 18=5118 RoE Quest ID 19=5119 RoE Quest ID 2=5102 RoE Quest ID 20=5120 RoE Quest ID 21=5121 RoE Quest ID 22=5122 RoE Quest ID 23=5123 RoE Quest ID 24=5124 RoE Quest ID 25=5125 RoE Quest ID 26=5126 RoE Quest ID 27=5127 RoE Quest ID 28=5128 RoE Quest ID 29=818 RoE Quest ID 3=5103 RoE Quest ID 4=5104 RoE Quest ID 5=5105 RoE Quest ID 6=5106 RoE Quest ID 7=5107 RoE Quest ID 8=5108 RoE Quest ID 9=5109
+[  88.00] in  0x111 RoE Quest ID 1=5001 RoE Quest ID 10=5010 RoE Quest ID 11=5011 RoE Quest ID 12=5012 RoE Quest ID 13=5013 RoE Quest ID 14=5014 RoE Quest ID 15=5015 RoE Quest ID 16=5016 RoE Quest ID 17=5017 RoE Quest ID 18=5018 RoE Quest ID 19=5019 RoE Quest ID 2=5002 RoE Quest ID 20=5020 RoE Quest ID 21=5021 RoE Quest ID 22=5022 RoE Quest ID 23=5023 RoE Quest ID 24=5024 RoE Quest ID 25=5025 RoE Quest ID 26=5026 RoE Quest ID 27=5027 RoE Quest ID 28=5028 RoE Quest ID 29=5029 RoE Quest ID 3=5003 RoE Quest ID 30=5030 RoE Quest ID 4=5004 RoE Quest ID 5=5005 RoE Quest ID 6=5006 RoE Quest ID 7=5007 RoE Quest ID 8=5008 RoE Quest ID 9=5009
+[ 146.00] chat: [Mog Stocker] All 30 Records of Eminence slots are in use, so Bounding Belinda was not set.
+[ 153.00] in  0x111 RoE Quest ID 1=4001
+[ 153.00] command: //ms unm mode off
+[ 153.00] settings saved
+[ 153.00] chat: [Mog Stocker] Unity NM objectives: off
+[ 153.00] command: //ms unm learn Bounding Belinda
+[ 153.00] chat: [Mog Stocker] Now set the Wanted objective for Bounding Belinda by hand in the Records of Eminence menu; I will remember its id.
+[ 153.00] player out 0x10C RoE Quest=900
+[ 153.00] chat: [Mog Stocker] Learned Bounding Belinda = objective 900.
+[ 153.00] player out 0x10C RoE Quest=4002
+[ 154.00] command: //ms unm mode junction
+[ 154.00] settings saved
+[ 154.00] chat: [Mog Stocker] Unity NM objectives: junction
+[ 155.00] chat: [Mog Stocker] Setting the Records of Eminence objective for Bounding Belinda.
+[ 155.00] out 0x10C RoE Quest=900
+[ 156.00] command: //ms unm learn Bounding Belinda
+[ 156.00] chat: [Mog Stocker] Now set the Wanted objective for Bounding Belinda by hand in the Records of Eminence menu; I will remember its id.
+[ 156.00] in  0x111 RoE Quest ID 1=4001
 [ 215.00] chat: [Mog Stocker] Setting the Records of Eminence objective for Bounding Belinda.
-[ 215.00] out 0x10C RoE Quest=901
+[ 215.00] out 0x10C RoE Quest=900
+[ 221.00] player out 0x10C RoE Quest=901
+[ 221.00] chat: [Mog Stocker] Learned Bounding Belinda = objective 901.
+[ 222.00] chat: [Mog Stocker] Setting the Records of Eminence objective for Bounding Belinda.
+[ 222.00] out 0x10C RoE Quest=901
 ---- unm_ids.lua
 return {
     ["Bounding Belinda"] = 901,

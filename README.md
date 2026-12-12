@@ -102,10 +102,13 @@ Chat messages from the addon start with `[Mog Stocker]`. Short command: `//ms` (
   │            │                   │                     └─ same job is retried at most every 15 min
   │            │                   └─ you already hold it / you have enough → nothing happens
   │            └─ 5.5 yalms (Unity junctions: 30)
-  └─ not fighting, not in a cutscene, not in the Mog House, not recording, not paused
+  └─ not fighting, not in a cutscene, not in the Mog House, not recording, not paused,
+     no game menu open, not typing in chat
 ```
 
 When it acts you get a message such as *"Requesting Moglophone from ???. Hold still for a moment."* Trades and requests stop auto-run, but they can't freeze your keyboard, so please stand still for a second or two.
+
+Afterwards it says how it went, from your key item list: *"Got Macabre simulacrum."* (or *"Got Moglophone II (2 of 3)."*), or *"… did not arrive"* if nothing came within about 8 seconds. One visit finishes completely, result included, before the next one starts.
 
 Jobs with nothing recorded wait an hour before trying again, so they never spam.
 
@@ -535,7 +538,9 @@ The log holds the exact menu choices and packets, which get turned into replay s
 | *Delve rocks and planchettes do not match…* | Safety check failed | `//ms delve verify`, report the output |
 | *… is slot N, whose menu page is not confirmed yet* | Gem near a page boundary | Skipped on purpose |
 | *All 30 Records of Eminence slots are in use* | No room to set an objective | Cancel some objectives |
-| *Timed out waiting for …* | NPC never answered | `//ms why`, try again |
+| *Timed out waiting for …* | The NPC never opened its menu (15 s) | `//ms why`, try again |
+| *Got X.* / *Got X (n of m).* | The key item arrived | Nothing |
+| *X did not arrive. If this keeps happening, //ms record…* | The visit ran but the key item never showed up (about 8 s) | Once is fine (the NPC may be out of stock, or you lack the currency); if it repeats, record a visit by hand |
 | *Not enough stored X for Y (have N, need M)* | Shami holds too few seals for that orb | Deposit more, or wait |
 | *Deposit done.* / *The deposit does not seem to have gone through.* | Result of a Shami deposit | If it failed, `//ms record` a deposit |
 | *Got menu N from X but expected M* | The NPC opened an unexpected menu twice in a row | `//ms record` it and share the log |

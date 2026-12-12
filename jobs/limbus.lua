@@ -28,6 +28,7 @@ return function(ms)
         if state.busy or state.recording or state.paused or not settings.enabled then return end
         local info, player = windower.ffxi.get_info(), windower.ffxi.get_player()
         if not info.logged_in or not player or player.status ~= 0 or info.mog_house then return end
+        if info.menu_open or info.chat_open then return end   -- the player is in a menu or typing: wait
         local zone, now = zone_name(), os.time()
         for _, entry in ipairs(npcs) do
             if entry.click and toggle_on(entry.toggle) and in_list(entry.zones, zone) then

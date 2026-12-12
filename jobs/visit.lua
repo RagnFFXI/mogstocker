@@ -69,9 +69,15 @@ return function(ms)
             last_try[b.key] = os.time() + 3600  -- do not nag
             send_choice(0, 16384)  -- nothing recorded: close the menu (values confirmed by record.log)
         end
-        finish(b)
+        -- the kind's follow-up (did the key item arrive? the balances?) runs while the visit still counts as busy,
+        -- so the next visit cannot start halfway through it (a Shami deposit's follow-up once undid the orb visit
+        -- after it). Guarded, so an error in it cannot leave the addon stuck as busy.
         local after = kind_of(b.job).after
-        if after then after(b, steps ~= nil and #steps > 0) end
+        if after then
+            local ok, err = pcall(after, b, steps ~= nil and #steps > 0)
+            if not ok then say('Error after the visit: ' .. tostring(err)) end
+        end
+        finish(b)
     end
 
     local function request(b)
@@ -94,8 +100,8 @@ return function(ms)
         windower.ffxi.run(false)
         local b = state.busy;
         (kind.open or request)(b)
-        coroutine.schedule(function()
-            if state.busy == b then say('Timed out waiting for ' .. npc.name); state.busy = nil end
+        coroutine.schedule(function()   -- no menu yet after 15 s (a visit that got its menu ends by itself)
+            if state.busy == b and not b.menu then say('Timed out waiting for ' .. npc.name); state.busy = nil end
         end, 15)
     end
 
@@ -103,6 +109,7 @@ return function(ms)
         if state.busy or state.recording or state.paused or not settings.enabled then return end
         local info, player = windower.ffxi.get_info(), windower.ffxi.get_player()
         if not info.logged_in or not player or player.status ~= 0 or info.mog_house then return end
+        if info.menu_open or info.chat_open then return end   -- the player is in a menu or typing: wait
         local zone = zone_name()
         for _, entry in ipairs(npcs) do
             if in_list(entry.zones, zone) then

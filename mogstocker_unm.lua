@@ -74,13 +74,20 @@ return function(ms)
         save_unm_active()
     end
 
+    -- true from a zone change (or login) until that zone's cleanup has run: the tick sets nothing meanwhile, so the
+    -- old zone's objectives are cancelled before the new zone's are set (with 29 of 30 slots used, setting first
+    -- would hit the slot limit)
+    local cleanup_pending = false
+
     -- On entering a zone that has Unity NMs, say so, and remind about recording while their
     -- Records of Eminence objective ids are still unknown.
     windower.register_event('zone change', function(new_zone)
+        cleanup_pending = true
         coroutine.schedule(function()
             local z = res.zones[new_zone]
             local list = unms_in(z and z.en)
             unm_cleanup(z and z.en)
+            cleanup_pending = false
             if #list == 0 then return end
             say(('Unity NMs in %s: %s'):format(z.en, describe_unms(list)))
             local missing = {}
@@ -119,8 +126,10 @@ return function(ms)
         if not unm_startup_done and state.roe_known and char_name() then
             -- once per login, once the objective list has arrived: clear leftovers from another zone
             unm_startup_done = true
-            coroutine.schedule(function() unm_cleanup(zone_name()) end, 5)
+            cleanup_pending = true
+            coroutine.schedule(function() unm_cleanup(zone_name()); cleanup_pending = false end, 5)
         end
+        if cleanup_pending then return end
         local player, info = windower.ffxi.get_player(), windower.ffxi.get_info()
         if not player or not info.logged_in or info.mog_house then return end
         local list = unms_in(zone_name())

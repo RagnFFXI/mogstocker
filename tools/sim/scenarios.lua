@@ -285,6 +285,19 @@ add('shami_edges', function(sim)
     sim.run(90)
 end)
 
+-- an orb the stored balance cannot pay for, at the first visit (no balance known yet): Shami's menu shows the
+-- balance, so the addon closes the menu and says why; afterwards the known balance keeps it from asking again
+add('shami_orb_short', function(sim)
+    sim.world.zone = 'Port Jeuno'
+    sim.files({['orbs.lua'] = 'return {"Atropos Orb"}'})
+    local orb = dofile(sim.root .. '/orb_data.lua')
+    local npc = sim.add_mob({id = 17400001, index = 501, name = 'Shami', dist = 3})
+    replies(sim, npc, {menu = orb.menu_id, params = {29 * 65536, 0, 0}})
+    sim.start()
+    sim.run(30)
+    sim.command('orb seals')
+end)
+
 add('curio_shop_bags_full', function(sim)
     sim.world.zone = 'Port Bastok'
     sim.world.gil = 100000
@@ -373,6 +386,53 @@ add('malobra_fresh_approach', function(sim)
     sim.run(40)
     sim.move(npc, 3)
     sim.run(20)                                                   -- back again: asks at once
+end)
+
+-- the player has a game menu open, then is typing in chat: no visit starts until both are closed; then Malobra opens
+-- her menu but the key item never comes, which is reported
+add('busy_in_menu_then_no_key_item', function(sim)
+    sim.world.zone = "Ra'Kaznar Inner Court"
+    local npc = sim.add_mob({id = 17900001, index = 101, name = 'Malobra', dist = 3})
+    replies(sim, npc, {menu = 500})
+    sim.world.menu_open = true
+    sim.start()
+    sim.run(10)                                                   -- menu open: nothing
+    sim.world.menu_open, sim.world.chat_open = false, true
+    sim.note('world: menu closed, chat line open')
+    sim.run(10)                                                   -- typing: nothing
+    sim.world.chat_open = false
+    sim.note('world: chat closed')
+    sim.run(20)                                                   -- the visit, and no key item
+end)
+
+-- a slow NPC: the Pilgrim Moogle's menu comes 6 s after the poke and the Moglophone II never arrives (out of
+-- segments, say), so the visit runs past 15 s; it ends with "did not arrive", not a false "Timed out waiting"
+add('slow_menu_long_visit', function(sim)
+    sim.world.zone = 'Rabao'
+    sim.give_ki('Moglophone')
+    local npc = sim.add_mob({id = 17800151, index = 151, name = '???', dist = 3})
+    sim.on_outgoing = function(id, f)
+        if id == 0x01A and f['Target'] == npc.id then
+            coroutine.schedule(function()
+                sim.incoming(0x034, {['NPC'] = npc.id, ['Menu ID'] = 2001, ['Zone'] = 77})
+            end, 6)
+        end
+    end
+    sim.start()
+    sim.run(30)
+end)
+
+-- the Limbus click waits while a game menu is open
+add('limbus_waits_for_menu', function(sim)
+    sim.world.zone = 'Apollyon'
+    local npc = sim.add_mob({id = 17200649, index = 649, name = '???', dist = 3})
+    replies(sim, npc, {on_poke = function() sim.put_item('Apollyon Code', 1) end})
+    sim.world.menu_open = true
+    sim.start()
+    sim.run(10)                                                   -- menu open: no click
+    sim.world.menu_open = false
+    sim.note('world: menu closed')
+    sim.run(10)
 end)
 
 -- an NPC that never answers the poke, and a Curio shop that never answers either
@@ -479,18 +539,36 @@ add('record_mode', function(sim)
 end)
 
 -- every command in the README, so moving the command code can be checked line by line
--- Unity NMs: set the zone's objective near a junction, cancel it after zoning, warn when all 30 slots are used,
+-- Unity NMs: set the zone's objective near a junction, cancel it after zoning (before setting the new zone's, so 29
+-- of 30 slots in use is enough), warn when all 30 slots are used,
 -- and learn an objective id from one the player sets by hand. Objective ids are those in unm_data.lua.
 add('unity_nm', function(sim)
     sim.world.zone = 'East Ronfaure'
     sim.add_mob({id = 17100001, index = 701, name = 'Ethereal Junction', dist = 8})
+    -- a scripted server: 28 objectives already set; it accepts 0x10C / 0x10D and answers with the new list
+    local active = {}
+    for i = 1, 28 do active[i] = 5100 + i end
+    local reacting = true
+    local function send_list()
+        local f = {}
+        for i, id in ipairs(active) do f['RoE Quest ID ' .. i] = id end
+        sim.incoming(0x111, f)
+    end
+    sim.on_outgoing = function(id, f)
+        if not reacting then return end
+        if id == 0x10C then active[#active + 1] = f['RoE Quest']; coroutine.schedule(send_list, 0.5)
+        elseif id == 0x10D then
+            for i, q in ipairs(active) do if q == f['RoE Quest'] then table.remove(active, i); break end end
+            coroutine.schedule(send_list, 0.5)
+        end
+    end
     sim.start()
-    sim.incoming(0x111, {['RoE Quest ID 1'] = 4001})
-    sim.run(3)                                                    -- sets Hugemaw Harold (817)
-    sim.incoming(0x111, {['RoE Quest ID 1'] = 4001, ['RoE Quest ID 2'] = 817})
-    sim.run(70)                                                   -- already active: nothing more
+    send_list()
+    sim.run(10)                                                   -- after the startup cleanup: sets Hugemaw Harold (817)
+    sim.run(70)                                                   -- already active (29 of 30): nothing more
     sim.zone_to('South Gustaberg')
-    sim.run(8)                                                    -- clears 817, names the zone's NMs, sets 818
+    sim.run(8)                                                    -- clears 817 first, then sets 818: no slot-limit warning
+    reacting = false
     local full = {}
     for i = 1, 30 do full['RoE Quest ID ' .. i] = 5000 + i end
     sim.incoming(0x111, full)
