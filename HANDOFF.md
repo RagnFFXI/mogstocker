@@ -72,6 +72,24 @@ items appear in the recorded shop lists, with matching slot, price and category.
 | Refactor | Roadmap stages 1 to 5 are done |
 | Shami, seen in the stand-in | A deposit's follow-up runs while the next orb visit is already under way: "Deposit done." lands mid-visit, and it clears the balances just read and every Shami retry wait, so an orb that failed is tried again at once. Harmless so far; worth a look |
 
+## 4b. Expansion candidates (research 2026-12-11; leads, nothing confirmed)
+
+From BG Wiki pages read 2026-12-11 (all last edited in 2026, none a stub). Wiki wording is a lead: every NPC,
+menu option and key item still needs a recording before it is built, and the player should say which content they
+actually run. Ranked by how well each fits what Mog Stocker already does (walk up to an NPC, answer its menu or trade,
+check the result):
+
+| # | Candidate | What would be automated (per the wiki) | Fit |
+|---|---|---|---|
+| 1 | Voidwatch: voidstones | Voidstone key item "upon request" from a Voidwatch Officer (e.g. Southern San d'Oria F-9, Bastok Markets D-11, Windurst Waters G-5); regenerates "1 every 20 hours" and "an unlimited amount can be accumulated on the Voidwatch Officer" | Same shape as Rytaal: fetch when short |
+| 2 | Escha: tribulens, radialens, elvorseal | Key items bought for escha silt from Affi (Escha - Zi'Tah F-10), Dremi (Escha - Ru'Aun H-11), Shiftrix (Reisenjima F-12): tribulens from 1,000 silt (price rises in eight stages, resets after 30 min), radialens 10,000 silt (one Earth hour); the same NPCs give the Elvorseal for Domain Invasion (level 99) | Key item kind plus a silt check; elvorseal would be a new "status" condition |
+| 3 | Ambuscade primers | Primer Volume One / Two key items come from Records of Eminence objectives; one of each can be held, lost only on victory | Reuses the Unity NM objective code (0x10C): keep the primer objective set while no primer is held |
+| 4 | Sortie: Ruspix's plate | Ask Ruspix (Leafallia) to top up a dull Ra'Kaznarian plate from Ruspix's plate charge | Menu job with a condition (plate dull, charge stored) |
+| 5 | A.M.A.N. sparks/accolade shops | Instant Warp / Reraise (10 sparks), skill tomes, etc. at Rolandienne, Isakoth, Fhelm Jobeizat, Eternal Flame; weekly cap 100,000 shared with accolades | A stock list like the Curio shop, paid in sparks |
+| 6 | Dynamis - Divergence: Aurix | Trade 100 Rusted / Black. / Old I. Cards for a Beastmen's / Kindred's / Demon's Medal ("???" in Ru'Lude Gardens) | Trade job like Delve |
+| 7 | Vagary: prototype sigil pearl | Trade Befouled Water to the Odyssean Passage (Leafallia H-8); leader only | Trade job like Delve |
+| - | Not recommended | Mog Garden daily harvests (many object clicks inside the garden: looks like a bot), the login campaign (monthly, one-off choices) | |
+
 ## 5. Working with the player
 - Prefers visual, scannable explanations: tables, diagrams, short sections. Say plainly what was and was not tested.
 - Direct analysis, no diplomatic filtering.
@@ -84,4 +102,4 @@ items appear in the recorded shop lists, with matching slot, price and category.
 3. ~~Roadmap stage 5: the recordings replay check~~ (done, `tools/replay.py`). To close its notes: record an Incantrix collection and a Dimmian visit.
 4. ~~Roadmap stages 3 and 4~~ (done; each step smoke-tested in game, except stage 4 step 5 until it is run).
 5. Build the nui DLL if the player wants the game-style window.
-6. When the player has time (asked 2026-12-11): research the game's recurring event mechanics and recommend where Mog Stocker could expand next. Use BG Wiki as a lead and the player's knowledge; nothing gets built without a recording.
+6. ~~Research recurring content for expansion ideas~~ (first pass done 2026-12-11, section 4b). Next: the player picks what they run; record it.
