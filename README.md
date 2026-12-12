@@ -28,7 +28,7 @@ Walk up to an NPC and the addon quietly does the shopping for you: Curio Moogle 
 | Ambuscade primers | Records of Eminence (no NPC) | Keeps the primer objectives set while you hold no primer (you still defeat the Mamool Ja or birds); both off until you switch them on | 🧪 built, untested |
 | Seals and orbs | Shami, Port Jeuno | Deposits your seals and crests; buys the orbs **you pick** | ✅ tested |
 | Limbus `???` | Apollyon and Temenos | Clicks the `???` once a week for the Apollyon / Temenos Code | 🧪 built, untested |
-| Unity NM objectives | Records of Eminence (no NPC) | Objectives for the Unity NMs in your zone (all 56 ids built in) | 🧪 built, untested |
+| Unity NM objectives | Records of Eminence (no NPC) | Objectives for the Unity NMs in your zone (all 56 ids built in) | ✅ tested |
 
 ✅ working · ⚠️ assumed to match a tested one · 🧪 built but untested · ⛔ needs a recording
 
