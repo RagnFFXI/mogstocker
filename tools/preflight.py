@@ -240,7 +240,7 @@ def check_data():
     rows_src = read('mogstocker_rows.lua')
     ui_toggles = set(re.findall(r"toggle_row\('(\w+)'", rows_src)) | set(re.findall(r"list_rows\(rows, '(\w+)'", rows_src))
     ui_toggles |= {'curio', 'limbus'}                             # these two have their own rows
-    npc_toggles = set(re.findall(r"toggle = '(\w+)'", npc))
+    npc_toggles = set(re.findall(r"toggle = '(\w+)'", npc)) | set(re.findall(r"toggle = '(\w+)'", read('roe_data.lua')))
     for t in sorted(npc_toggles - ui_toggles): warn(f"npc_data.lua: switch '{t}' has no row in the window")
     for t in sorted(ui_toggles - npc_toggles): warn(f"window: row '{t}' is not used by any job in npc_data.lua")
     kinds = set(re.findall(r"kind = '(\w+)'", npc))

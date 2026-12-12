@@ -126,6 +126,44 @@ add('sorrowful_sage_nyzul', function(sim)
     sim.command('toggle')
 end)
 
+-- Ambuscade primers (roe_data.lua): an objective is kept set while its primer is not held. Scripted server: it accepts
+-- Vol. 1's objective (3998) and answers with an updated objective list, and silently refuses Vol. 2's (3999), as it
+-- would before Ambuscade is unlocked: three tries a minute apart, one warning, then every 30 minutes.
+add('ambuscade_primers', function(sim)
+    sim.world.zone = 'Port Jeuno'
+    local active = {4001}
+    local function send_list()
+        local f = {}
+        for i, id in ipairs(active) do f['RoE Quest ID ' .. i] = id end
+        sim.incoming(0x111, f)
+    end
+    sim.on_outgoing = function(id, f)
+        if id == 0x10C and f['RoE Quest'] == 3998 then
+            active[#active + 1] = 3998
+            coroutine.schedule(send_list, 0.5)
+        end
+    end
+    sim.files({['toggles.lua'] = 'return {primer1 = true}'})
+    sim.start()
+    sim.run(5)                                                    -- objective list not known yet: nothing
+    send_list()
+    sim.run(70)                                                   -- sets Vol. 1 once; it is accepted
+    sim.command('toggle primer2 on')
+    sim.run(250)                                                  -- Vol. 2: three tries, then one warning
+    sim.run(1800)                                                 -- one quiet retry after 30 minutes
+    active = {4001}                                               -- Vol. 1 completed: objective gone, primer held
+    sim.give_ki('Ambuscade Primer Volume One')
+    send_list()
+    sim.run(70)                                                   -- primer held: Vol. 1 not set again
+    sim.take_ki('Ambuscade Primer Volume One')                    -- lost on an Ambuscade victory
+    sim.command('record')
+    sim.run(70)                                                   -- recording pauses it: nothing
+    sim.command('record off')
+    sim.run(70)                                                   -- set again
+    sim.command('toggle primer2 off')
+    sim.command('toggle primer1 off')
+end)
+
 add('dimmian_ki_set', function(sim)
     sim.world.zone = 'Eastern Adoulin'
     for _, n in ipairs({'Brier-proof net', 'Compass of transference', 'Magma mitigation set',

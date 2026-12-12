@@ -10,6 +10,7 @@ return function(ms)
     local send_choice, send_poke, shop_buy, shop_choose = ms.send_choice, ms.send_poke, ms.shop_buy, ms.shop_choose
     local state, tick, timer_reminders, timer_reported = ms.state, ms.tick, ms.timer_reminders, ms.timer_reported
     local u32, unm, unm_tick, zone_name = ms.u32, ms.unm, ms.unm_tick, ms.zone_name
+    local roe_tick = ms.roe_tick
 
     -- once a second: start a visit if one is needed, click a Limbus "???", keep Unity NM objectives, remind of timers
     local last = 0
@@ -20,6 +21,7 @@ return function(ms)
         tick()
         click_tick()
         unm_tick()
+        roe_tick()
         timer_reminders()
     end)
 

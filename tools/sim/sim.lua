@@ -119,6 +119,7 @@ function sim.build_resources(root, opts)
         for name, slot in pairs(gem.anchors) do anchor_at[slot] = name end
         for slot, g in pairs(gem.gems) do add_ki(g.ki, anchor_at[slot] or ('Sim gem ' .. slot)) end
     end
+    for _, r in ipairs(data('roe_data')) do ki(r.reward) end     -- the Records of Eminence rewards (invented ids)
     for i, color in ipairs(delve.colors) do                      -- anchors: 8755 -> 2529, 8756 -> 2530
         add_item(8754 + i, color .. ' Yggrete rock', 12)
         add_ki(2528 + i, color .. ' yantric planchette')

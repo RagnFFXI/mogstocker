@@ -191,11 +191,52 @@ return {
 [  95.00] chat: [Mog Stocker]   limbus       on
 [  95.00] chat: [Mog Stocker]   deposit      on
 [  95.00] chat: [Mog Stocker]   orbs         on
+[  95.00] chat: [Mog Stocker]   primer1      off
+[  95.00] chat: [Mog Stocker]   primer2      off
 [  95.00] chat: [Mog Stocker] //ms toggle <name> on|off
 ---- toggles.lua
 return {
     ["neo_nyzul"] = true,
     ["nyzul"] = false,
+}
+==== ambuscade_primers
+[   5.00] in  0x111 RoE Quest ID 1=4001
+[   6.00] chat: [Mog Stocker] Setting the Records of Eminence objective Ambuscade Primer Vol. 1 (defeat Mamool Ja).
+[   6.00] out 0x10C RoE Quest=3998
+[   6.50] in  0x111 RoE Quest ID 1=4001 RoE Quest ID 2=3998
+[  75.00] command: //ms toggle primer2 on
+[  75.00] chat: [Mog Stocker] primer2: on
+[  76.00] chat: [Mog Stocker] Setting the Records of Eminence objective Ambuscade Primer Vol. 2 (defeat birds).
+[  76.00] out 0x10C RoE Quest=3999
+[ 136.00] chat: [Mog Stocker] Setting the Records of Eminence objective Ambuscade Primer Vol. 2 (defeat birds).
+[ 136.00] out 0x10C RoE Quest=3999
+[ 196.00] chat: [Mog Stocker] Setting the Records of Eminence objective Ambuscade Primer Vol. 2 (defeat birds).
+[ 196.00] out 0x10C RoE Quest=3999
+[ 256.00] chat: [Mog Stocker] The objective Ambuscade Primer Vol. 2 (defeat birds) was not accepted after 3 tries. Is Ambuscade unlocked (Gorpa-Masorpa in Mhaura)? Trying again every 30 minutes.
+[1996.00] out 0x10C RoE Quest=3999
+[2125.00] world: key item Ambuscade Primer Volume One (60011) received
+[2125.00] in  0x111 RoE Quest ID 1=4001
+[2195.00] world: key item Ambuscade Primer Volume One (60011) gone
+[2195.00] command: //ms record
+[2195.00] chat: [Mog Stocker] Recording ON (automation paused). Do the transaction by hand. Log: addons/mogstocker/record.log
+[2265.00] command: //ms record off
+[2265.00] chat: [Mog Stocker] Recording OFF Log: addons/mogstocker/record.log
+[2266.00] chat: [Mog Stocker] Setting the Records of Eminence objective Ambuscade Primer Vol. 1 (defeat Mamool Ja).
+[2266.00] out 0x10C RoE Quest=3998
+[2266.50] in  0x111 RoE Quest ID 1=4001 RoE Quest ID 2=3998
+[2335.00] command: //ms toggle primer2 off
+[2335.00] chat: [Mog Stocker] primer2: off
+[2335.00] command: //ms toggle primer1 off
+[2335.00] chat: [Mog Stocker] primer1: off
+---- unm_active.lua
+return {
+    ["Simtester"] = {
+    },
+}
+---- toggles.lua
+return {
+    ["primer1"] = false,
+    ["primer2"] = false,
 }
 ==== dimmian_ki_set
 [   0.00] world: key item Brier-proof net (60003) received
@@ -428,7 +469,7 @@ return {
 [   2.00] command: //ms check
 [   2.00] chat: [Mog Stocker] All names resolve.
 [   2.00] command: //ms selftest
-[   2.00] chat: [Mog Stocker] Self-test: 217 checks, 0 problem(s).
+[   2.00] chat: [Mog Stocker] Self-test: 219 checks, 0 problem(s).
 [   2.00] command: //ms status
 [   2.00] chat: [Mog Stocker] enabled=true paused=false recording=false range=5.5 zone=Port Jeuno
 [   2.00] command: //ms toggles
@@ -446,6 +487,8 @@ return {
 [   2.00] chat: [Mog Stocker]   limbus       on
 [   2.00] chat: [Mog Stocker]   deposit      on
 [   2.00] chat: [Mog Stocker]   orbs         on
+[   2.00] chat: [Mog Stocker]   primer1      off
+[   2.00] chat: [Mog Stocker]   primer2      off
 [   2.00] chat: [Mog Stocker] //ms toggle <name> on|off
 [   2.00] command: //ms list
 [   2.00] chat: [Mog Stocker] Stock list is empty.
@@ -852,6 +895,8 @@ return {
 [  32.00] chat: [Mog Stocker]   limbus       on
 [  32.00] chat: [Mog Stocker]   deposit      on
 [  32.00] chat: [Mog Stocker]   orbs         on
+[  32.00] chat: [Mog Stocker]   primer1      off
+[  32.00] chat: [Mog Stocker]   primer2      off
 [  32.00] chat: [Mog Stocker] //ms toggle <name> on|off
 [  32.50] command: //ms toggle gems off
 [  32.50] chat: [Mog Stocker] gems: off
@@ -870,6 +915,8 @@ return {
 [  33.00] chat: [Mog Stocker]   limbus       on
 [  33.00] chat: [Mog Stocker]   deposit      on
 [  33.00] chat: [Mog Stocker]   orbs         on
+[  33.00] chat: [Mog Stocker]   primer1      off
+[  33.00] chat: [Mog Stocker]   primer2      off
 [  33.00] chat: [Mog Stocker] //ms toggle <name> on|off
 [  33.50] command: //ms toggle gems on
 [  33.50] chat: [Mog Stocker] gems: on
@@ -888,6 +935,8 @@ return {
 [  34.00] chat: [Mog Stocker]   limbus       on
 [  34.00] chat: [Mog Stocker]   deposit      on
 [  34.00] chat: [Mog Stocker]   orbs         on
+[  34.00] chat: [Mog Stocker]   primer1      off
+[  34.00] chat: [Mog Stocker]   primer2      off
 [  34.00] chat: [Mog Stocker] //ms toggle <name> on|off
 [  34.50] command: //ms ui
 [  34.50] chat: [Mog Stocker] No window could be loaded: no window in the simulator
@@ -920,7 +969,7 @@ return {
 [  39.00] chat: [Mog Stocker] Mystical canteen at Incantrix (Reisenjima): 2 of 3 ready, next charge back in 1h 59m
 [  39.00] chat: [Mog Stocker] Estimates come from collections seen on this character, not read from the NPC.
 [  39.50] command: //ms selftest
-[  39.50] chat: [Mog Stocker] Self-test: 217 checks, 0 problem(s).
+[  39.50] chat: [Mog Stocker] Self-test: 219 checks, 0 problem(s).
 ---- stock.lua
 return {
 }

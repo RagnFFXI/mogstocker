@@ -6,6 +6,7 @@ return function(ms)
     local gem_slots_ok, in_list, item_id, job_label = ms.gem_slots_ok, ms.in_list, ms.item_id, ms.job_label
     local job_needed, ki_list, last_try, norm = ms.job_needed, ms.ki_list, ms.last_try, ms.norm
     local npcs, orb_data, say, settings = ms.npcs, ms.orb_data, ms.say, ms.settings
+    local roe_data = ms.roe_data
     local state, unm_data, unm_id_of, zone_name = ms.state, ms.unm_data, ms.unm_id_of, ms.zone_name
 
     return function(cmd, args)
@@ -43,6 +44,13 @@ return function(ms)
             end
             local zone_names = {}
             for _, z in pairs(res.zones) do zone_names[norm(z.en)] = true end
+            for _, r in ipairs(roe_data) do
+                check(ki_list(r.reward) ~= nil, 'key item not in the game data: ' .. r.reward)
+                local o = res.roe_objectives and res.roe_objectives[r.objective]
+                if res.roe_objectives then
+                    check(o ~= nil, ('Records of Eminence objective %d is not in the game data'):format(r.objective))
+                end
+            end
             for _, e in ipairs(npcs) do
                 check(type(e.zones) == 'table' and #e.zones > 0, tostring(e.name) .. ': no zones')
                 for _, z in ipairs(e.zones or {}) do

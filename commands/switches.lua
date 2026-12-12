@@ -5,6 +5,7 @@ return function(ms)
     local limbus_rec, norm, npcs, nui_ok = ms.limbus_rec, ms.norm, ms.npcs, ms.nui_ok
     local nui_ui, save_toggles, say, set_toggle = ms.nui_ui, ms.save_toggles, ms.say, ms.set_toggle
     local settings, toggle_on, toggles, ui, ui_ok = ms.settings, ms.toggle_on, ms.toggles, ms.ui, ms.ui_ok
+    local roe_data = ms.roe_data
 
     return function(cmd, args)
         if cmd == 'toggle' or cmd == 'toggles' then
@@ -15,6 +16,7 @@ return function(ms)
                 note(e.toggle)
                 for _, j in ipairs(e.jobs) do note(j.toggle) end
             end
+            for _, r in ipairs(roe_data) do note(r.toggle) end
             local which, state = norm(args[1]), norm(args[2])
             if known[which] and (state == 'on' or state == 'off') then
                 local other = set_toggle(which, state == 'on')

@@ -25,6 +25,7 @@ Walk up to an NPC and the addon quietly does the shopping for you: Curio Moogle 
 | Sinister Reign | Malobra, Ra'Kaznar Inner Court | Macabre simulacrum | ✅ tested |
 | Assault | Rytaal, Aht Urhgan Whitegate | Imperial Army I.D. tag (whenever you hold none) | ✅ tested |
 | Nyzul Isle | Sorrowful Sage, Aht Urhgan Whitegate | Nyzul Isle Assault orders, for Nyzul Isle **or** Neo Nyzul Isle (both off until you pick one) | ✅ Neo Nyzul Isle tested · Nyzul Isle recorded, same path |
+| Ambuscade primers | Records of Eminence (no NPC) | Keeps the primer objectives set while you hold no primer (you still defeat the Mamool Ja or birds); both off until you switch them on | 🧪 built, untested |
 | Seals and orbs | Shami, Port Jeuno | Deposits your seals and crests; buys the orbs **you pick** | ✅ tested |
 | Limbus `???` | Apollyon and Temenos | Clicks the `???` once a week for the Apollyon / Temenos Code | 🧪 built, untested |
 | Unity NM objectives | Records of Eminence (no NPC) | Objectives for the Unity NMs in your zone (all 56 ids built in) | 🧪 built, untested |
@@ -65,7 +66,7 @@ the plain window instead, which does the same things.
 - [ ] `//ms check` → should say *All names resolve.*
 - [ ] `//ms gem verify` → should say *Slots match the recordings.*
 - [ ] `//ms delve verify` → should say *Matches the recorded trades.*
-- [ ] `//ms ui` opens the window: switch on what you want fetched (see 6.10). Or use the commands: `//ms add ...`, `//ms gem add ...`, `//ms delve add ...`
+- [ ] `//ms ui` opens the window: switch on what you want fetched (see 6.11). Or use the commands: `//ms add ...`, `//ms gem add ...`, `//ms delve add ...`
 
 Chat messages from the addon start with `[Mog Stocker]`. Short command: `//ms` (also `//mogstocker`; the old `//rs` and `//restock` still work).
 
@@ -299,7 +300,25 @@ Each `???` gives you a **code item once a real-life week** (Apollyon Code or Tem
  //ms toggle nyzul off
 ```
 
-### 6.10 The window (`//ms ui`)
+### 6.10 Ambuscade primers (Records of Eminence)
+
+Ambuscade needs a primer key item (Volume One or Two) on every party member, and a primer comes from a Records of
+Eminence objective: defeat experience-yielding **Mamool Ja** (Vol. 1, objective 3998) or **birds** (Vol. 2, objective
+3999). You can hold one of each, and a primer is used up when you win an Ambuscade.
+
+- Switch on **Ambuscade Primer Vol. 1** (`primer1`) and/or **Vol. 2** (`primer2`); both start **off**.
+- While a switch is on and you hold no primer of that volume, the addon sets its objective (anywhere, any zone). You
+  still have to defeat the monsters; the primer arrives when the objective completes.
+- If the game does not accept the objective after three tries (for example before Ambuscade is unlocked with
+  Gorpa-Masorpa in Mhaura), it says so once and tries only every 30 minutes.
+- Each objective takes one of your 30 Records of Eminence slots; with all 30 in use it waits and says so.
+
+```
+ //ms toggle primer1 on       keep the Vol. 1 objective (Mamool Ja) set
+ //ms toggle primer2 on       keep the Vol. 2 objective (birds) set
+```
+
+### 6.11 The window (`//ms ui`)
 
 A clickable window with two tabs. Everything in it edits the same lists and switches the commands do, so you can mix both.
 
@@ -319,7 +338,7 @@ A clickable window with two tabs. Everything in it edits the same lists and swit
 ```
 
 **Automation tab**
-- One row per automatic job: click it to switch it on or off. **Everything starts on except the Curio shop and the two Nyzul Isle rows**, which only one of can be on at a time.
+- One row per automatic job: click it to switch it on or off. **Everything starts on except the Curio shop, the two Nyzul Isle rows** (only one of which can be on at a time) **and the two Ambuscade primer rows.**
 - **Delve, phantom gems and Shami orbs** have a master switch and a list you open with `[+] choose`. Delve starts with all six colors chosen; the gem and orb lists start empty, because they spend merit points and seals.
 - **Unity NM objectives:** choose `junction`, `zone` or `off`, and whether to cancel them after you zone.
 
@@ -355,7 +374,7 @@ The window and the commands change the same switches and lists, and the window r
 |---|---|
 | Top row: automation on / off | `//ms on`, `//ms off` |
 | `[Resume]` (shown when paused) | `//ms resume` |
-| A key item row (Moglophone, canteen, Sinister Reign, Wildskeeper, Assault, Nyzul Isle, Neo Nyzul Isle, Shami deposit, Limbus, Curio shop) | `//ms toggle <name> on\|off`, with `//ms toggle` listing the names |
+| A key item row (Moglophone, canteen, Sinister Reign, Wildskeeper, Assault, Nyzul Isle, Neo Nyzul Isle, Ambuscade primers, Shami deposit, Limbus, Curio shop) | `//ms toggle <name> on\|off`, with `//ms toggle` listing the names |
 | Delve colors | `//ms delve add <color>`, `//ms delve remove <color>` |
 | Phantom gems | `//ms gem add <name>`, `//ms gem remove <name>` |
 | Shami orbs | `//ms orb add <name>`, `//ms orb remove <name>` |
@@ -468,6 +487,7 @@ Saved in `addons/mogstocker/data/settings.xml` (change a few with the commands a
  ├─ delve_data.lua       Delve rock/planchette recordings
  ├─ orb_data.lua         Shami's orbs, costs and menu layout
  ├─ unm_data.lua         the 56 Unity NMs, with their objective ids
+ ├─ roe_data.lua         Records of Eminence objectives kept set (the Ambuscade primers)
  │
  ├─ stock.lua            YOUR Curio list        (created by //ms add)
  ├─ gems.lua             YOUR gem list          (created by //ms gem add)

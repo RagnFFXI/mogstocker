@@ -13,6 +13,7 @@ local gem_data = require('gem_data')
 local delve_data = require('delve_data')
 local unm_data = require('unm_data')
 local orb_data = require('orb_data')
+local roe_data = require('roe_data')         -- Records of Eminence objectives kept set (Ambuscade primers)
 local ui_ok, ui = pcall(require, 'mogstocker_ui')        -- the clickable window, plain (texts library); optional
 local nui_ok, nui_ui = pcall(require, 'mogstocker_nui')  -- the same window in the game's own style; needs libs/_mogstocker.dll
 
@@ -99,7 +100,7 @@ end
 local toggles_path = saved_path('toggles.lua')
 local toggles = store.load(toggles_path)
 local function save_toggles() store.save(toggles_path, toggles) end
-local off_by_default = {curio = true, nyzul = true, neo_nyzul = true}
+local off_by_default = {curio = true, nyzul = true, neo_nyzul = true, primer1 = true, primer2 = true}
 -- Switches of which only one may be on: turning one on turns the other off. Both Nyzul Isle modes give the
 -- same key item, so the addon could not keep both stocked.
 local exclusive = {nyzul = 'neo_nyzul', neo_nyzul = 'nyzul'}
@@ -512,6 +513,11 @@ local unm = require('mogstocker_unm')({char_name = char_name, norm = norm, saved
 local unm_id_of, unms_in, describe_unms = unm.unm_id_of, unm.unms_in, unm.describe_unms
 local set_objective, nearby_junction = unm.set_objective, unm.nearby_junction
 
+-- Records of Eminence objectives kept set while their reward is not held (jobs/roe.lua, roe_data.lua)
+local roe_tick = require('jobs.roe')({
+    has_ki = has_ki, roe_data = roe_data, say = say, set_objective = set_objective, settings = settings,
+    state = state, toggle_on = toggle_on}).tick
+
 ----------------------------------------------------------------------
 -- the game events (mogstocker_events.lua): the tick, the packets, record mode. Loaded last: it calls all of the above.
 ----------------------------------------------------------------------
@@ -520,7 +526,7 @@ require('mogstocker_events')({
     observe_timer_kis = observe_timer_kis, run_steps = run_steps, say = say, send_choice = send_choice,
     send_poke = send_poke, shop_buy = shop_buy, shop_choose = shop_choose, state = state, tick = tick,
     timer_reminders = timer_reminders, timer_reported = timer_reported, u32 = u32, unm = unm, unm_tick = unm.tick,
-    zone_name = zone_name})
+    roe_tick = roe_tick, zone_name = zone_name})
 
 ----------------------------------------------------------------------
 -- commands
@@ -548,6 +554,7 @@ local ms = {
     stock = stock, timer_defs = timer_defs, timer_rec = timer_rec, timer_reported = timer_reported,
     timer_state = timer_state, toggle_on = toggle_on, toggles = toggles, set_toggle = set_toggle, ui = ui,
     ui_ok = ui_ok, unm_data = unm_data, unm_id_of = unm_id_of, unms_in = unms_in,
+    roe_data = roe_data,
     zone_name = zone_name,
 }
 
