@@ -68,8 +68,9 @@ items appear in the recorded shop lists, with matching slot, price and category.
 | Moglophone "thought collected but was not" | Mitigated (quiet period, wait for key item list); confirm in play |
 | Auto-set RoE objectives for activities (Vagary, first-time Sortie rewards, Aman monthlies) | To do: reuse the Unity set/cancel mechanism plus an activity-to-objective table (ids learned by setting each by hand) |
 | Auto-spawning Unity NMs | Parked, separate project |
-| Grayson: silver vouchers | To do (requested 2026-12-13). Not recorded: needs a `//ms record` log of his menu |
-| Geas Fete: grisly trinkets, with Radialens and Tribulens toggles | To do (requested 2026-12-13). Not recorded: needs a `//ms record` log of each purchase. Wiki leads for the two lenses are in section 4b, row 2 |
+| Greyson (first noted as Grayson): silver vouchers | To do (requested 2026-12-13). Lower Jeuno (G-11); Silver Voucher is item 9277; BG Wiki: 100,000 gil each, at most 5 a month, and he stores vouchers. Not recorded: needs a `//ms record` log of his menu. Ask the player: buy, store, or both |
+| Peculiar Foes objectives (RoE Quests 4) | To do (requested 2026-12-15): set the zone's objective as the Unity NMs do. Ids, zones and plan in section 4c |
+| Geas Fete: grisly trinkets, with Radialens and Tribulens toggles | To do (requested 2026-12-13). "Grisly trinket" is the wording in the descriptions of the pop key items (e.g. Palila's talon), not an item name: materials are traded to Affi, Dremi or Shiftrix for them, so it is a trade job like Delve. Not recorded: needs a `//ms record` log of one trade and of each lens purchase. Wiki leads for the two lenses are in section 4b, row 2 |
 | Abyssea trade pops | To do (requested 2026-12-13): trade pop items automatically. Needs a table of pop item, NM and `???` per zone, plus one recorded trade; the Delve trade job is the closest existing pattern |
 | nui DLL | Build (MSYS2 MinGW 32-bit, see `plugin/README.md`) and test; treat the third-party library as unaudited native code |
 | Refactor | Roadmap stages 1 to 5 are done |
@@ -91,6 +92,41 @@ check the result):
 | 6 | Dynamis - Divergence: Aurix | Trade 100 Rusted / Black. / Old I. Cards for a Beastmen's / Kindred's / Demon's Medal ("???" in Ru'Lude Gardens) | Trade job like Delve |
 | 7 | Vagary: prototype sigil pearl | Trade Befouled Water to the Odyssean Passage (Leafallia H-8); leader only | Trade job like Delve |
 | - | Not recommended | Mog Garden daily harvests (many object clicks inside the garden: looks like a bot), the login campaign (monthly, one-off choices) | |
+
+## 4c. Peculiar Foes (RoE Quests 4): research 2026-12-15, nothing built
+
+Fifteen monthly objectives, one per zone. Ids, zones, positions and reward from Windower's own resources
+(`res/roe_objectives.lua`, category 172 in `roe_categories.lua`). Each gives a Silver A.M.A.N. Voucher once a month.
+FFXIclopedia: the objective must be active to spawn the NM (examine the peculiar footprints) and to be rewarded.
+
+| Objective id | Peculiar Foes | Zone | Footprints |
+|---|---|---|---|
+| 3789 | I | Wajaom Woodlands | H-13 |
+| 3790 | II | Mount Zhayolm | I-10 |
+| 3791 | III | Caedarva Mire | I-6 |
+| 3792 | IV | Beaucedine Glacier | K-6 |
+| 3793 | V | Palborough Mines | G-10 |
+| 3794 | VI | Aydeewa Subterrane | E-7 |
+| 3795 | VII | Arrapago Reef | H-6 |
+| 3796 | VIII | Reisenjima | near Ethereal Ingress #9 |
+| 3797 | IX | Western Altepa Desert | I-6 |
+| 3798 | X | Batallia Downs | J-7 |
+| 3799 | XI | Qufim Island | G-8 |
+| 3800 | XII | Kamihr Drifts | F-8 |
+| 3801 | XIII | Rala Waterways | N-5 |
+| 3802 | XIV | Newton Movalpolos | L-9 |
+| 3803 | XV | Xarcabard | D-8 |
+
+Plan: reuse the Unity NM code (set with 0x10C in the zone, cancel with 0x10D after leaving). Three differences:
+
+- **No Ethereal Junction to trigger on.** Set on entering the zone, or near the footprints. Their in-game NPC name is
+  not recorded, so a range trigger needs a `//ms record` or a target check there first.
+- **Monthly, not repeatable.** Skip the ones already done this month: incoming packet 0x112 carries the completion
+  flags (one bit per objective id, 1024 per packet, `Order` 0 to 3); the `roe` addon reads it. Mog Stocker does not yet.
+  Unconfirmed: that a monthly objective's flag clears at the monthly reset.
+- **Cleanup must only cancel what the addon set**, as with Unity NMs (`unm_active.lua`).
+
+Fighting and examining the footprints stay with the player.
 
 ## 5. Working with the player
 - Prefers visual, scannable explanations: tables, diagrams, short sections. Say plainly what was and was not tested.
