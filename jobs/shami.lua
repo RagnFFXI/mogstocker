@@ -111,5 +111,5 @@ return function(ms)
         end,
     }
 
-    return {seal_balances = seal_balances}
+    return {seal_balances = seal_balances, send_trade_multi = send_trade_multi}
 end

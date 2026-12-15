@@ -1,7 +1,7 @@
 -- Mog Stocker. Copyright (c) 2026, RagnAsura. BSD 3-Clause License: see LICENSE.
 _addon.name     = 'mogstocker'
 _addon.author   = 'RagnAsura'
-_addon.version  = '0.3.2'
+_addon.version  = '0.4.0'
 _addon.commands = {'mogstocker', 'ms', 'restock', 'rs'}
 
 require('luau')
@@ -522,10 +522,16 @@ local shop = require('jobs.shop')({
     settings = settings, state = state})
 local shop_choose, shop_buy = shop.shop_choose, shop.shop_buy
 
-local seal_balances = require('jobs.shami')({
+local shami = require('jobs.shami')({
     char_name = char_name, decline = decline, held_count = held_count, item_id = item_id, job_kinds = job_kinds,
     last_try = last_try, orb_data = orb_data, say = say, tradable = tradable,
-    warned = warned}).seal_balances
+    warned = warned})
+local seal_balances = shami.seal_balances
+
+require('jobs.greyson')({
+    char_name = char_name, decline = decline, find_item = find_item, item_id = item_id, job_kinds = job_kinds,
+    last_try = last_try, poke = visit.poke, saved_path = saved_path, say = say, send_trade = send_trade,
+    send_trade_multi = shami.send_trade_multi, state = state, store = store, tradable = tradable})
 
 require('jobs.key_items')({
     decline = decline, delve_jobs = delve_jobs, find_item = find_item, gem_jobs = gem_jobs, gem_slots = gem_slots,

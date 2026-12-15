@@ -769,6 +769,76 @@ add('one_part_breaks', function(sim)
     windower.ffxi.get_mob_array = real
 end)
 
+-- Greyson: vouchers, the five a month, and an orb that is first fresh and then spent
+local function greyson(sim, w)
+    sim.world.zone = 'Lower Jeuno'
+    local npc = sim.add_mob({id = 17781000, index = 264, name = 'Greyson', dist = 3})
+    sim.on_outgoing = function(id, f)
+        if id == 0x036 then
+            local first = sim.world.bags[0][f['Item Index 1']].id
+            if first == sim.item_id('Silver Voucher') then
+                for i = 1, f['Number of Items'] do
+                    w.held = w.held + f['Item Count ' .. i]
+                    sim.take_slot(f['Item Index ' .. i], f['Item Count ' .. i])
+                end
+                w.menu = 20085
+            elseif w.spent then sim.take_slot(f['Item Index 1'], 1); sim.note('world: orb taken'); return
+            else sim.note('world: orb refused'); return end
+        elseif id == 0x01A then w.menu = 20084
+        elseif id == 0x05B then
+            if f['Menu ID'] == 20084 and f['Option Index'] == 3 and w.bought < 5 and not w.no_sale then
+                w.bought, w.held, sim.world.gil = w.bought + 1, w.held + 1, sim.world.gil - 100000
+            end
+            return
+        else return end
+        coroutine.schedule(function()
+            sim.incoming(0x034, {['NPC'] = npc.id, ['Menu ID'] = w.menu, ['Zone'] = 245}, {w.held, w.bought, sim.world.gil})
+        end, 0.5)
+    end
+    return npc
+end
+add('greyson_off_by_default', function(sim)
+    greyson(sim, {held = 0, bought = 0})
+    sim.world.gil = 9000000
+    sim.put_item('Silver Voucher', 3); sim.put_item('Mars Orb', 1)
+    sim.start()
+    sim.run(60)
+end)
+add('greyson', function(sim)
+    local w = {held = 0, bought = 1}
+    sim.files({['toggles.lua'] = 'return {_spending_off = true, vouchers = true, voucher_buy = true, spent_orbs = true}'})
+    greyson(sim, w)
+    sim.world.gil = 950000
+    sim.put_item('Silver Voucher', 1); sim.put_item('Silver Voucher', 6); sim.put_item('Mars Orb', 1)
+    sim.start()
+    sim.run(80)                                                   -- 7 handed over, fresh orb refused, 4 bought
+    sim.note('world: gil %d', sim.world.gil)
+    sim.run(1000)                                                 -- standing there: nothing more
+    sim.zone_to('Sim nowhere'); w.spent = true
+    sim.run(60)
+    sim.zone_to('Lower Jeuno')
+    sim.run(30)                                                   -- the spent orb goes
+end)
+add('greyson_edges', function(sim)
+    local w = {held = 13, bought = 5}
+    sim.files({['toggles.lua'] = 'return {_spending_off = true, voucher_buy = true}'})
+    local npc = greyson(sim, w)
+    sim.world.gil = 50000
+    sim.start()
+    sim.run(30)                                                   -- too little gil: does not ask
+    sim.world.gil = 500000
+    sim.run(30)                                                   -- already five: closes the menu
+    sim.zone_to('Sim nowhere'); sim.run(60); sim.zone_to('Lower Jeuno')
+    sim.run(30)                                                   -- does not ask again
+end)
+add('greyson_sale_fails', function(sim)
+    sim.files({['toggles.lua'] = 'return {_spending_off = true, voucher_buy = true}'})
+    greyson(sim, {held = 0, bought = 0, no_sale = true})
+    sim.world.gil = 500000
+    sim.start()
+    sim.run(100)                                                  -- says so once and stops
+end)
+
 -- the list of what is done: each way an entry gets on it and off it again
 local function foes_server(sim)
     local s = {active = {4001}, refuse = {}}

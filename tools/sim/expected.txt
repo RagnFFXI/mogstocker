@@ -253,6 +253,9 @@ return {
 [  95.00] chat: [Mog Stocker]   limbus       on
 [  95.00] chat: [Mog Stocker]   deposit      on
 [  95.00] chat: [Mog Stocker]   orbs         on
+[  95.00] chat: [Mog Stocker]   vouchers     off
+[  95.00] chat: [Mog Stocker]   spent_orbs   off
+[  95.00] chat: [Mog Stocker]   voucher_buy  off
 [  95.00] chat: [Mog Stocker]   primer1      off
 [  95.00] chat: [Mog Stocker]   primer2      off
 [  95.00] chat: [Mog Stocker]   foes         on
@@ -649,7 +652,7 @@ return {
 [   2.00] command: //ms check
 [   2.00] chat: [Mog Stocker] All names resolve.
 [   2.00] command: //ms selftest
-[   2.00] chat: [Mog Stocker] Self-test: 251 checks, 0 problem(s).
+[   2.00] chat: [Mog Stocker] Self-test: 256 checks, 0 problem(s).
 [   2.00] command: //ms status
 [   2.00] chat: [Mog Stocker] enabled=true paused=false recording=false range=5.5 zone=Port Jeuno
 [   2.00] command: //ms toggles
@@ -667,6 +670,9 @@ return {
 [   2.00] chat: [Mog Stocker]   limbus       on
 [   2.00] chat: [Mog Stocker]   deposit      on
 [   2.00] chat: [Mog Stocker]   orbs         on
+[   2.00] chat: [Mog Stocker]   vouchers     off
+[   2.00] chat: [Mog Stocker]   spent_orbs   off
+[   2.00] chat: [Mog Stocker]   voucher_buy  off
 [   2.00] chat: [Mog Stocker]   primer1      off
 [   2.00] chat: [Mog Stocker]   primer2      off
 [   2.00] chat: [Mog Stocker]   foes         on
@@ -1044,6 +1050,9 @@ return {
 [   5.00] chat: [Mog Stocker]   [off] nyzul        your Imperial Army I.D. tag
 [   5.00] chat: [Mog Stocker]   [ - ] orbs         stored seals, for the orbs you pick (none picked)
 [   5.00] chat: [Mog Stocker]   [off] sinister     5,000 bayld
+[   5.00] chat: [Mog Stocker]   [off] spent_orbs   your spent Mars or Venus Orb, for a random item
+[   5.00] chat: [Mog Stocker]   [off] voucher_buy  100,000 gil each, up to 5 a month
+[   5.00] chat: [Mog Stocker]   [off] vouchers     stores every Silver Voucher you carry with Greyson
 [   5.00] chat: [Mog Stocker]   [off] wildskeeper  7,500 to 30,000 bayld per item, up to 6
 [   5.00] chat: [Mog Stocker] Free, on from the start: assault, canteen, limbus, moglophone
 [   5.00] chat: [Mog Stocker] Switch any of them with //ms toggle <name> on|off, or click it in the window (//ms ui).
@@ -1091,6 +1100,9 @@ return {
 [   5.00] chat: [Mog Stocker]   [off] nyzul        your Imperial Army I.D. tag
 [   5.00] chat: [Mog Stocker]   [ - ] orbs         stored seals, for the orbs you pick (none picked)
 [   5.00] chat: [Mog Stocker]   [off] sinister     5,000 bayld
+[   5.00] chat: [Mog Stocker]   [off] spent_orbs   your spent Mars or Venus Orb, for a random item
+[   5.00] chat: [Mog Stocker]   [off] voucher_buy  100,000 gil each, up to 5 a month
+[   5.00] chat: [Mog Stocker]   [off] vouchers     stores every Silver Voucher you carry with Greyson
 [   5.00] chat: [Mog Stocker]   [off] wildskeeper  7,500 to 30,000 bayld per item, up to 6
 [   5.00] chat: [Mog Stocker] Free, on from the start: assault, canteen, limbus, moglophone
 [   5.00] chat: [Mog Stocker] Switch any of them with //ms toggle <name> on|off, or click it in the window (//ms ui).
@@ -1120,6 +1132,9 @@ return {
 [   5.00] chat: [Mog Stocker]   [off] nyzul        your Imperial Army I.D. tag
 [   5.00] chat: [Mog Stocker]   [ - ] orbs         stored seals, for the orbs you pick (none picked)
 [   5.00] chat: [Mog Stocker]   [off] sinister     5,000 bayld
+[   5.00] chat: [Mog Stocker]   [off] spent_orbs   your spent Mars or Venus Orb, for a random item
+[   5.00] chat: [Mog Stocker]   [off] voucher_buy  100,000 gil each, up to 5 a month
+[   5.00] chat: [Mog Stocker]   [off] vouchers     stores every Silver Voucher you carry with Greyson
 [   5.00] chat: [Mog Stocker]   [off] wildskeeper  7,500 to 30,000 bayld per item, up to 6
 [   5.00] chat: [Mog Stocker] Free, on from the start: assault, canteen, limbus, moglophone
 [   5.00] chat: [Mog Stocker] Switch any of them with //ms toggle <name> on|off, or click it in the window (//ms ui).
@@ -1368,6 +1383,115 @@ return {
     ["sinister"] = true,
     ["wildskeeper"] = true,
 }
+==== greyson_off_by_default
+
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
+==== greyson
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Handing 7 Silver Voucher(s) to Greyson. Hold still for a moment.
+[   1.00] out 0x036 Item Count 1=1 Item Count 2=6 Item Index 1=1 Item Index 2=2 Number of Items=2 Target=17781000 Target Index=264
+[   1.50] in  0x034 Menu ID=20085 NPC=17781000 Zone=245 params=7,1,950000
+[   1.50]     (the addon suppressed it)
+[   2.00] out 0x05B Automated Message=false Menu ID=20085 Option Index=0 Target=17781000 Target Index=264 Zone=245 _unknown1=0
+[   2.75] chat: [Mog Stocker] Greyson now holds 7 Silver Vouchers for you.
+[   3.00] run false
+[   3.00] out 0x036 Item Count 1=1 Item Index 1=3 Number of Items=1 Target=17781000 Target Index=264
+[   3.00] world: orb refused
+[   7.00] chat: [Mog Stocker] Greyson did not take your Mars Orb: it is not spent yet. You still have it.
+[   7.00] run false
+[   7.00] chat: [Mog Stocker] Buying a Silver Voucher from Greyson. Hold still for a moment.
+[   7.00] out 0x01A Category=0 Param=0 Target=17781000 Target Index=264
+[   7.50] in  0x034 Menu ID=20084 NPC=17781000 Zone=245 params=7,1,950000
+[   7.50]     (the addon suppressed it)
+[   8.00] out 0x05B Automated Message=false Menu ID=20084 Option Index=3 Target=17781000 Target Index=264 Zone=245 _unknown1=0
+[  10.75] chat: [Mog Stocker] Bought a Silver Voucher for 100,000 gil (2 of 5 this month).
+[  11.00] run false
+[  11.00] chat: [Mog Stocker] Buying a Silver Voucher from Greyson. Hold still for a moment.
+[  11.00] out 0x01A Category=0 Param=0 Target=17781000 Target Index=264
+[  11.50] in  0x034 Menu ID=20084 NPC=17781000 Zone=245 params=8,2,850000
+[  11.50]     (the addon suppressed it)
+[  12.00] out 0x05B Automated Message=false Menu ID=20084 Option Index=3 Target=17781000 Target Index=264 Zone=245 _unknown1=0
+[  14.75] chat: [Mog Stocker] Bought a Silver Voucher for 100,000 gil (3 of 5 this month).
+[  15.00] run false
+[  15.00] chat: [Mog Stocker] Buying a Silver Voucher from Greyson. Hold still for a moment.
+[  15.00] out 0x01A Category=0 Param=0 Target=17781000 Target Index=264
+[  15.50] in  0x034 Menu ID=20084 NPC=17781000 Zone=245 params=9,3,750000
+[  15.50]     (the addon suppressed it)
+[  16.00] out 0x05B Automated Message=false Menu ID=20084 Option Index=3 Target=17781000 Target Index=264 Zone=245 _unknown1=0
+[  18.75] chat: [Mog Stocker] Bought a Silver Voucher for 100,000 gil (4 of 5 this month).
+[  19.00] run false
+[  19.00] chat: [Mog Stocker] Buying a Silver Voucher from Greyson. Hold still for a moment.
+[  19.00] out 0x01A Category=0 Param=0 Target=17781000 Target Index=264
+[  19.50] in  0x034 Menu ID=20084 NPC=17781000 Zone=245 params=10,4,650000
+[  19.50]     (the addon suppressed it)
+[  20.00] out 0x05B Automated Message=false Menu ID=20084 Option Index=3 Target=17781000 Target Index=264 Zone=245 _unknown1=0
+[  22.75] chat: [Mog Stocker] Bought a Silver Voucher for 100,000 gil (5 of 5 this month).
+[  80.00] world: gil 550000
+[1080.00] zone change: Sim nowhere
+[1140.00] zone change: Lower Jeuno
+[1141.00] run false
+[1141.00] out 0x036 Item Count 1=1 Item Index 1=3 Number of Items=1 Target=17781000 Target Index=264
+[1141.00] world: orb taken
+[1145.00] chat: [Mog Stocker] Traded your spent Mars Orb to Greyson.
+---- vouchers.lua
+-- per character: Silver Vouchers bought from Greyson this month
+return {
+    ["Simtester"] = {
+        ["at"] = 1765400022,
+        ["bought"] = 5,
+        ["month"] = "2025-12",
+    },
+}
+---- toggles.lua
+return {_spending_off = true, vouchers = true, voucher_buy = true, spent_orbs = true}
+==== greyson_edges
+[  31.00] run false
+[  31.00] chat: [Mog Stocker] Buying a Silver Voucher from Greyson. Hold still for a moment.
+[  31.00] out 0x01A Category=0 Param=0 Target=17781000 Target Index=264
+[  31.50] in  0x034 Menu ID=20084 NPC=17781000 Zone=245 params=13,5,500000
+[  31.50] chat: [Mog Stocker] All 5 Silver Vouchers for this month are bought. Greyson holds 13 for you.
+[  31.50]     (the addon suppressed it)
+[  32.00] out 0x05B Automated Message=false Menu ID=20084 Option Index=0 Target=17781000 Target Index=264 Zone=245 _unknown1=0
+[  60.00] zone change: Sim nowhere
+[ 120.00] zone change: Lower Jeuno
+---- vouchers.lua
+-- per character: Silver Vouchers bought from Greyson this month
+return {
+    ["Simtester"] = {
+        ["at"] = 1765400031,
+        ["bought"] = 5,
+        ["month"] = "2025-12",
+    },
+}
+---- toggles.lua
+return {_spending_off = true, voucher_buy = true}
+==== greyson_sale_fails
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Buying a Silver Voucher from Greyson. Hold still for a moment.
+[   1.00] out 0x01A Category=0 Param=0 Target=17781000 Target Index=264
+[   1.50] in  0x034 Menu ID=20084 NPC=17781000 Zone=245 params=0,0,500000
+[   1.50]     (the addon suppressed it)
+[   2.00] out 0x05B Automated Message=false Menu ID=20084 Option Index=3 Target=17781000 Target Index=264 Zone=245 _unknown1=0
+[   4.75] chat: [Mog Stocker] The purchase did not go as recorded (0 gil spent). Not trying again for now; please send a //ms record of it.
+---- vouchers.lua
+-- per character: Silver Vouchers bought from Greyson this month
+return {
+    ["Simtester"] = {
+        ["at"] = 1765400001,
+        ["bought"] = 0,
+        ["month"] = "2025-12",
+    },
+}
+---- toggles.lua
+return {_spending_off = true, voucher_buy = true}
 ==== foes_done_list
 [   0.00] in  0x111 RoE Quest ID 1=4001
 [   0.00] in  0x112 flags for 3789 3799
@@ -1712,6 +1836,9 @@ return {
 [  32.00] chat: [Mog Stocker]   limbus       on
 [  32.00] chat: [Mog Stocker]   deposit      on
 [  32.00] chat: [Mog Stocker]   orbs         on
+[  32.00] chat: [Mog Stocker]   vouchers     off
+[  32.00] chat: [Mog Stocker]   spent_orbs   off
+[  32.00] chat: [Mog Stocker]   voucher_buy  off
 [  32.00] chat: [Mog Stocker]   primer1      off
 [  32.00] chat: [Mog Stocker]   primer2      off
 [  32.00] chat: [Mog Stocker]   foes         on
@@ -1733,6 +1860,9 @@ return {
 [  33.00] chat: [Mog Stocker]   limbus       on
 [  33.00] chat: [Mog Stocker]   deposit      on
 [  33.00] chat: [Mog Stocker]   orbs         on
+[  33.00] chat: [Mog Stocker]   vouchers     off
+[  33.00] chat: [Mog Stocker]   spent_orbs   off
+[  33.00] chat: [Mog Stocker]   voucher_buy  off
 [  33.00] chat: [Mog Stocker]   primer1      off
 [  33.00] chat: [Mog Stocker]   primer2      off
 [  33.00] chat: [Mog Stocker]   foes         on
@@ -1754,6 +1884,9 @@ return {
 [  34.00] chat: [Mog Stocker]   limbus       on
 [  34.00] chat: [Mog Stocker]   deposit      on
 [  34.00] chat: [Mog Stocker]   orbs         on
+[  34.00] chat: [Mog Stocker]   vouchers     off
+[  34.00] chat: [Mog Stocker]   spent_orbs   off
+[  34.00] chat: [Mog Stocker]   voucher_buy  off
 [  34.00] chat: [Mog Stocker]   primer1      off
 [  34.00] chat: [Mog Stocker]   primer2      off
 [  34.00] chat: [Mog Stocker]   foes         on
@@ -1822,11 +1955,14 @@ return {
 [  40.50] chat: [Mog Stocker]   [off] nyzul        your Imperial Army I.D. tag
 [  40.50] chat: [Mog Stocker]   [on ] orbs         stored seals, for the orbs you pick
 [  40.50] chat: [Mog Stocker]   [on ] sinister     5,000 bayld
+[  40.50] chat: [Mog Stocker]   [off] spent_orbs   your spent Mars or Venus Orb, for a random item
+[  40.50] chat: [Mog Stocker]   [off] voucher_buy  100,000 gil each, up to 5 a month
+[  40.50] chat: [Mog Stocker]   [off] vouchers     stores every Silver Voucher you carry with Greyson
 [  40.50] chat: [Mog Stocker]   [on ] wildskeeper  7,500 to 30,000 bayld per item, up to 6
 [  40.50] chat: [Mog Stocker] Free, on from the start: assault, canteen, limbus, moglophone
 [  40.50] chat: [Mog Stocker] Switch any of them with //ms toggle <name> on|off, or click it in the window (//ms ui).
 [  41.00] command: //ms selftest
-[  41.00] chat: [Mog Stocker] Self-test: 251 checks, 0 problem(s).
+[  41.00] chat: [Mog Stocker] Self-test: 256 checks, 0 problem(s).
 ---- stock.lua
 return {
 }

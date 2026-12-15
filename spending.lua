@@ -2,6 +2,7 @@
 -- ever spent, traded or handed over by walking past an NPC on a fresh install. A new job that costs anything must be
 -- added here (tools/preflight.py checks that the names are real switches).
 --
+-- Silver Voucher price: Greyson's menu, recorded 2026-12-15.
 -- Costs: segments, merits, seals and gil from the recordings and data tables; bayld from BG Wiki (Dimmian,
 -- Macabre simulacrum), read 2026-12-15. `listed` = it also needs a list the player fills in, which starts empty,
 -- so the switch itself can start on: nothing is bought until something is picked. `short` = the cost as the window
@@ -12,6 +13,9 @@ return {
     sinister    = {cost = '5,000 bayld', short = '5,000 bayld'},
     delve       = {cost = 'a Yggrete rock per planchette'},
     deposit     = {cost = 'stores every seal and crest you carry', short = 'all you carry'},
+    vouchers    = {cost = 'stores every Silver Voucher you carry with Greyson', short = 'all you carry'},
+    voucher_buy = {cost = '100,000 gil each, up to 5 a month', short = '500,000 gil'},
+    spent_orbs  = {cost = 'your spent Mars or Venus Orb, for a random item', short = 'gives a random item'},
     nyzul       = {cost = 'your Imperial Army I.D. tag', short = 'takes an I.D. tag'},
     neo_nyzul   = {cost = 'your Imperial Army I.D. tag', short = 'takes an I.D. tag'},
     curio       = {cost = 'gil, for the items on your list'},

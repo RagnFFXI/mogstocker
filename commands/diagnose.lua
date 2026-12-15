@@ -71,6 +71,10 @@ return function(ms)
                     elseif j.kind == 'seal_deposit' then
                         check(j.steps and #j.steps > 0, 'Shami deposit: no recorded steps')
                     end
+                    if j.kind == 'voucher_store' then check(ms.item_id('Silver Voucher') ~= nil, 'item not in the game data: Silver Voucher') end
+                    if j.kind == 'spent_orb' then
+                        for _, n in ipairs(j.names) do check(ms.item_id(n) ~= nil, 'item not in the game data: ' .. n) end
+                    end
                     if j.timer then
                         check(j.timer.key ~= nil and j.timer.hours ~= nil, tostring(j.name) .. ': incomplete timer')
                     end

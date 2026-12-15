@@ -110,4 +110,11 @@ return {
     -- See orb_data.lua for the recording.
     {name = 'Shami', zones = {'Port Jeuno'},
      jobs = {{kind = 'seal_deposit', toggle = 'deposit', steps = {{option = 0}}}, {kind = 'orbs', toggle = 'orbs'}}},
+
+    -- Greyson (Lower Jeuno, G-11): Silver A.M.A.N. Vouchers and the Mars and Venus Orbs. Recorded 2026-12-15; what was
+    -- seen, and what was not, is at the top of jobs/greyson.lua.
+    {name = 'Greyson', zones = {'Lower Jeuno'},
+     jobs = {{kind = 'voucher_store', label = 'Silver Vouchers', toggle = 'vouchers', menu_id = 20085, steps = {{option = 0}}},
+             {kind = 'spent_orb', label = 'spent orb', names = {'Mars Orb', 'Venus Orb'}, toggle = 'spent_orbs', steps = {{option = 0}}},
+             {kind = 'voucher_buy', label = 'a Silver Voucher', toggle = 'voucher_buy', menu_id = 20084, steps = {{option = 3}}}}},
 }

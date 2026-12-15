@@ -126,6 +126,7 @@ function sim.build_resources(root, opts)
     end
     for i, name in ipairs(orb.stores) do add_item(71000 + i, name, 99) end
     for _, o in ipairs(orb.orbs) do add_item(next_item, o.name, 1); next_item = next_item + 1 end
+    for _, name in ipairs({'Silver Voucher', 'Mars Orb', 'Venus Orb'}) do add_item(next_item, name, name == 'Silver Voucher' and 99 or 1); next_item = next_item + 1 end
     for id in pairs(cat) do add_item(id, 'Sim item ' .. id, 12) end
     for _, u in ipairs(data('unm_data')) do
         if not zone_by_name[u.zone] then add_zone(zone_id, u.zone); zone_id = zone_id + 1 end
