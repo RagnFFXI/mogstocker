@@ -27,7 +27,7 @@ Walk up to an NPC and the addon quietly does the shopping for you: Curio Moogle 
 | Nyzul Isle | Sorrowful Sage, Aht Urhgan Whitegate | Nyzul Isle Assault orders, for Nyzul Isle **or** Neo Nyzul Isle (both off until you pick one) | ✅ Neo Nyzul Isle tested · Nyzul Isle recorded, same path |
 | Ambuscade primers | Records of Eminence (no NPC) | Keeps the primer objectives set while you hold no primer (you defeat the targets it names); both off until you switch them on | 🧪 built, untested |
 | Seals and orbs | Shami, Port Jeuno | Deposits your seals and crests; buys the orbs **you pick** | ✅ tested |
-| Silver Vouchers | Greyson, Lower Jeuno | Stores your Silver Vouchers, buys the 5 a month, trades in a spent Mars or Venus Orb (all off until you switch them on) | 🧪 built from a recording, untested |
+| Silver Vouchers | Greyson, Lower Jeuno | Stores your Silver Vouchers, buys the 5 a month, trades in a spent Mars or Venus Orb, gets a new Venus Orb (all off until you switch them on) | 🧪 built from a recording, untested |
 | Limbus `???` | Apollyon and Temenos | Clicks the `???` once a week for the Apollyon / Temenos Code | 🧪 built, untested |
 | Unity NM objectives | Records of Eminence (no NPC) | Objectives for the Unity NMs in your zone (all 56 ids built in) | ✅ tested |
 | Peculiar Foes | Records of Eminence (no NPC) | The monthly objective of whichever of its 15 zones you enter (all ids built in) | 🧪 built, untested |
@@ -88,6 +88,7 @@ list in chat and opens the window. `//ms setup` shows it again at any time.
 | `deposit` | stores every seal and crest you carry with Shami | off |
 | `voucher_buy` | 100,000 gil each, up to 5 a month (500,000 gil) | off |
 | `vouchers` | stores every Silver Voucher you carry with Greyson | off |
+| `venus_orb` | 10 stored Silver Vouchers each time you have no orb | off |
 | `spent_orbs` | your spent Mars or Venus Orb, for a random item | off |
 | `nyzul`, `neo_nyzul` | your Imperial Army I.D. tag | off |
 | `curio` | gil, for the items on your list | off |
@@ -306,15 +307,16 @@ Shami stores your Beastmen's Seals, Kindred's Seals and the three kinds of crest
 ```
  you walk up to Greyson ──► `vouchers` on, Silver Vouchers in your bag? ──► hands them all over
                        ├──► `spent_orbs` on, Mars or Venus Orb in your bag? ──► offers it once
-                       └──► `voucher_buy` on, fewer than 5 bought this month? ──► buys them, one at a time
+                       ├──► `voucher_buy` on, fewer than 5 bought this month? ──► buys them, one at a time
+                       └──► `venus_orb` on, no Mars or Venus Orb held, 10 vouchers stored? ──► gets a Venus Orb
 ```
 
-- **All three start off.** Switch on what you want: `//ms toggle voucher_buy on`, `vouchers`, `spent_orbs`, or in the window.
+- **All four start off.** Switch on what you want: `//ms toggle voucher_buy on`, `vouchers`, `spent_orbs`, `venus_orb`, or in the window.
 - **Buying** reads how many you bought this month from his menu, checks your gil after each one, and stops at 5 or when
   you have less than 100,000 gil. After the fifth it does not ask again until the month changes in Japan.
 - **Spent orbs:** the game data does not show whether an orb is spent, so the addon offers it once each time you enter the
   zone. He refuses a fresh one and you keep it.
-- **Not built yet:** buying a new Mars or Venus Orb with stored vouchers. It needs a recording.
+- **Mars Orbs** (6 vouchers) are not bought yet: that menu choice needs a recording.
 
 ### 6.8 Limbus `???` NPCs (Apollyon and Temenos)
 
@@ -580,7 +582,7 @@ Saved in `addons/mogstocker/data/settings.xml` (change a few with the commands a
  ├─ foes_active.lua      Peculiar Foes objectives the addon set, per character (created automatically)
  ├─ foes_done.lua        Peculiar Foes done this version update, per character (created automatically)
  ├─ foes.log             wins, refusals and the game's completion flags (to learn what the flags mean)
- ├─ vouchers.lua         Silver Vouchers bought this month, per character (created automatically)
+ ├─ vouchers.lua         Silver Vouchers bought this month and stored, per character (created automatically)
  ├─ orbs.lua             YOUR Shami orb list    (created by //ms orb add)
  ├─ limbus.lua           weekly Limbus code clicks, per character (created automatically)
  ├─ toggles.lua          YOUR on/off switches   (created by the window)

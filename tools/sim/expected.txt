@@ -256,6 +256,7 @@ return {
 [  95.00] chat: [Mog Stocker]   vouchers     off
 [  95.00] chat: [Mog Stocker]   spent_orbs   off
 [  95.00] chat: [Mog Stocker]   voucher_buy  off
+[  95.00] chat: [Mog Stocker]   venus_orb    off
 [  95.00] chat: [Mog Stocker]   primer1      off
 [  95.00] chat: [Mog Stocker]   primer2      off
 [  95.00] chat: [Mog Stocker]   foes         on
@@ -673,6 +674,7 @@ return {
 [   2.00] chat: [Mog Stocker]   vouchers     off
 [   2.00] chat: [Mog Stocker]   spent_orbs   off
 [   2.00] chat: [Mog Stocker]   voucher_buy  off
+[   2.00] chat: [Mog Stocker]   venus_orb    off
 [   2.00] chat: [Mog Stocker]   primer1      off
 [   2.00] chat: [Mog Stocker]   primer2      off
 [   2.00] chat: [Mog Stocker]   foes         on
@@ -1051,6 +1053,7 @@ return {
 [   5.00] chat: [Mog Stocker]   [ - ] orbs         stored seals, for the orbs you pick (none picked)
 [   5.00] chat: [Mog Stocker]   [off] sinister     5,000 bayld
 [   5.00] chat: [Mog Stocker]   [off] spent_orbs   your spent Mars or Venus Orb, for a random item
+[   5.00] chat: [Mog Stocker]   [off] venus_orb    10 stored Silver Vouchers each time
 [   5.00] chat: [Mog Stocker]   [off] voucher_buy  100,000 gil each, up to 5 a month
 [   5.00] chat: [Mog Stocker]   [off] vouchers     stores every Silver Voucher you carry with Greyson
 [   5.00] chat: [Mog Stocker]   [off] wildskeeper  7,500 to 30,000 bayld per item, up to 6
@@ -1101,6 +1104,7 @@ return {
 [   5.00] chat: [Mog Stocker]   [ - ] orbs         stored seals, for the orbs you pick (none picked)
 [   5.00] chat: [Mog Stocker]   [off] sinister     5,000 bayld
 [   5.00] chat: [Mog Stocker]   [off] spent_orbs   your spent Mars or Venus Orb, for a random item
+[   5.00] chat: [Mog Stocker]   [off] venus_orb    10 stored Silver Vouchers each time
 [   5.00] chat: [Mog Stocker]   [off] voucher_buy  100,000 gil each, up to 5 a month
 [   5.00] chat: [Mog Stocker]   [off] vouchers     stores every Silver Voucher you carry with Greyson
 [   5.00] chat: [Mog Stocker]   [off] wildskeeper  7,500 to 30,000 bayld per item, up to 6
@@ -1133,6 +1137,7 @@ return {
 [   5.00] chat: [Mog Stocker]   [ - ] orbs         stored seals, for the orbs you pick (none picked)
 [   5.00] chat: [Mog Stocker]   [off] sinister     5,000 bayld
 [   5.00] chat: [Mog Stocker]   [off] spent_orbs   your spent Mars or Venus Orb, for a random item
+[   5.00] chat: [Mog Stocker]   [off] venus_orb    10 stored Silver Vouchers each time
 [   5.00] chat: [Mog Stocker]   [off] voucher_buy  100,000 gil each, up to 5 a month
 [   5.00] chat: [Mog Stocker]   [off] vouchers     stores every Silver Voucher you carry with Greyson
 [   5.00] chat: [Mog Stocker]   [off] wildskeeper  7,500 to 30,000 bayld per item, up to 6
@@ -1442,12 +1447,14 @@ return {
 [1141.00] world: orb taken
 [1145.00] chat: [Mog Stocker] Traded your spent Mars Orb to Greyson.
 ---- vouchers.lua
--- per character: Silver Vouchers bought from Greyson this month
+-- per character: Silver Vouchers bought from Greyson this month, and stored with him
 return {
     ["Simtester"] = {
         ["at"] = 1765400022,
         ["bought"] = 5,
         ["month"] = "2025-12",
+        ["stored"] = 11,
+        ["stored_at"] = 1765400022,
     },
 }
 ---- toggles.lua
@@ -1463,16 +1470,67 @@ return {_spending_off = true, vouchers = true, voucher_buy = true, spent_orbs = 
 [  60.00] zone change: Sim nowhere
 [ 120.00] zone change: Lower Jeuno
 ---- vouchers.lua
--- per character: Silver Vouchers bought from Greyson this month
+-- per character: Silver Vouchers bought from Greyson this month, and stored with him
 return {
     ["Simtester"] = {
         ["at"] = 1765400031,
         ["bought"] = 5,
         ["month"] = "2025-12",
+        ["stored"] = 13,
+        ["stored_at"] = 1765400031,
     },
 }
 ---- toggles.lua
 return {_spending_off = true, voucher_buy = true}
+==== greyson_venus
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Requesting Venus Orb from Greyson. Hold still for a moment.
+[   1.00] out 0x01A Category=0 Param=0 Target=17781000 Target Index=264
+[   1.50] in  0x034 Menu ID=20084 NPC=17781000 Zone=245 params=4,5,0
+[   1.50] chat: [Mog Stocker] Not enough Silver Vouchers stored for a Venus Orb (have 4, need 10).
+[   1.50]     (the addon suppressed it)
+[   2.00] out 0x05B Automated Message=false Menu ID=20084 Option Index=0 Target=17781000 Target Index=264 Zone=245 _unknown1=0
+[  31.00] run false
+[  31.00] chat: [Mog Stocker] Handing 19 Silver Voucher(s) to Greyson. Hold still for a moment.
+[  31.00] out 0x036 Item Count 1=19 Item Index 1=1 Number of Items=1 Target=17781000 Target Index=264
+[  31.50] in  0x034 Menu ID=20085 NPC=17781000 Zone=245 params=23,5,0
+[  31.50]     (the addon suppressed it)
+[  32.00] out 0x05B Automated Message=false Menu ID=20085 Option Index=0 Target=17781000 Target Index=264 Zone=245 _unknown1=0
+[  32.75] chat: [Mog Stocker] Greyson now holds 23 Silver Vouchers for you.
+[  70.00] zone change: Sim nowhere
+[ 130.00] zone change: Lower Jeuno
+[ 131.00] run false
+[ 131.00] chat: [Mog Stocker] Requesting Venus Orb from Greyson. Hold still for a moment.
+[ 131.00] out 0x01A Category=0 Param=0 Target=17781000 Target Index=264
+[ 131.50] in  0x034 Menu ID=20084 NPC=17781000 Zone=245 params=23,5,0
+[ 131.50]     (the addon suppressed it)
+[ 132.00] out 0x05B Automated Message=false Menu ID=20084 Option Index=2 Target=17781000 Target Index=264 Zone=245 _unknown1=0
+[ 132.00] world: Venus Orb handed over
+[ 134.75] chat: [Mog Stocker] Got a Venus Orb for 10 stored vouchers.
+[ 170.00] zone change: Sim nowhere
+[ 230.00] zone change: Lower Jeuno
+[ 231.00] run false
+[ 231.00] out 0x036 Item Count 1=1 Item Index 1=1 Number of Items=1 Target=17781000 Target Index=264
+[ 231.00] world: orb taken
+[ 235.00] chat: [Mog Stocker] Traded your spent Venus Orb to Greyson.
+[ 235.00] run false
+[ 235.00] chat: [Mog Stocker] Requesting Venus Orb from Greyson. Hold still for a moment.
+[ 235.00] out 0x01A Category=0 Param=0 Target=17781000 Target Index=264
+[ 235.50] in  0x034 Menu ID=20084 NPC=17781000 Zone=245 params=13,5,0
+[ 235.50]     (the addon suppressed it)
+[ 236.00] out 0x05B Automated Message=false Menu ID=20084 Option Index=2 Target=17781000 Target Index=264 Zone=245 _unknown1=0
+[ 236.00] world: Venus Orb handed over
+[ 238.75] chat: [Mog Stocker] Got a Venus Orb for 10 stored vouchers.
+---- vouchers.lua
+-- per character: Silver Vouchers bought from Greyson this month, and stored with him
+return {
+    ["Simtester"] = {
+        ["stored"] = 3,
+        ["stored_at"] = 1765400238,
+    },
+}
+---- toggles.lua
+return {_spending_off = true, vouchers = true, spent_orbs = true, venus_orb = true}
 ==== greyson_sale_fails
 [   1.00] run false
 [   1.00] chat: [Mog Stocker] Buying a Silver Voucher from Greyson. Hold still for a moment.
@@ -1482,12 +1540,14 @@ return {_spending_off = true, voucher_buy = true}
 [   2.00] out 0x05B Automated Message=false Menu ID=20084 Option Index=3 Target=17781000 Target Index=264 Zone=245 _unknown1=0
 [   4.75] chat: [Mog Stocker] The purchase did not go as recorded (0 gil spent). Not trying again for now; please send a //ms record of it.
 ---- vouchers.lua
--- per character: Silver Vouchers bought from Greyson this month
+-- per character: Silver Vouchers bought from Greyson this month, and stored with him
 return {
     ["Simtester"] = {
         ["at"] = 1765400001,
         ["bought"] = 0,
         ["month"] = "2025-12",
+        ["stored"] = 0,
+        ["stored_at"] = 1765400001,
     },
 }
 ---- toggles.lua
@@ -1839,6 +1899,7 @@ return {
 [  32.00] chat: [Mog Stocker]   vouchers     off
 [  32.00] chat: [Mog Stocker]   spent_orbs   off
 [  32.00] chat: [Mog Stocker]   voucher_buy  off
+[  32.00] chat: [Mog Stocker]   venus_orb    off
 [  32.00] chat: [Mog Stocker]   primer1      off
 [  32.00] chat: [Mog Stocker]   primer2      off
 [  32.00] chat: [Mog Stocker]   foes         on
@@ -1863,6 +1924,7 @@ return {
 [  33.00] chat: [Mog Stocker]   vouchers     off
 [  33.00] chat: [Mog Stocker]   spent_orbs   off
 [  33.00] chat: [Mog Stocker]   voucher_buy  off
+[  33.00] chat: [Mog Stocker]   venus_orb    off
 [  33.00] chat: [Mog Stocker]   primer1      off
 [  33.00] chat: [Mog Stocker]   primer2      off
 [  33.00] chat: [Mog Stocker]   foes         on
@@ -1887,6 +1949,7 @@ return {
 [  34.00] chat: [Mog Stocker]   vouchers     off
 [  34.00] chat: [Mog Stocker]   spent_orbs   off
 [  34.00] chat: [Mog Stocker]   voucher_buy  off
+[  34.00] chat: [Mog Stocker]   venus_orb    off
 [  34.00] chat: [Mog Stocker]   primer1      off
 [  34.00] chat: [Mog Stocker]   primer2      off
 [  34.00] chat: [Mog Stocker]   foes         on
@@ -1956,6 +2019,7 @@ return {
 [  40.50] chat: [Mog Stocker]   [on ] orbs         stored seals, for the orbs you pick
 [  40.50] chat: [Mog Stocker]   [on ] sinister     5,000 bayld
 [  40.50] chat: [Mog Stocker]   [off] spent_orbs   your spent Mars or Venus Orb, for a random item
+[  40.50] chat: [Mog Stocker]   [off] venus_orb    10 stored Silver Vouchers each time
 [  40.50] chat: [Mog Stocker]   [off] voucher_buy  100,000 gil each, up to 5 a month
 [  40.50] chat: [Mog Stocker]   [off] vouchers     stores every Silver Voucher you carry with Greyson
 [  40.50] chat: [Mog Stocker]   [on ] wildskeeper  7,500 to 30,000 bayld per item, up to 6

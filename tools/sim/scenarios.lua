@@ -788,6 +788,8 @@ local function greyson(sim, w)
         elseif id == 0x05B then
             if f['Menu ID'] == 20084 and f['Option Index'] == 3 and w.bought < 5 and not w.no_sale then
                 w.bought, w.held, sim.world.gil = w.bought + 1, w.held + 1, sim.world.gil - 100000
+            elseif f['Menu ID'] == 20084 and f['Option Index'] == 2 and w.held >= 10 then
+                w.held = w.held - 10; sim.put_item('Venus Orb', 1); sim.note('world: Venus Orb handed over')
             end
             return
         else return end
@@ -830,6 +832,20 @@ add('greyson_edges', function(sim)
     sim.run(30)                                                   -- already five: closes the menu
     sim.zone_to('Sim nowhere'); sim.run(60); sim.zone_to('Lower Jeuno')
     sim.run(30)                                                   -- does not ask again
+end)
+add('greyson_venus', function(sim)
+    local w = {held = 4, bought = 5}
+    sim.files({['toggles.lua'] = 'return {_spending_off = true, vouchers = true, spent_orbs = true, venus_orb = true}'})
+    greyson(sim, w)
+    sim.start()
+    sim.run(30)                                                   -- 4 stored: too few
+    sim.put_item('Silver Voucher', 19)
+    sim.run(40)                                                   -- 23 stored, but just asked: waits for the next approach
+    sim.zone_to('Sim nowhere'); sim.run(60); sim.zone_to('Lower Jeuno')
+    sim.run(40)                                                   -- gets one, and does not offer it straight back
+    sim.zone_to('Sim nowhere'); w.spent = true; sim.run(60); sim.zone_to('Lower Jeuno')
+    sim.run(5); w.spent = false
+    sim.run(40)                                                   -- the spent one goes, a new one comes
 end)
 add('greyson_sale_fails', function(sim)
     sim.files({['toggles.lua'] = 'return {_spending_off = true, voucher_buy = true}'})

@@ -71,8 +71,8 @@ items appear in the recorded shop lists, with matching slot, price and category.
 | Moglophone "thought collected but was not" | Mitigated (quiet period, wait for key item list); confirm in play |
 | Auto-set RoE objectives for activities (Vagary, first-time Sortie rewards, Aman monthlies) | To do: reuse the Unity set/cancel mechanism plus an activity-to-objective table (ids learned by setting each by hand) |
 | Auto-spawning Unity NMs | Parked, separate project |
-| Greyson: vouchers and spent orbs | Built 2026-12-15 (0.4.0) from the player's recording; findings at the top of `jobs/greyson.lua`. Not run in the game yet |
-| Greyson: buying a new orb | Needs a recording (Mars 6 vouchers, Venus 10; the player usually buys Venus) |
+| Greyson: vouchers, spent orbs, Venus Orb | Built 2026-12-15 (0.4.1) from the player's recording; findings at the top of `jobs/greyson.lua`. Not run in the game yet |
+| Greyson: buying a Mars Orb | Needs a recording (6 vouchers; the Venus choice is recorded) |
 | Peculiar Foes objectives (RoE Quests 4) | Built 2026-12-15, to test in game: see section 4c |
 | Geas Fete: grisly trinkets, with Radialens and Tribulens toggles | To do (requested 2026-12-13). "Grisly trinket" is the wording in the descriptions of the pop key items (e.g. Palila's talon), not an item name: materials are traded to Affi, Dremi or Shiftrix for them, so it is a trade job like Delve. Not recorded: needs a `//ms record` log of one trade and of each lens purchase. Wiki leads for the two lenses are in section 4b, row 2 |
 | Abyssea trade pops | To do (requested 2026-12-13): trade pop items automatically. Needs a table of pop item, NM and `???` per zone, plus one recorded trade; the Delve trade job is the closest existing pattern |
