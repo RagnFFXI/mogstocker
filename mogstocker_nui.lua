@@ -121,8 +121,11 @@ local function header_rows()
         {model.tab == 'auto' and '[*Automation*]' or '[ Automation ]',
             function() model.tab = 'auto'; S.scroll = 0; S.dirty = true end},
         {'  '},
-        {model.tab == 'curio' and '[*Curio shop*]' or '[ Curio shop ]',
+        {model.tab == 'curio' and '[*Curio*]' or '[ Curio ]',
             function() model.tab = 'curio'; S.scroll = 0; S.dirty = true end},
+        {' '},
+        {model.tab == 'geas' and '[*Geas Fete*]' or '[ Geas Fete ]',
+            function() model.tab = 'geas'; S.scroll = 0; S.dirty = true end},
         {'  '},
         {'[Close]', function() M.hide() end},
     }, C.head)
@@ -140,7 +143,7 @@ local function build_header()
 end
 
 local function build_body()
-    local rows = (model.tab == 'curio') and R.curio(nil) or R.auto()
+    local rows = R[model.tab]()
     S.body = {rows = rows, laid = {}}
     for i, r in ipairs(rows) do S.body.laid[i] = lay_out(r) end
     local buf = {}

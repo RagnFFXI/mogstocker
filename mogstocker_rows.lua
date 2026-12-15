@@ -145,6 +145,56 @@ function M.new(api, st)
     end
 
     ------------------------------------------------------------------
+    -- Geas Fete tab: zones, their tiers, and a tick per monster with what its key item still needs
+    ------------------------------------------------------------------
+    local function all_none(parts, nms)
+        parts[#parts + 1] = {'[all]', function() api.geas_pick(nms, true) end}
+        parts[#parts + 1] = {' '}
+        parts[#parts + 1] = {'[none]', function() api.geas_pick(nms, false) end}
+        return parts
+    end
+    local function opener(key, default)
+        local open = st.expanded[key]
+        if open == nil then open = default end
+        return open, {open and '[-] ' or '[+] ', function() st.expanded[key] = not open end}
+    end
+
+    function R.geas()
+        local rows = {}
+        local zones, lens = api.geas_list()
+        rows[#rows + 1] = line({{'GEAS FETE: tick the monsters you farm  '}, {'[Refresh]', function() end}}, C.head)
+        rows[#rows + 1] = line({{'Lens: ' .. (lens or 'none held (needed to pop a monster)')}}, lens and C.on or C.warn)
+        rows[#rows + 1] = line({{'Shows what you have. Trading is not built yet.'}}, C.dim)
+        for i, z in ipairs(zones) do
+            local every = {}
+            for _, t in ipairs(z.tiers) do for _, nm in ipairs(t.nms) do every[#every + 1] = nm end end
+            local open, button = opener('geas' .. i, false)
+            rows[#rows + 1] = line(all_none({button, {z.zone, button[2]},
+                {('  %s (%s)  %d of %d  '):format(z.npc, z.at, z.picked, z.n)}}, every), C.head)
+            if open then
+                local show, shared_button = opener('geas_shared' .. i, false)
+                rows[#rows + 1] = line({{'  '}, shared_button, {'shared items: any one set gives any Tier I', shared_button[2]}}, C.dim)
+                if show then
+                    for _, s in ipairs(z.shared) do
+                        rows[#rows + 1] = line({{('        %d %-18s have %d'):format(s.need, s.name, s.have)}},
+                            s.have >= s.need and C.on or C.off)
+                    end
+                end
+                for _, t in ipairs(z.tiers) do
+                    rows[#rows + 1] = line(all_none({{('  %s  (%d of %d)  '):format(t.name, t.picked, #t.nms)}}, t.nms), C.head)
+                    for _, nm in ipairs(t.nms) do
+                        local f = function() api.geas_pick({nm}, not nm.picked) end
+                        rows[#rows + 1] = line({{'  '}, {check(nm.picked), f},
+                            {('%-24s %s'):format(nm.name, nm.text), f}},
+                            nm.state ~= 'missing' and C.on or nm.picked and C.warn or C.off)
+                    end
+                end
+            end
+        end
+        return rows
+    end
+
+    ------------------------------------------------------------------
     -- Curio shop tab
     ------------------------------------------------------------------
     local function set_stacks(name, n)

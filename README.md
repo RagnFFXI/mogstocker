@@ -441,6 +441,7 @@ A clickable window with two tabs. Everything in it edits the same lists and swit
 - **Move:** drag the title bar (the top row, away from the buttons). The position is saved.
 - **Scroll:** the mouse wheel, or the bar down the right edge: arrows step, the track pages, and the `#` thumb can be dragged.
 - **Resize:** drag the `[<=>]` grip in the bottom-right corner. It changes how many rows and characters the window shows (6 to 40 rows, 44 to 130 characters) and is saved too.
+- **Tabs:** Automation, Curio (the shop list) and Geas Fete (6.13).
 - `//ms ui` opens or closes it, and `//ms ui pos 300 200` sets the position by number.
 - Clicks on the window do not reach the game.
 - The window is optional: if it fails to load, the automation still runs, and `//ms ui` says why.
@@ -458,6 +459,7 @@ The window and the commands change the same switches and lists, and the window r
 | Phantom gems | `//ms gem add <name>`, `//ms gem remove <name>` |
 | Shami orbs | `//ms orb add <name>`, `//ms orb remove <name>` |
 | Unity NM `junction` / `zone` / `off`, and the cleanup tick | `//ms unm mode <mode>`, `//ms unm cleanup on\|all\|off` |
+| Geas Fete: a monster's tick, `[all]`, `[none]` | `//ms geas add <name, zone or all>`, `//ms geas remove …` |
 | Curio shop: item rows with `[-]` `[+]` | `//ms add <item> <stacks>`, `//ms remove <item>` |
 | The Curio shop's own switch (off by default) | `//ms toggle curio on` |
 
@@ -476,6 +478,23 @@ The window and the commands change the same switches and lists, and the window r
 - **To build the DLL** see `plugin/README.md`: install MSYS2's 32-bit MinGW, run `plugin\build.bat`, reload the addon.
 - `//ms ui status` says which window is in use and why; `//ms ui backend texts` forces the plain one.
 - The game-style window is sized in pixels (`ui_w`, `ui_h`); the plain one in rows and characters.
+
+### 6.13 Geas Fete
+
+84 monsters in Escha - Zi'Tah, Escha - Ru'Aun and Reisenjima are popped with a key item that Affi, Dremi or Shiftrix gives
+for traded items. Tick the ones you farm in the Geas Fete tab (one by one, a tier, or a whole zone) and it shows, for each:
+
+- **key item held**, **ready to trade** (the items are in your inventory), or what is still missing;
+- for Tier I, the zone's shared items: any one set gives any of its twelve monsters, and you choose which;
+- whether you hold a lens. Everyone in the party needs one to pop a monster.
+
+| Lens | Price | Lasts |
+|---|---|---|
+| Tribulens | from 1,000 silt, rising with each one you buy and falling again after 30 minutes | one pop |
+| Radialens | 10,000 silt | one hour of pops; lost when you leave the zone or log out |
+
+**Not built yet:** the trades themselves and buying a lens. The recipes come from BG Wiki and four other addons that were
+compared with each other (see `geas_data.lua`); none of them has been traded by this addon yet.
 
 ---
 
@@ -508,6 +527,8 @@ The window and the commands change the same switches and lists, and the window r
 | `//ms unm mode off\|junction\|zone` | When objectives are set |
 | `//ms unm cleanup on\|all\|off` | After you zone: cancel what it set · any Unity NM objective outside the zone · nothing |
 | `//ms foes` | Peculiar Foes still to do this version update: zone, map square, set or not |
+| `//ms geas` | Geas Fete: the monsters you picked, and what each key item still needs |
+| `//ms geas add / remove <name>` | Pick or drop monsters: part of a name, a zone, or `all` |
 | `//ms foes done / todo <number>` | Correct that list by hand (`all` works too) |
 | `//ms orb add / remove <name>` | Shami orb list |
 | `//ms orb list / known / seals / verify` | Show list and balances · all orbs · stored balances · name check |
@@ -573,6 +594,7 @@ Saved in `addons/mogstocker/data/settings.xml` (change a few with the commands a
  ├─ spending.lua         what each switch can cost; those start switched off
  ├─ LICENSE              BSD 3-Clause
  ├─ roe_data.lua         Records of Eminence objectives kept set (the Ambuscade primers)
+ ├─ geas_data.lua        the 84 Geas Fete monsters: key item and what is traded for it
  ├─ foes_data.lua        the 15 Peculiar Foes: objective id, zone, map square
  │
  ├─ stock.lua            YOUR Curio list        (created by //ms add)
@@ -585,6 +607,7 @@ Saved in `addons/mogstocker/data/settings.xml` (change a few with the commands a
  ├─ foes_done.lua        Peculiar Foes done this version update, per character (created automatically)
  ├─ foes.log             wins, refusals and the game's completion flags (to learn what the flags mean)
  ├─ vouchers.lua         Silver Vouchers bought this month and stored, per character (created automatically)
+ ├─ geas.lua             YOUR Geas Fete monsters (created by the window or //ms geas add)
  ├─ orbs.lua             YOUR Shami orb list    (created by //ms orb add)
  ├─ limbus.lua           weekly Limbus code clicks, per character (created automatically)
  ├─ toggles.lua          YOUR on/off switches   (created by the window)
@@ -660,7 +683,7 @@ The log holds the exact menu choices and packets, which get turned into replay s
 
 ## 13. Not done yet
 
-- **Shami:** only four of the 15 orb choices were recorded; the others follow the same order but are unconfirmed. **Geas Fete** is not started.
+- **Shami:** only four of the 15 orb choices were recorded; the others follow the same order but are unconfirmed. **Geas Fete** shows what you have and need (6.13), but does not trade or buy a lens yet: that needs a recording.
 - **Limbus `???` NPCs:** the NPC's reply to a click is not recorded; the addon only checks that the code item arrived.
 - **To do:** set Records of Eminence objectives automatically for activities, such as Vagary, first-time Sortie rewards and the Aman monthlies. It reuses what the Unity NM feature already does (set and cancel an objective, learn its id by setting it once by hand), plus a table of which objectives go with which activity and when to set them.
 - **Segments and bayld** are not read yet; a shortage means a harmless failed attempt. (Merit points for gems and the stored seals at Shami are read.)

@@ -1,7 +1,7 @@
 -- Mog Stocker. Copyright (c) 2026, RagnAsura. BSD 3-Clause License: see LICENSE.
 _addon.name     = 'mogstocker'
 _addon.author   = 'RagnAsura'
-_addon.version  = '0.4.2'
+_addon.version  = '0.5.0'
 _addon.commands = {'mogstocker', 'ms', 'restock', 'rs'}
 
 require('luau')
@@ -558,6 +558,10 @@ local primers = require('jobs.roe')({
     has_ki = has_ki, roe_data = roe_data, say = say, set_objective = set_objective, settings = settings,
     state = state, toggle_on = toggle_on})
 
+-- Geas Fete: the monsters picked and what each key item needs (jobs/geas.lua, geas_data.lua)
+local geas = require('jobs.geas')({geas_data = require('geas_data'), norm = norm, res = res, saved_path = saved_path,
+    store = store, tradable = tradable})
+
 -- Peculiar Foes: the zone's monthly objective, set on entering and cleared after leaving (jobs/foes.lua, foes_data.lua)
 local foes = require('jobs.foes')({
     char_name = char_name, foes_data = foes_data, norm = norm, saved_path = saved_path, say = say,
@@ -591,7 +595,7 @@ local ms = {
     char_name = char_name, delve_data = delve_data, delve_pairs = delve_pairs, delve_slots_ok = delve_slots_ok,
     delves = delves, describe_unms = describe_unms, expand_jobs = expand_jobs, find_item = find_item,
     find_npc = find_npc, fmt_wait = fmt_wait, gem_data = gem_data, gem_slot_of = gem_slot_of,
-    gem_slots = gem_slots, gem_slots_ok = gem_slots_ok, gems = gems, has_ki = has_ki,
+    gem_slots = gem_slots, gem_slots_ok = gem_slots_ok, gems = gems, geas = geas, has_ki = has_ki,
     held_count = held_count, in_list = in_list, item_id = item_id, job_label = job_label,
     job_needed = job_needed, ki_count = ki_count, ki_list = ki_list, last_try = last_try,
     limbus_rec = limbus_rec, nearby_junction = nearby_junction, norm = norm, npcs = npcs,
@@ -616,6 +620,7 @@ local command_groups = {
     require('commands.reset')(ms),
     require('commands.setup')(ms),
     require('commands.foes')(ms),
+    require('commands.geas')(ms),
     require('commands.timers_orbs')(ms),
     require('commands.switches')(ms),
     require('commands.diagnose')(ms),
@@ -630,7 +635,7 @@ windower.register_event('addon command', function(cmd, ...)
         if group(cmd, args) then handled = true; break end
     end
     if not handled then
-            say('//ms setup|on|off|resume|reset|now|status|why|check|ki <name>|record [off]|chatlog on|off|stock add|remove|list|gem add|remove|list|known|verify|delve add|remove|list|verify|orb add|remove|list|known|seals|verify|click on|off|toggle|ui|selftest|timer|unm here|find|check|foes')
+            say('//ms setup|on|off|resume|reset|now|status|why|check|ki <name>|record [off]|chatlog on|off|stock add|remove|list|gem add|remove|list|known|verify|delve add|remove|list|verify|orb add|remove|list|known|seals|verify|click on|off|toggle|ui|selftest|timer|unm here|find|check|foes|geas')
     end
     refresh_ui()
 end)
@@ -653,6 +658,7 @@ local ui_api = {
         gems = gems, save_gems = save_gems,
         delves = delves, save_delves = save_delves, delve_colors = delve_data.colors,
         foes_list = foes.list, foes_mark = foes.mark,
+        geas_list = geas.list, geas_pick = geas.pick,
         primer_label = function(i) return primers.label(roe_data[i]) end,
         orbs = orbs, save_orbs = save_orbs, orb_list = orb_data.orbs,
         gem_label = function(name)

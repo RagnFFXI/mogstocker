@@ -141,6 +141,7 @@ function sim.build_resources(root, opts)
     end
 end
 
+sim.add_item = add_item
 function sim.ki_id(name) return ki_by_name[name:lower()] end
 function sim.item_id(name) return item_by_name[name:lower()] end
 

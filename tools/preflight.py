@@ -236,6 +236,10 @@ def check_data():
     for i, what in ((0, 'objective id'), (2, 'zone')):
         if len({f[i] for f in foes}) != len(foes): fail(f'foes_data.lua: a {what} appears twice')
 
+    geas = read('geas_data.lua')
+    pops = re.findall(r'\{ki = (\d+), name = ', geas)
+    if len(pops) != 84 or len(set(pops)) != 84: fail(f'geas_data.lua: expected 84 different key items, found {len(set(pops))} in {len(pops)} rows')
+
     spend = set(re.findall(r"^    (\w+)\s*= \{cost = ", read('spending.lua'), re.M))
     switches = set(re.findall(r"toggle = '(\w+)'", read('npc_data.lua')))
     if not spend: fail('spending.lua: no entries')

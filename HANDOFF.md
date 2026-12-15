@@ -74,7 +74,7 @@ items appear in the recorded shop lists, with matching slot, price and category.
 | Greyson: vouchers, spent orbs, Venus Orb | Built 2026-12-15 (0.4.2) from the player's recording; findings at the top of `jobs/greyson.lua`. Seen working in the game (chat.log 13:46 to 13:49): fresh orb refused and kept, stops at five bought, spent orb traded. **Still to see:** the addon buying a voucher (next month), storing carried vouchers, getting a Venus Orb (needs 10 stored) |
 | Greyson: buying a Mars Orb | Needs a recording (6 vouchers; the Venus choice is recorded) |
 | Peculiar Foes objectives (RoE Quests 4) | Built 2026-12-15, to test in game: see section 4c |
-| Geas Fete: grisly trinkets, with Radialens and Tribulens toggles | To do (requested 2026-12-13). "Grisly trinket" is the wording in the descriptions of the pop key items (e.g. Palila's talon), not an item name: materials are traded to Affi, Dremi or Shiftrix for them, so it is a trade job like Delve. Not recorded: needs a `//ms record` log of one trade and of each lens purchase. Wiki leads for the two lenses are in section 4b, row 2 |
+| Geas Fete | Tab, picks and `//ms geas` built 2026-12-15 (0.5.0): looks only. **To do:** the trades and the lens switches. Needs `//ms record` of: a Tribulens (and Radialens) purchase; two shared Tier I trades picking different monsters, to learn how the list is numbered; one trade that gives its key item at once; ideally one per NPC. The player wants picked monsters traded automatically, and a switch per lens. Tier II in Zi'Tah shares items between three monsters, so that probably asks too. Leads: section 4b row 2 and `RESEARCH.md` (menu 9701, options 4 and 2308, unconfirmed) |
 | Abyssea trade pops | To do (requested 2026-12-13): trade pop items automatically. Needs a table of pop item, NM and `???` per zone, plus one recorded trade; the Delve trade job is the closest existing pattern |
 | nui DLL | Build (MSYS2 MinGW 32-bit, see `plugin/README.md`) and test; treat the third-party library as unaudited native code |
 | Refactor | Roadmap stages 1 to 5 are done |
@@ -134,7 +134,7 @@ Sets the objective (0x10C) on entering the zone and cancels it (0x10D) after lea
 - **First win in the game (2026-12-15, `foes.log`):** objective I set by the addon 13:07:45, all fifteen flags clear at
   13:08:39, flag I set at 13:10:06 and the win noticed at 13:10:08. So 0x112 also arrives on completion, not only on
   zone-in. Whether the flags clear with a version update is still to be seen.
-- **Open:** that the game really refuses one that is finished.
+- **The game refuses a finished one** (seen 2026-12-15 13:55, screenshot): "You are currently unable to undertake this objective."
 - **Reload in the middle of a zone** (2026-12-15): 0x111 and 0x112 are now read again with `last_incoming` at load. In the
   first in-game test (Wajaom Woodlands, 0.3.0, `//ms selftest` 251 checks, 0 problems) the addon had not set the
   objective; this gap is the likely reason but not a proven one.

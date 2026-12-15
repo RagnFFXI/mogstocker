@@ -1583,6 +1583,52 @@ return {
 }
 ---- toggles.lua
 return {_spending_off = true, voucher_buy = true}
+==== geas_list
+[   0.00] command: //ms geas
+[   0.00] chat: [Mog Stocker] No Geas Fete monsters picked. //ms geas add <name, zone or all>, or the Geas Fete tab of //ms ui.
+[   0.00] chat: [Mog Stocker] Lens: none held (needed to pop a monster). Trading is not built yet: it needs a recording.
+[   0.00] command: //ms geas add pazuzu
+[   0.00] chat: [Mog Stocker] Picked Pazuzu.
+[   0.00] command: //ms geas add fleetstalker
+[   0.00] chat: [Mog Stocker] Picked Fleetstalker.
+[   0.00] command: //ms geas add wepwawet
+[   0.00] chat: [Mog Stocker] Picked Wepwawet.
+[   0.00] command: //ms geas
+[   0.00] chat: [Mog Stocker] Escha - Zi'Tah (Affi, F-10): 3 picked, 1 ready to trade, 0 key items held
+[   0.00] chat: [Mog Stocker]   Wepwawet: needs a shared item
+[   0.00] chat: [Mog Stocker]   Fleetstalker: ready to trade
+[   0.00] chat: [Mog Stocker]   Pazuzu: needs 1 Duskcrawler
+[   0.00] chat: [Mog Stocker] Lens: none held (needed to pop a monster). Trading is not built yet: it needs a recording.
+[   0.00] command: //ms geas
+[   0.00] chat: [Mog Stocker] Escha - Zi'Tah (Affi, F-10): 3 picked, 2 ready to trade, 1 key items held
+[   0.00] chat: [Mog Stocker]   Wepwawet: ready: 2 Darksteel Ingot
+[   0.00] chat: [Mog Stocker]   Fleetstalker: key item held
+[   0.00] chat: [Mog Stocker]   Pazuzu: ready to trade
+[   0.00] chat: [Mog Stocker] Lens: Radialens. Trading is not built yet: it needs a recording.
+[   0.00] command: //ms geas add nobody
+[   0.00] chat: [Mog Stocker] No Geas Fete monster matches "nobody".
+[   0.00] command: //ms geas add
+[   0.00] chat: [Mog Stocker] //ms geas add|remove <part of a name, a zone, or all>
+[   0.00] command: //ms geas add reisenjima
+[   0.00] chat: [Mog Stocker] Picked 28 monsters.
+[   0.00] command: //ms geas remove all
+[   0.00] chat: [Mog Stocker] Dropped 84 monsters.
+[   0.00] command: //ms geas
+[   0.00] chat: [Mog Stocker] No Geas Fete monsters picked. //ms geas add <name, zone or all>, or the Geas Fete tab of //ms ui.
+[   0.00] chat: [Mog Stocker] Lens: Radialens. Trading is not built yet: it needs a recording.
+---- geas.lua
+-- Geas Fete monsters picked: [key item id] = true
+return {
+}
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== foes_done_list
 [   0.00] in  0x111 RoE Quest ID 1=4001
 [   0.00] in  0x112 flags for 3789 3799
@@ -1717,7 +1763,7 @@ return {
 ==== commands_all
 [   0.00] in  0x111 RoE Quest ID 1=817 RoE Quest ID 2=4001
 [   2.00] command: //ms bogus
-[   2.00] chat: [Mog Stocker] //ms setup|on|off|resume|reset|now|status|why|check|ki <name>|record [off]|chatlog on|off|stock add|remove|list|gem add|remove|list|known|verify|delve add|remove|list|verify|orb add|remove|list|known|seals|verify|click on|off|toggle|ui|selftest|timer|unm here|find|check|foes
+[   2.00] chat: [Mog Stocker] //ms setup|on|off|resume|reset|now|status|why|check|ki <name>|record [off]|chatlog on|off|stock add|remove|list|gem add|remove|list|known|verify|delve add|remove|list|verify|orb add|remove|list|known|seals|verify|click on|off|toggle|ui|selftest|timer|unm here|find|check|foes|geas
 [   2.50] command: //ms off
 [   2.50] settings saved
 [   2.50] chat: [Mog Stocker] Auto-restock off

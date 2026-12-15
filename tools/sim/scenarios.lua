@@ -871,6 +871,25 @@ add('greyson_sale_fails', function(sim)
     sim.run(100)                                                  -- says so once and stops
 end)
 
+add('geas_list', function(sim)
+    for id, name in pairs({[9078] = 'Ashweed', [9077] = 'Duskcrawler', [654] = 'Darksteel Ingot', [4061] = 'Riftborn Boulder'}) do
+        sim.add_item(id, name, 12)
+    end
+    sim.world.zone = 'Sim nowhere'
+    sim.put_item('Ashweed', 1); sim.put_item('Darksteel Ingot', 1); sim.put_item('Riftborn Boulder', 7)
+    sim.start()
+    sim.command('geas')
+    sim.command('geas add pazuzu')
+    sim.command('geas add fleetstalker')
+    sim.command('geas add wepwawet')
+    sim.command('geas')                                           -- one lacks a Duskcrawler, one ready, one lacks a shared item
+    sim.put_item('Duskcrawler', 1); sim.put_item('Darksteel Ingot', 1)
+    table.insert(sim.world.kis, 2917); table.insert(sim.world.kis, 3031)
+    sim.command('geas')                                           -- two ready, one key item held, Radialens
+    sim.command('geas add nobody'); sim.command('geas add'); sim.command('geas add reisenjima')
+    sim.command('geas remove all'); sim.command('geas')
+end)
+
 -- the list of what is done: each way an entry gets on it and off it again
 local function foes_server(sim)
     local s = {active = {4001}, refuse = {}}

@@ -98,7 +98,7 @@ local function build()
     end
     if state.dirty or state.body == nil then
         -- the Curio tab lists the whole category and scrolls (wheel or the bar), like the other tab
-        state.body = (model.tab == 'curio') and R.curio(nil) or R.auto()
+        state.body = R[model.tab]()
         state.built_rows, state.dirty = nbody, false
     end
 end
@@ -106,13 +106,16 @@ end
 local function header_rows()
     local rows = {}
     rows[1] = rows_mod.line({
-        {'MOG STOCKER   '},
+        {'MOG STOCKER  '},
         {model.tab == 'auto' and '[*Automation*]' or '[ Automation ]',
             function() model.tab = 'auto'; state.scroll = 0; state.dirty = true end},
         {' '},
-        {model.tab == 'curio' and '[*Curio shop*]' or '[ Curio shop ]',
+        {model.tab == 'curio' and '[*Curio*]' or '[ Curio ]',
             function() model.tab = 'curio'; state.scroll = 0; state.dirty = true end},
-        {'   '},
+        {' '},
+        {model.tab == 'geas' and '[*Geas Fete*]' or '[ Geas Fete ]',
+            function() model.tab = 'geas'; state.scroll = 0; state.dirty = true end},
+        {'  '},
         {'[Close]', function() ui.hide() end},
     }, C.head)
     return rows
