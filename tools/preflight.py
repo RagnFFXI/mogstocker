@@ -253,7 +253,8 @@ def check_data():
     npc = read('npc_data.lua')
     rows_src = read('mogstocker_rows.lua')
     ui_toggles = set(re.findall(r"toggle_row\('(\w+)'", rows_src)) | set(re.findall(r"list_rows\(rows, '(\w+)'", rows_src))
-    ui_toggles |= {'curio', 'limbus'}                             # these two have their own rows
+    ui_toggles |= {'curio', 'limbus'}                             # these have their own rows
+    if "api.toggle_set('foes'" in rows_src: ui_toggles.add('foes')
     npc_toggles = set(re.findall(r"toggle = '(\w+)'", npc)) | set(re.findall(r"toggle = '(\w+)'", read('roe_data.lua'))) | {'foes'}
     for t in sorted(npc_toggles - ui_toggles): warn(f"npc_data.lua: switch '{t}' has no row in the window")
     for t in sorted(ui_toggles - npc_toggles): warn(f"window: row '{t}' is not used by any job in npc_data.lua")
