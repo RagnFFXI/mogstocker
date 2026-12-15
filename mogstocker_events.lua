@@ -10,7 +10,7 @@ return function(ms)
     local send_choice, send_poke, shop_buy, shop_choose = ms.send_choice, ms.send_poke, ms.shop_buy, ms.shop_choose
     local state, tick, timer_reminders, timer_reported = ms.state, ms.tick, ms.timer_reminders, ms.timer_reported
     local u32, unm, unm_tick, zone_name = ms.u32, ms.unm, ms.unm_tick, ms.zone_name
-    local foes, roe_tick = ms.foes, ms.roe_tick
+    local foes, res, roe_tick = ms.foes, ms.res, ms.roe_tick
 
     -- once a second: start a visit if one is needed, click a Limbus "???", keep Unity NM objectives, remind of timers
     local parts = {{'NPC visits', tick}, {'the Limbus click', click_tick}, {'Unity NMs', unm_tick},
@@ -42,6 +42,29 @@ return function(ms)
         end
         f:write(('%s %s 0x%03X zone=%s %s\n    %s\n'):format(
             os.date('%H:%M:%S'), dir, id, tostring(zone_name()), table.concat(parts, ' '), data:hex()))
+        f:close()
+    end
+
+    -- While recording: the orbs and vouchers in the bags with their extra data, written when anything about them changes.
+    -- A spent orb has the same item id as a fresh one as far as is known, so the difference has to show here.
+    local last_bag
+    local function log_bag()
+        local lines = {}
+        local bag = windower.ffxi.get_items(0) or {}
+        for slot = 1, 80 do
+            local it = bag[slot]
+            local r = type(it) == 'table' and it.id and it.id ~= 0 and res.items[it.id]
+            if r and (r.en:find('Orb', 1, true) or r.en:find('Voucher', 1, true)) then
+                lines[#lines + 1] = ('    slot=%d id=%d %s count=%s status=%s extdata=%s'):format(slot, it.id, r.en,
+                    tostring(it.count), tostring(it.status), it.extdata and it.extdata:hex() or '')
+            end
+        end
+        local text = table.concat(lines, '\n')
+        if text == last_bag then return end
+        last_bag = text
+        local f = io.open(windower.addon_path .. 'record.log', 'a')
+        if not f then return end
+        f:write(('%s bag zone=%s\n%s\n'):format(os.date('%H:%M:%S'), tostring(zone_name()), text == '' and '    none' or text))
         f:close()
     end
 
@@ -167,6 +190,7 @@ return function(ms)
         if not state.recording or injected then return end
         -- log everything but the constant position updates, so we can spot a shop-close packet
         if id ~= 0x015 then log('outgoing', id, data) end
+        log_bag()
     end)
 
     return {}

@@ -963,6 +963,8 @@ return {
 ---- record.log
 20:53:25 outgoing 0x01A zone=Ra'Kaznar Inner Court Category=0 Target=17900001 Target Index=101
     706C617965722D31
+20:53:25 bag zone=Ra'Kaznar Inner Court
+    none
 20:53:25 incoming 0x034 zone=Ra'Kaznar Inner Court Menu ID=500 NPC=17900001 Zone=77
     02000000000000000000000000000000030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 20:53:25 outgoing 0x05B zone=Ra'Kaznar Inner Court Menu ID=500 Option Index=2
