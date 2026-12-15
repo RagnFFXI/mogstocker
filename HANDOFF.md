@@ -130,6 +130,8 @@ Sets the objective (0x10C) on entering the zone and cancels it (0x10D) after lea
 
 Fighting and examining the footprints stay with the player.
 
+Notes from other addons' source code (lens options, Geas Fete recipes, Abyssea spots, practices worth adopting) are in `RESEARCH.md`.
+
 ## 5. Working with the player
 - Prefers visual, scannable explanations: tables, diagrams, short sections. Say plainly what was and was not tested.
 - Direct analysis, no diplomatic filtering.

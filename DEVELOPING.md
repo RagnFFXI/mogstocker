@@ -22,6 +22,7 @@ run before and after a change.
 | `tools/preflight.py` | Static checks, run before every change is used; with LuaJIT it also compiles every file, runs `tools/store_test.lua` and the game stand-in. Fails if `.gitignore` matches a Lua file (saved-data patterns start with `/` for that reason) |
 | `tools/replay.py` (+ `replay_tables.lua`, `replay_expected.txt`) | Roadmap stage 5: checks the data tables against the player's own recordings in `recordings/` (kept local, never committed). Run by the preflight when that folder has logs | A new recording, or a table changed on purpose (`--update-replay`) |
 | `tools/sim/` | A stand-in for Windower and the game: runs the real addon through scripted NPC visits and compares every packet and chat line with `expected.txt` | A new kind of job or NPC wants a scenario; a deliberate behaviour change (`--update-sim`) | A new kind of mistake needs catching |
+| `RESEARCH.md` | What other addons' source code shows: leads and practices, not confirmed data | Another addon is read |
 | `README.md` | The user guide, also published as a page | Any visible change |
 
 ## 2. How one pass through the code goes
