@@ -119,6 +119,7 @@ function M.new(api, st)
         local cf = function() api.settings.unm_cleanup = not cleanup; api.settings:save() end
         rows[#rows + 1] = line({{'      '}, {check(cleanup), cf}, {'cancel those objectives again after you zone', cf}},
             cleanup and C.on or C.off)
+        rows[#rows + 1] = toggle_row('foes', 'Peculiar Foes: set the monthly objective in its 15 zones')
         return rows
     end
 

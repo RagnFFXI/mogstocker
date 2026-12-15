@@ -10,7 +10,7 @@ return function(ms)
     local send_choice, send_poke, shop_buy, shop_choose = ms.send_choice, ms.send_poke, ms.shop_buy, ms.shop_choose
     local state, tick, timer_reminders, timer_reported = ms.state, ms.tick, ms.timer_reminders, ms.timer_reported
     local u32, unm, unm_tick, zone_name = ms.u32, ms.unm, ms.unm_tick, ms.zone_name
-    local roe_tick = ms.roe_tick
+    local foes_tick, roe_tick = ms.foes_tick, ms.roe_tick
 
     -- once a second: start a visit if one is needed, click a Limbus "???", keep Unity NM objectives, remind of timers
     local last = 0
@@ -22,6 +22,7 @@ return function(ms)
         click_tick()
         unm_tick()
         roe_tick()
+        foes_tick()
         timer_reminders()
     end)
 
@@ -51,10 +52,10 @@ return function(ms)
             state.roe_active, state.roe_count, state.roe_known = set, n, true
         end
         if id == 0x055 then coroutine.schedule(observe_timer_kis, 1) end
-        -- 0x055 key items, 0x113/0x118 currencies, 0x110/0x111 Records of Eminence, and the NPC event
+        -- 0x055 key items, 0x113/0x118 currencies, 0x110/0x111/0x112 Records of Eminence, and the NPC event
         -- packets (0x032, 0x033, 0x036, 0x052, 0x05C) so whatever an NPC does in reply is captured
         if state.recording and (id == 0x034 or id == 0x03C or id == 0x055 or id == 0x110 or id == 0x111
-                          or id == 0x113 or id == 0x118
+                          or id == 0x112 or id == 0x113 or id == 0x118
                           or id == 0x032 or id == 0x033 or id == 0x036 or id == 0x052 or id == 0x05C) then
             log('incoming', id, data)
         end

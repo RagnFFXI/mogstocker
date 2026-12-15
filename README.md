@@ -29,6 +29,7 @@ Walk up to an NPC and the addon quietly does the shopping for you: Curio Moogle 
 | Seals and orbs | Shami, Port Jeuno | Deposits your seals and crests; buys the orbs **you pick** | ✅ tested |
 | Limbus `???` | Apollyon and Temenos | Clicks the `???` once a week for the Apollyon / Temenos Code | 🧪 built, untested |
 | Unity NM objectives | Records of Eminence (no NPC) | Objectives for the Unity NMs in your zone (all 56 ids built in) | ✅ tested |
+| Peculiar Foes | Records of Eminence (no NPC) | The monthly objective of whichever of its 15 zones you enter (all ids built in) | 🧪 built, untested |
 
 ✅ working · ⚠️ assumed to match a tested one · 🧪 built but untested · ⛔ needs a recording
 
@@ -321,7 +322,29 @@ Eminence objective: defeat experience-yielding **Mamool Ja** (Vol. 1, objective 
  //ms toggle primer2 on       keep the Vol. 2 objective (birds) set
 ```
 
-### 6.11 The window (`//ms ui`)
+### 6.11 Peculiar Foes (Records of Eminence)
+
+Fifteen NMs, one per zone, under *Other > RoE Quests 4*. The objective has to be set before the footprints will spawn
+the NM, and each win gives a Silver A.M.A.N. Voucher. Each can be done **once per version update**.
+
+```
+ you enter one of the 15 zones ──► the objective is set ──► you examine the footprints and win
+                                          │
+                                          └─ you leave without winning ──► the objective is cleared
+```
+
+- On from the start. It sets the objective only; spawning and fighting the NM is up to you.
+- **Already done since the last update?** The game should refuse the objective. The addon asks twice, says so once, and
+  stays quiet until you next enter the zone.
+- It only clears objectives it set itself, not ones you set by hand (remembered in `foes_active.lua`).
+- The objective takes one of your 30 Records of Eminence slots; with all 30 in use it waits and says so.
+
+```
+ //ms foes                    all 15 with zone and map square, and which are set now
+ //ms toggle foes off         leave these objectives alone
+```
+
+### 6.12 The window (`//ms ui`)
 
 A clickable window with two tabs. Everything in it edits the same lists and switches the commands do, so you can mix both.
 
@@ -344,6 +367,7 @@ A clickable window with two tabs. Everything in it edits the same lists and swit
 - One row per automatic job: click it to switch it on or off. **Everything starts on except the Curio shop, the two Nyzul Isle rows** (only one of which can be on at a time) **and the two Ambuscade primer rows.**
 - **Delve, phantom gems and Shami orbs** have a master switch and a list you open with `[+] choose`. Delve starts with all six colors chosen; the gem and orb lists start empty, because they spend merit points and seals.
 - **Unity NM objectives:** choose `junction`, `zone` or `off`, and whether to cancel them after you zone.
+- **Peculiar Foes:** one row, on by default.
 
 **Curio shop tab**
 - The master switch at the top is **off by default**: turn it on when you want shopping.
@@ -377,7 +401,7 @@ The window and the commands change the same switches and lists, and the window r
 |---|---|
 | Top row: automation on / off | `//ms on`, `//ms off` |
 | `[Resume]` (shown when paused) | `//ms resume` |
-| A key item row (Moglophone, canteen, Sinister Reign, Wildskeeper, Assault, Nyzul Isle, Neo Nyzul Isle, Ambuscade primers, Shami deposit, Limbus, Curio shop) | `//ms toggle <name> on\|off`, with `//ms toggle` listing the names |
+| A key item row (Moglophone, canteen, Sinister Reign, Wildskeeper, Assault, Nyzul Isle, Neo Nyzul Isle, Ambuscade primers, Peculiar Foes, Shami deposit, Limbus, Curio shop) | `//ms toggle <name> on\|off`, with `//ms toggle` listing the names |
 | Delve colors | `//ms delve add <color>`, `//ms delve remove <color>` |
 | Phantom gems | `//ms gem add <name>`, `//ms gem remove <name>` |
 | Shami orbs | `//ms orb add <name>`, `//ms orb remove <name>` |
@@ -429,6 +453,7 @@ The window and the commands change the same switches and lists, and the window r
 | `//ms unm learn <name>` | Override an NM's objective id by setting it by hand once |
 | `//ms unm mode off\|junction\|zone` | When objectives are set |
 | `//ms unm cleanup on\|all\|off` | After you zone: cancel what it set · any Unity NM objective outside the zone · nothing |
+| `//ms foes` | The 15 Peculiar Foes: zone, map square, set or not |
 | `//ms orb add / remove <name>` | Shami orb list |
 | `//ms orb list / known / seals / verify` | Show list and balances · all orbs · stored balances · name check |
 | `//ms click on\|off` | Turn the Limbus `???` clicking on or off (the window's Limbus row; no argument: show what it clicks) |
@@ -469,7 +494,7 @@ Saved in `addons/mogstocker/data/settings.xml` (change a few with the commands a
 ```
  addons/mogstocker/
  ├─ mogstocker.lua       the addon
- ├─ commands/            the //ms commands, in six files (the addon needs this folder)
+ ├─ commands/            the //ms commands, in seven files (the addon needs this folder)
  ├─ npc_data.lua         which NPCs, zones, and menu steps
  ├─ DEVELOPING.md        notes for changing the code (limits, checks, how to add things)
  ├─ tools/preflight.py   static checks to run before a change is used
@@ -478,7 +503,7 @@ Saved in `addons/mogstocker/data/settings.xml` (change a few with the commands a
  ├─ tools/replay.py      checks the data tables against your own recordings in recordings/ (run by the preflight)
  ├─ mogstocker_unm.lua   Unity NM objectives
  ├─ mogstocker_events.lua the game events: the once-a-second tick, packets, record mode
- ├─ jobs/                the NPC visits and each kind of job, in six files (the addon needs this folder)
+ ├─ jobs/                the NPC visits and each kind of job, in eight files (the addon needs this folder)
  ├─ mogstocker_store.lua reads and writes the YOUR files below
  ├─ mogstocker_rows.lua  what the window shows (shared by both looks)
  ├─ mogstocker_ui.lua    the plain window (Windower text objects)
@@ -491,6 +516,7 @@ Saved in `addons/mogstocker/data/settings.xml` (change a few with the commands a
  ├─ orb_data.lua         Shami's orbs, costs and menu layout
  ├─ unm_data.lua         the 56 Unity NMs, with their objective ids
  ├─ roe_data.lua         Records of Eminence objectives kept set (the Ambuscade primers)
+ ├─ foes_data.lua        the 15 Peculiar Foes: objective id, zone, map square
  │
  ├─ stock.lua            YOUR Curio list        (created by //ms add)
  ├─ gems.lua             YOUR gem list          (created by //ms gem add)
@@ -498,6 +524,7 @@ Saved in `addons/mogstocker/data/settings.xml` (change a few with the commands a
  ├─ unm_ids.lua          YOUR objective-id overrides (optional; created by //ms unm learn)
  ├─ timers.lua           YOUR cooldown history  (created automatically)
  ├─ unm_active.lua       objectives the addon set, per character (created automatically)
+ ├─ foes_active.lua      Peculiar Foes objectives the addon set, per character (created automatically)
  ├─ orbs.lua             YOUR Shami orb list    (created by //ms orb add)
  ├─ limbus.lua           weekly Limbus code clicks, per character (created automatically)
  ├─ toggles.lua          YOUR on/off switches   (created by the window)

@@ -25,6 +25,7 @@ shows how NPCs really reply, so every change still ends with the player testing 
 | **New, tested in game** | `//ms chatlog on`: the addon's chat lines and the `//ms` commands typed, copied to `chat.log` with a timestamp (Windower's own error lines are not included). Worked on 2026-12-11 |
 | **Built 2026-12-11 (`8665166`), stand-in only, not yet run in game** | Copied to the game folder 20:51 on 2026-12-11, but the addon was not reloaded, so that evening's in-game results (rows above) were on the earlier code. (1) A visit's follow-up (did the key item arrive, Shami's balances) now runs before the visit counts as finished, so the next visit cannot start halfway through it: this fixed the Shami deposit follow-up that undid the next orb visit; the 15 s "Timed out waiting" applies only until the menu arrives. (2) Unity NM objectives: after a zone change or login, nothing is set until the old zone's cleanup has run (29 of 30 slots no longer bounce). (3) Every key item visit says "Got X" or "X did not arrive" (`ki`, `ki_set`, `trade`). (4) No visit or Limbus click starts while `get_info().menu_open` or `chat_open` is true (fields from the ffxi skill's Windower reference; the Trust addon reads `menu_open` the same way) |
 | **Built from game resources, not yet tested** | Ambuscade primers (2026-12-11): `roe_data.lua` + `jobs/roe.lua` keep Records of Eminence objective 3998 (Vol. 1, Mamool Ja) / 3999 (Vol. 2, birds) set while key item 3052 / 3053 is not held; ids and rewards from Windower's `res/roe_objectives.lua` and `key_items.lua`. Switches `primer1` / `primer2`, off by default. Uses the same 0x10C packet as the Unity NM objectives, which were seen working in game on 2026-12-11 (player). Stand-in scenario `ambuscade_primers` |
+| **Built from game resources, not yet tested** | Peculiar Foes (2026-12-15), section 4c. Stand-in scenario `peculiar_foes` |
 | **Built from a recording, not yet tested** | Weekly Limbus `???` click, cooldown timers and reminders, per-approach re-check, merit check for gems, the window (both drawings) |
 | **Written, never built or run** | The nui window: `mogstocker_nui.lua` and `plugin/` (needs a 32-bit DLL built with MinGW) |
 | **Assumed, not seen** | Curio Moogle at Port San d'Oria; gem NPC Raving Opossum behaves like the tested ones (Trisvain confirmed in game 2026-12-11: phantom gem of rage arrived) |
@@ -69,7 +70,7 @@ items appear in the recorded shop lists, with matching slot, price and category.
 | Auto-set RoE objectives for activities (Vagary, first-time Sortie rewards, Aman monthlies) | To do: reuse the Unity set/cancel mechanism plus an activity-to-objective table (ids learned by setting each by hand) |
 | Auto-spawning Unity NMs | Parked, separate project |
 | Greyson (first noted as Grayson): silver vouchers | To do (requested 2026-12-13). Lower Jeuno (G-11); Silver Voucher is item 9277; BG Wiki: 100,000 gil each, at most 5 a month, and he stores vouchers. Not recorded: needs a `//ms record` log of his menu. Ask the player: buy, store, or both |
-| Peculiar Foes objectives (RoE Quests 4) | To do (requested 2026-12-15): set the zone's objective as the Unity NMs do. Ids, zones and plan in section 4c |
+| Peculiar Foes objectives (RoE Quests 4) | Built 2026-12-15, to test in game: see section 4c |
 | Geas Fete: grisly trinkets, with Radialens and Tribulens toggles | To do (requested 2026-12-13). "Grisly trinket" is the wording in the descriptions of the pop key items (e.g. Palila's talon), not an item name: materials are traded to Affi, Dremi or Shiftrix for them, so it is a trade job like Delve. Not recorded: needs a `//ms record` log of one trade and of each lens purchase. Wiki leads for the two lenses are in section 4b, row 2 |
 | Abyssea trade pops | To do (requested 2026-12-13): trade pop items automatically. Needs a table of pop item, NM and `???` per zone, plus one recorded trade; the Delve trade job is the closest existing pattern |
 | nui DLL | Build (MSYS2 MinGW 32-bit, see `plugin/README.md`) and test; treat the third-party library as unaudited native code |
@@ -93,7 +94,7 @@ check the result):
 | 7 | Vagary: prototype sigil pearl | Trade Befouled Water to the Odyssean Passage (Leafallia H-8); leader only | Trade job like Delve |
 | - | Not recommended | Mog Garden daily harvests (many object clicks inside the garden: looks like a bot), the login campaign (monthly, one-off choices) | |
 
-## 4c. Peculiar Foes (RoE Quests 4): research 2026-12-15, nothing built
+## 4c. Peculiar Foes (RoE Quests 4): built 2026-12-15, not yet run in game
 
 Fifteen monthly objectives, one per zone. Ids, zones, positions and reward from Windower's own resources
 (`res/roe_objectives.lua`, category 172 in `roe_categories.lua`). Each gives a Silver A.M.A.N. Voucher once a month.
@@ -117,14 +118,15 @@ FFXIclopedia: the objective must be active to spawn the NM (examine the peculiar
 | 3802 | XIV | Newton Movalpolos | L-9 |
 | 3803 | XV | Xarcabard | D-8 |
 
-Plan: reuse the Unity NM code (set with 0x10C in the zone, cancel with 0x10D after leaving). Three differences:
+Built the same day: `foes_data.lua`, `jobs/foes.lua`, `commands/foes.lua` (switch `foes`, on by default; `//ms foes`).
+Sets the objective (0x10C) on entering the zone and cancels it (0x10D) after leaving, only if the addon set it.
 
-- **No Ethereal Junction to trigger on.** Set on entering the zone, or near the footprints. Their in-game NPC name is
-  not recorded, so a range trigger needs a `//ms record` or a target check there first.
-- **Monthly, not repeatable.** Skip the ones already done this month: incoming packet 0x112 carries the completion
-  flags (one bit per objective id, 1024 per packet, `Order` 0 to 3); the `roe` addon reads it. Mog Stocker does not yet.
-  Unconfirmed: that a monthly objective's flag clears at the monthly reset.
-- **Cleanup must only cancel what the addon set**, as with Unity NMs (`unm_active.lua`).
+- **Once per version update, not per calendar month** (player; BG Wiki's monthly content guide says the same).
+- **Which are done this cycle is not known from a packet.** 0x112 (sent on zone-in, one bit per objective id) is read as
+  "ever completed" by the player's `chronicle` addon, so it is not trusted here. Instead the game decides: two tries per
+  visit, then one line. Open: that the game really refuses a finished one. `//ms record` now logs 0x112, so a recording
+  made zoning in before and after a win, and after the next update, would settle what its bits mean.
+- **Disappearing objectives are left alone** until the next visit (won, or cancelled by the player).
 
 Fighting and examining the footprints stay with the player.
 

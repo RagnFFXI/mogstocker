@@ -13,6 +13,7 @@ local gem_data = require('gem_data')
 local delve_data = require('delve_data')
 local unm_data = require('unm_data')
 local orb_data = require('orb_data')
+local foes_data = require('foes_data')       -- the fifteen Peculiar Foes objectives, one per zone
 local roe_data = require('roe_data')         -- Records of Eminence objectives kept set (Ambuscade primers)
 local ui_ok, ui = pcall(require, 'mogstocker_ui')        -- the clickable window, plain (texts library); optional
 local nui_ok, nui_ui = pcall(require, 'mogstocker_nui')  -- the same window in the game's own style; needs libs/_mogstocker.dll
@@ -518,6 +519,12 @@ local roe_tick = require('jobs.roe')({
     has_ki = has_ki, roe_data = roe_data, say = say, set_objective = set_objective, settings = settings,
     state = state, toggle_on = toggle_on}).tick
 
+-- Peculiar Foes: the zone's monthly objective, set on entering and cleared after leaving (jobs/foes.lua, foes_data.lua)
+local foes = require('jobs.foes')({
+    char_name = char_name, foes_data = foes_data, norm = norm, saved_path = saved_path, say = say,
+    set_objective = set_objective, settings = settings, state = state, store = store, toggle_on = toggle_on,
+    zone_name = zone_name})
+
 ----------------------------------------------------------------------
 -- the game events (mogstocker_events.lua): the tick, the packets, record mode. Loaded last: it calls all of the above.
 ----------------------------------------------------------------------
@@ -526,7 +533,7 @@ require('mogstocker_events')({
     observe_timer_kis = observe_timer_kis, run_steps = run_steps, say = say, send_choice = send_choice,
     send_poke = send_poke, shop_buy = shop_buy, shop_choose = shop_choose, state = state, tick = tick,
     timer_reminders = timer_reminders, timer_reported = timer_reported, u32 = u32, unm = unm, unm_tick = unm.tick,
-    roe_tick = roe_tick, zone_name = zone_name})
+    roe_tick = roe_tick, foes_tick = foes.tick, zone_name = zone_name})
 
 ----------------------------------------------------------------------
 -- commands
@@ -554,7 +561,7 @@ local ms = {
     stock = stock, timer_defs = timer_defs, timer_rec = timer_rec, timer_reported = timer_reported,
     timer_state = timer_state, toggle_on = toggle_on, toggles = toggles, set_toggle = set_toggle, ui = ui,
     ui_ok = ui_ok, unm_data = unm_data, unm_id_of = unm_id_of, unms_in = unms_in,
-    roe_data = roe_data,
+    roe_data = roe_data, foes_data = foes_data, foe_in = foes.foe_in, foe_label = foes.label,
     zone_name = zone_name,
 }
 
@@ -564,6 +571,7 @@ local command_groups = {
     require('commands.basic')(ms),
     require('commands.gems_delve')(ms),
     require('commands.unity')(ms),
+    require('commands.foes')(ms),
     require('commands.timers_orbs')(ms),
     require('commands.switches')(ms),
     require('commands.diagnose')(ms),
@@ -578,7 +586,7 @@ windower.register_event('addon command', function(cmd, ...)
         if group(cmd, args) then handled = true; break end
     end
     if not handled then
-            say('//ms on|off|resume|now|status|why|check|ki <name>|record [off]|chatlog on|off|stock add|remove|list|gem add|remove|list|known|verify|delve add|remove|list|verify|orb add|remove|list|known|seals|verify|click on|off|toggle|ui|selftest|timer|unm here|find|check')
+            say('//ms on|off|resume|now|status|why|check|ki <name>|record [off]|chatlog on|off|stock add|remove|list|gem add|remove|list|known|verify|delve add|remove|list|verify|orb add|remove|list|known|seals|verify|click on|off|toggle|ui|selftest|timer|unm here|find|check|foes')
     end
     refresh_ui()
 end)

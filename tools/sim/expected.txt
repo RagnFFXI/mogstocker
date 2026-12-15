@@ -201,6 +201,7 @@ return {
 [  95.00] chat: [Mog Stocker]   orbs         on
 [  95.00] chat: [Mog Stocker]   primer1      off
 [  95.00] chat: [Mog Stocker]   primer2      off
+[  95.00] chat: [Mog Stocker]   foes         on
 [  95.00] chat: [Mog Stocker] //ms toggle <name> on|off
 ---- toggles.lua
 return {
@@ -477,7 +478,7 @@ return {
 [   2.00] command: //ms check
 [   2.00] chat: [Mog Stocker] All names resolve.
 [   2.00] command: //ms selftest
-[   2.00] chat: [Mog Stocker] Self-test: 219 checks, 0 problem(s).
+[   2.00] chat: [Mog Stocker] Self-test: 251 checks, 0 problem(s).
 [   2.00] command: //ms status
 [   2.00] chat: [Mog Stocker] enabled=true paused=false recording=false range=5.5 zone=Port Jeuno
 [   2.00] command: //ms toggles
@@ -497,6 +498,7 @@ return {
 [   2.00] chat: [Mog Stocker]   orbs         on
 [   2.00] chat: [Mog Stocker]   primer1      off
 [   2.00] chat: [Mog Stocker]   primer2      off
+[   2.00] chat: [Mog Stocker]   foes         on
 [   2.00] chat: [Mog Stocker] //ms toggle <name> on|off
 [   2.00] command: //ms list
 [   2.00] chat: [Mog Stocker] Stock list is empty.
@@ -730,10 +732,81 @@ return {
         [901] = "Bounding Belinda",
     },
 }
+==== peculiar_foes
+[  10.00] in  0x111 RoE Quest ID 1=4001
+[  16.00] chat: [Mog Stocker] Setting the objective Peculiar Foes XI (Qufim Island, G-8).
+[  16.00] out 0x10C RoE Quest=3799
+[  16.50] in  0x111 RoE Quest ID 1=4001 RoE Quest ID 2=3799
+[  40.00] command: //ms foes
+[  40.00] chat: [Mog Stocker] Peculiar Foes: on (//ms toggle foes on|off)
+[  40.00] chat: [Mog Stocker]   Peculiar Foes I (Wajaom Woodlands, H-13)
+[  40.00] chat: [Mog Stocker]   Peculiar Foes II (Mount Zhayolm, I-10)
+[  40.00] chat: [Mog Stocker]   Peculiar Foes III (Caedarva Mire, I-6)
+[  40.00] chat: [Mog Stocker]   Peculiar Foes IV (Beaucedine Glacier, K-6)
+[  40.00] chat: [Mog Stocker]   Peculiar Foes V (Palborough Mines, G-10)
+[  40.00] chat: [Mog Stocker]   Peculiar Foes VI (Aydeewa Subterrane, E-7)
+[  40.00] chat: [Mog Stocker]   Peculiar Foes VII (Arrapago Reef, H-6)
+[  40.00] chat: [Mog Stocker]   Peculiar Foes VIII (Reisenjima, near Ethereal Ingress #9)
+[  40.00] chat: [Mog Stocker]   Peculiar Foes IX (Western Altepa Desert, I-6)
+[  40.00] chat: [Mog Stocker]   Peculiar Foes X (Batallia Downs, J-7)
+[  40.00] chat: [Mog Stocker]   Peculiar Foes XI (Qufim Island, G-8): set   <- you are here
+[  40.00] chat: [Mog Stocker]   Peculiar Foes XII (Kamihr Drifts, F-8)
+[  40.00] chat: [Mog Stocker]   Peculiar Foes XIII (Rala Waterways, N-5)
+[  40.00] chat: [Mog Stocker]   Peculiar Foes XIV (Newton Movalpolos, L-9)
+[  40.00] chat: [Mog Stocker]   Peculiar Foes XV (Xarcabard, D-8)
+[  40.00] zone change: Sim nowhere
+[  45.00] out 0x10D RoE Quest=3799
+[  45.00] chat: [Mog Stocker] Cleared the objective Peculiar Foes XI (not in this zone).
+[  45.50] in  0x111 RoE Quest ID 1=4001
+[  80.00] zone change: Xarcabard
+[  85.00] chat: [Mog Stocker] Unity NMs in Xarcabard: Beist (lv 125, 2100 accolades, Wanted 1, junctions (I-7), (I-8), (I-9), Unity Warp (J-9))
+[  85.00] chat: [Mog Stocker] Setting the objective Peculiar Foes XV (Xarcabard, D-8).
+[  85.00] out 0x10C RoE Quest=3803
+[  85.50] in  0x111 RoE Quest ID 1=4001 RoE Quest ID 2=3803
+[ 100.00] in  0x111 RoE Quest ID 1=4001
+[ 220.00] zone change: Sim nowhere
+[ 230.00] zone change: Xarcabard
+[ 235.00] chat: [Mog Stocker] Unity NMs in Xarcabard: Beist (lv 125, 2100 accolades, Wanted 1, junctions (I-7), (I-8), (I-9), Unity Warp (J-9))
+[ 235.00] chat: [Mog Stocker] Setting the objective Peculiar Foes XV (Xarcabard, D-8).
+[ 235.00] out 0x10C RoE Quest=3803
+[ 250.00] out 0x10C RoE Quest=3803
+[ 265.00] chat: [Mog Stocker] Peculiar Foes XV (Xarcabard, D-8) was not accepted: probably already done since the last version update.
+[ 350.00] zone change: Batallia Downs
+[ 350.00] in  0x111 RoE Quest ID 1=4001 RoE Quest ID 2=3798
+[ 355.00] chat: [Mog Stocker] Unity NMs in Batallia Downs: Lumber Jill (lv 125, 2100 accolades, Wanted 1, junctions (E-5), (H-9), (J-7), Unity Warp (K-8))
+[ 370.00] zone change: Sim nowhere
+[ 390.00] in  0x111 RoE Quest ID 1=5001 RoE Quest ID 10=5010 RoE Quest ID 11=5011 RoE Quest ID 12=5012 RoE Quest ID 13=5013 RoE Quest ID 14=5014 RoE Quest ID 15=5015 RoE Quest ID 16=5016 RoE Quest ID 17=5017 RoE Quest ID 18=5018 RoE Quest ID 19=5019 RoE Quest ID 2=5002 RoE Quest ID 20=5020 RoE Quest ID 21=5021 RoE Quest ID 22=5022 RoE Quest ID 23=5023 RoE Quest ID 24=5024 RoE Quest ID 25=5025 RoE Quest ID 26=5026 RoE Quest ID 27=5027 RoE Quest ID 28=5028 RoE Quest ID 29=5029 RoE Quest ID 3=5003 RoE Quest ID 30=5030 RoE Quest ID 4=5004 RoE Quest ID 5=5005 RoE Quest ID 6=5006 RoE Quest ID 7=5007 RoE Quest ID 8=5008 RoE Quest ID 9=5009
+[ 390.00] zone change: Qufim Island
+[ 395.00] chat: [Mog Stocker] Unity NMs in Qufim Island: Jester Malatrix (lv 119, 1500 accolades, Wanted 1, junctions (G-7), (G-8), (I-8), Unity Warp (I-8))
+[ 395.00] chat: [Mog Stocker] All 30 Records of Eminence slots are in use, so Peculiar Foes XI (Qufim Island, G-8) was not set.
+[ 450.00] in  0x111 RoE Quest ID 1=4001
+[ 450.00] command: //ms toggle foes off
+[ 450.00] chat: [Mog Stocker] foes: off
+[ 480.00] command: //ms toggle foes on
+[ 480.00] chat: [Mog Stocker] foes: on
+[ 481.00] chat: [Mog Stocker] Setting the objective Peculiar Foes XI (Qufim Island, G-8).
+[ 481.00] out 0x10C RoE Quest=3799
+[ 481.50] in  0x111 RoE Quest ID 1=4001 RoE Quest ID 2=3799
+[ 490.00] login
+---- unm_active.lua
+return {
+    ["Simtester"] = {
+    },
+}
+---- foes_active.lua
+return {
+    ["Simtester"] = {
+        [3799] = "XI",
+    },
+}
+---- toggles.lua
+return {
+    ["foes"] = true,
+}
 ==== commands_all
 [   0.00] in  0x111 RoE Quest ID 1=817 RoE Quest ID 2=4001
 [   2.00] command: //ms bogus
-[   2.00] chat: [Mog Stocker] //ms on|off|resume|now|status|why|check|ki <name>|record [off]|chatlog on|off|stock add|remove|list|gem add|remove|list|known|verify|delve add|remove|list|verify|orb add|remove|list|known|seals|verify|click on|off|toggle|ui|selftest|timer|unm here|find|check
+[   2.00] chat: [Mog Stocker] //ms on|off|resume|now|status|why|check|ki <name>|record [off]|chatlog on|off|stock add|remove|list|gem add|remove|list|known|verify|delve add|remove|list|verify|orb add|remove|list|known|seals|verify|click on|off|toggle|ui|selftest|timer|unm here|find|check|foes
 [   2.50] command: //ms off
 [   2.50] settings saved
 [   2.50] chat: [Mog Stocker] Auto-restock off
@@ -945,6 +1018,7 @@ return {
 [  32.00] chat: [Mog Stocker]   orbs         on
 [  32.00] chat: [Mog Stocker]   primer1      off
 [  32.00] chat: [Mog Stocker]   primer2      off
+[  32.00] chat: [Mog Stocker]   foes         on
 [  32.00] chat: [Mog Stocker] //ms toggle <name> on|off
 [  32.50] command: //ms toggle gems off
 [  32.50] chat: [Mog Stocker] gems: off
@@ -965,6 +1039,7 @@ return {
 [  33.00] chat: [Mog Stocker]   orbs         on
 [  33.00] chat: [Mog Stocker]   primer1      off
 [  33.00] chat: [Mog Stocker]   primer2      off
+[  33.00] chat: [Mog Stocker]   foes         on
 [  33.00] chat: [Mog Stocker] //ms toggle <name> on|off
 [  33.50] command: //ms toggle gems on
 [  33.50] chat: [Mog Stocker] gems: on
@@ -985,6 +1060,7 @@ return {
 [  34.00] chat: [Mog Stocker]   orbs         on
 [  34.00] chat: [Mog Stocker]   primer1      off
 [  34.00] chat: [Mog Stocker]   primer2      off
+[  34.00] chat: [Mog Stocker]   foes         on
 [  34.00] chat: [Mog Stocker] //ms toggle <name> on|off
 [  34.50] command: //ms ui
 [  34.50] chat: [Mog Stocker] No window could be loaded: no window in the simulator
@@ -1016,8 +1092,25 @@ return {
 [  39.00] chat: [Mog Stocker] Moglophone at Pilgrim Moogle (Rabao): 1 of 1 ready
 [  39.00] chat: [Mog Stocker] Mystical canteen at Incantrix (Reisenjima): 2 of 3 ready, next charge back in 1h 59m
 [  39.00] chat: [Mog Stocker] Estimates come from collections seen on this character, not read from the NPC.
-[  39.50] command: //ms selftest
-[  39.50] chat: [Mog Stocker] Self-test: 219 checks, 0 problem(s).
+[  39.50] command: //ms foes
+[  39.50] chat: [Mog Stocker] Peculiar Foes: on (//ms toggle foes on|off)
+[  39.50] chat: [Mog Stocker]   Peculiar Foes I (Wajaom Woodlands, H-13)
+[  39.50] chat: [Mog Stocker]   Peculiar Foes II (Mount Zhayolm, I-10)
+[  39.50] chat: [Mog Stocker]   Peculiar Foes III (Caedarva Mire, I-6)
+[  39.50] chat: [Mog Stocker]   Peculiar Foes IV (Beaucedine Glacier, K-6)
+[  39.50] chat: [Mog Stocker]   Peculiar Foes V (Palborough Mines, G-10)
+[  39.50] chat: [Mog Stocker]   Peculiar Foes VI (Aydeewa Subterrane, E-7)
+[  39.50] chat: [Mog Stocker]   Peculiar Foes VII (Arrapago Reef, H-6)
+[  39.50] chat: [Mog Stocker]   Peculiar Foes VIII (Reisenjima, near Ethereal Ingress #9)
+[  39.50] chat: [Mog Stocker]   Peculiar Foes IX (Western Altepa Desert, I-6)
+[  39.50] chat: [Mog Stocker]   Peculiar Foes X (Batallia Downs, J-7)
+[  39.50] chat: [Mog Stocker]   Peculiar Foes XI (Qufim Island, G-8)
+[  39.50] chat: [Mog Stocker]   Peculiar Foes XII (Kamihr Drifts, F-8)
+[  39.50] chat: [Mog Stocker]   Peculiar Foes XIII (Rala Waterways, N-5)
+[  39.50] chat: [Mog Stocker]   Peculiar Foes XIV (Newton Movalpolos, L-9)
+[  39.50] chat: [Mog Stocker]   Peculiar Foes XV (Xarcabard, D-8)
+[  40.00] command: //ms selftest
+[  40.00] chat: [Mog Stocker] Self-test: 251 checks, 0 problem(s).
 ---- stock.lua
 return {
 }

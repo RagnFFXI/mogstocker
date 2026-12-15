@@ -230,6 +230,11 @@ def check_data():
     if len(nms) != 56: fail(f'unm_data.lua: expected 56 Unity NMs with objective ids, found {len(nms)}')
     if len({n[4] for n in nms}) != len(nms): fail('unm_data.lua: an objective id appears twice')
 
+    foes = re.findall(r"\{id = (\d+), number = '(\w+)', zone = '(.+?)', at = '.+?'\}", read('foes_data.lua'))
+    if len(foes) != 15: fail(f'foes_data.lua: expected 15 Peculiar Foes, found {len(foes)}')
+    for i, what in ((0, 'objective id'), (2, 'zone')):
+        if len({f[i] for f in foes}) != len(foes): fail(f'foes_data.lua: a {what} appears twice')
+
     cat = read('curio_catalog.lua')
     items = re.findall(r'\[(\d+)\] = \{option = (\d+), slot = (\d+), price = (\d+)\}', cat)
     if not items: fail('curio_catalog.lua: no items')
@@ -240,7 +245,7 @@ def check_data():
     rows_src = read('mogstocker_rows.lua')
     ui_toggles = set(re.findall(r"toggle_row\('(\w+)'", rows_src)) | set(re.findall(r"list_rows\(rows, '(\w+)'", rows_src))
     ui_toggles |= {'curio', 'limbus'}                             # these two have their own rows
-    npc_toggles = set(re.findall(r"toggle = '(\w+)'", npc)) | set(re.findall(r"toggle = '(\w+)'", read('roe_data.lua')))
+    npc_toggles = set(re.findall(r"toggle = '(\w+)'", npc)) | set(re.findall(r"toggle = '(\w+)'", read('roe_data.lua'))) | {'foes'}
     for t in sorted(npc_toggles - ui_toggles): warn(f"npc_data.lua: switch '{t}' has no row in the window")
     for t in sorted(ui_toggles - npc_toggles): warn(f"window: row '{t}' is not used by any job in npc_data.lua")
     kinds = set(re.findall(r"kind = '(\w+)'", npc))

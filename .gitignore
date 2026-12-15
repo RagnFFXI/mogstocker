@@ -9,6 +9,7 @@
 /limbus.lua
 /unm_ids.lua
 /unm_active.lua
+/foes_active.lua
 /record.log
 /visits.log
 /chat.log

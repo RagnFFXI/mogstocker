@@ -6,7 +6,7 @@ return function(ms)
     local gem_slots_ok, in_list, item_id, job_label = ms.gem_slots_ok, ms.in_list, ms.item_id, ms.job_label
     local job_needed, ki_list, last_try, norm = ms.job_needed, ms.ki_list, ms.last_try, ms.norm
     local npcs, orb_data, say, settings = ms.npcs, ms.orb_data, ms.say, ms.settings
-    local roe_data = ms.roe_data
+    local foes_data, roe_data = ms.foes_data, ms.roe_data
     local state, unm_data, unm_id_of, zone_name = ms.state, ms.unm_data, ms.unm_id_of, ms.zone_name
 
     return function(cmd, args)
@@ -93,6 +93,14 @@ return function(ms)
             for _, u in ipairs(unm_data) do
                 check(zone_names[norm(u.zone)], 'Unity zone not in the game data: ' .. u.zone)
                 check(unm_id_of(u) ~= nil, 'Unity NM without an objective id: ' .. u.name)
+            end
+            for _, f in ipairs(foes_data) do
+                check(zone_names[norm(f.zone)], 'Peculiar Foes zone not in the game data: ' .. f.zone)
+                local o = res.roe_objectives and res.roe_objectives[f.id]
+                if res.roe_objectives then
+                    check(o and o.en == ('Peculiar Foes %s (M)'):format(f.number),
+                        ('objective %d is not Peculiar Foes %s in the game data'):format(f.id, f.number))
+                end
             end
             say(('Self-test: %d checks, %d problem(s).'):format(checks, problems))
         elseif cmd == 'status' then

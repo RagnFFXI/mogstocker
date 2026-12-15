@@ -588,6 +588,57 @@ add('unity_nm', function(sim)
     sim.run(1)
 end)
 
+add('peculiar_foes', function(sim)
+    sim.world.zone = 'Qufim Island'
+    local active, accept = {4001}, true
+    local function send_list()
+        local f = {}
+        for i, id in ipairs(active) do f['RoE Quest ID ' .. i] = id end
+        sim.incoming(0x111, f)
+    end
+    local function drop(q)
+        for i, id in ipairs(active) do if id == q then table.remove(active, i); return end end
+    end
+    sim.on_outgoing = function(id, f)
+        if id == 0x10C and accept then active[#active + 1] = f['RoE Quest']; coroutine.schedule(send_list, 0.5)
+        elseif id == 0x10D then drop(f['RoE Quest']); coroutine.schedule(send_list, 0.5) end
+    end
+    sim.start()
+    sim.run(10)                                                   -- objective list not known yet: nothing
+    send_list()
+    sim.run(30)                                                   -- sets XI (3799) once
+    sim.command('foes')
+    sim.zone_to('Sim nowhere')
+    sim.run(40)                                                   -- left without the fight: cleared
+    sim.zone_to('Xarcabard')
+    sim.run(20)                                                   -- sets XV (3803)
+    drop(3803); send_list()
+    sim.run(120)                                                  -- won: gone from the list, not set again
+    accept = false
+    sim.zone_to('Sim nowhere')
+    sim.run(10)                                                   -- nothing left to clear
+    sim.zone_to('Xarcabard')
+    sim.run(120)                                                  -- already done this cycle: two tries, then one line
+    accept = true
+    sim.zone_to('Batallia Downs')
+    active = {4001, 3798}; send_list()                            -- the player set X by hand
+    sim.run(20)
+    sim.zone_to('Sim nowhere')
+    sim.run(20)                                                   -- set by hand: left alone
+    active = {}
+    for i = 1, 30 do active[i] = 5000 + i end
+    send_list()
+    sim.zone_to('Qufim Island')
+    sim.run(60)                                                   -- no free slot: one warning
+    active = {4001}; send_list()
+    sim.command('toggle foes off')
+    sim.run(30)                                                   -- switched off: nothing
+    sim.command('toggle foes on')
+    sim.run(10)                                                   -- set
+    sim.login()
+    sim.run(20)                                                   -- relog in the same zone: kept
+end)
+
 add('commands_all', function(sim)
     sim.world.zone = 'East Ronfaure'
     sim.add_mob({id = 17100001, index = 701, name = 'Ethereal Junction', dist = 8})
@@ -609,7 +660,7 @@ add('commands_all', function(sim)
         'click off', 'click on', 'toggle', 'toggle gems off', 'toggles', 'toggle gems on', 'toggle nonsense on',
         'ui', 'ui status', 'ui backend texts', 'ui backend auto',
         'timer', 'timer set moglophone 5', 'timer', 'timer clear moglophone', 'timer set canteen 2', 'timer',
-        'selftest',
+        'foes', 'selftest',
     }) do
         sim.command(c)
         sim.run(0.5)

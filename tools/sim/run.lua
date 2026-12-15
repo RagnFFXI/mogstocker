@@ -41,7 +41,7 @@ sim.start = function() sim.load_addon(addon) end
 sc.run(sim)
 
 io.write(('==== %s\n'):format(only), sim.transcript())
-local saved = {'stock.lua', 'gems.lua', 'delves.lua', 'unm_ids.lua', 'unm_active.lua', 'timers.lua', 'limbus.lua',
+local saved = {'stock.lua', 'gems.lua', 'delves.lua', 'unm_ids.lua', 'unm_active.lua', 'foes_active.lua', 'timers.lua', 'limbus.lua',
                'toggles.lua', 'orbs.lua', 'visits.log', 'chat.log',
                'record.log'}
 for _, name in ipairs(saved) do

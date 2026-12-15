@@ -131,6 +131,12 @@ function sim.build_resources(root, opts)
         if not zone_by_name[u.zone] then add_zone(zone_id, u.zone); zone_id = zone_id + 1 end
     end
     add_zone(zone_id, 'Sim nowhere')
+    res.roe_objectives = {}
+    for _, r in ipairs(data('roe_data')) do res.roe_objectives[r.objective] = {id = r.objective, en = r.label:gsub(' %(.*', '')} end
+    for _, f in ipairs(data('foes_data')) do
+        if not zone_by_name[f.zone] then zone_id = zone_id + 1; add_zone(zone_id, f.zone) end
+        res.roe_objectives[f.id] = {id = f.id, en = 'Peculiar Foes ' .. f.number .. ' (M)'}
+    end
 end
 
 function sim.ki_id(name) return ki_by_name[name:lower()] end
