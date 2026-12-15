@@ -141,13 +141,12 @@ return function(ms)
         end,
     }
 
-    -- a new orb for stored vouchers: only while neither orb is in the bags (a spent one has to go first)
+    -- a new orb for stored vouchers: only while none of that orb is held, spent or fresh (the player can have one Mars and one
+    -- Venus Orb at a time, so a spent one has to be traded first)
     job_kinds.voucher_orb = {
         needed = function(_, job)
-            for _, name in ipairs(job.blocked_by) do
-                local id = item_id(name)
-                if not id or held_count(id) > 0 then return false end
-            end
+            local id = item_id(job.item)
+            if not id or held_count(id) > 0 then return false end
             -- known to be short: look again after half a day, in case vouchers were stored by hand
             local r = rec()
             return not r.stored or r.stored >= job.cost or os.time() - r.stored_at > 12 * 3600

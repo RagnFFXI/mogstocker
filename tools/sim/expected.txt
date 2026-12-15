@@ -1531,6 +1531,35 @@ return {
 }
 ---- toggles.lua
 return {_spending_off = true, vouchers = true, spent_orbs = true, venus_orb = true}
+==== greyson_one_of_each
+[   1.00] run false
+[   1.00] out 0x036 Item Count 1=1 Item Index 1=1 Number of Items=1 Target=17781000 Target Index=264
+[   1.00] world: orb refused
+[   5.00] chat: [Mog Stocker] Greyson did not take your Venus Orb: it is not spent yet. You still have it.
+[  40.00] zone change: Sim nowhere
+[ 100.00] zone change: Lower Jeuno
+[ 101.00] run false
+[ 101.00] out 0x036 Item Count 1=1 Item Index 1=1 Number of Items=1 Target=17781000 Target Index=264
+[ 101.00] world: orb refused
+[ 105.00] chat: [Mog Stocker] Greyson did not take your Mars Orb: it is not spent yet. You still have it.
+[ 105.00] run false
+[ 105.00] chat: [Mog Stocker] Requesting Venus Orb from Greyson. Hold still for a moment.
+[ 105.00] out 0x01A Category=0 Param=0 Target=17781000 Target Index=264
+[ 105.50] in  0x034 Menu ID=20084 NPC=17781000 Zone=245 params=25,5,0
+[ 105.50]     (the addon suppressed it)
+[ 106.00] out 0x05B Automated Message=false Menu ID=20084 Option Index=2 Target=17781000 Target Index=264 Zone=245 _unknown1=0
+[ 106.00] world: Venus Orb handed over
+[ 108.75] chat: [Mog Stocker] Got a Venus Orb for 10 stored vouchers.
+---- vouchers.lua
+-- per character: Silver Vouchers bought from Greyson this month, and stored with him
+return {
+    ["Simtester"] = {
+        ["stored"] = 15,
+        ["stored_at"] = 1765400108,
+    },
+}
+---- toggles.lua
+return {_spending_off = true, spent_orbs = true, venus_orb = true}
 ==== greyson_sale_fails
 [   1.00] run false
 [   1.00] chat: [Mog Stocker] Buying a Silver Voucher from Greyson. Hold still for a moment.

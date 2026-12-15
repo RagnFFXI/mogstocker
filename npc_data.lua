@@ -117,6 +117,6 @@ return {
      jobs = {{kind = 'voucher_store', label = 'Silver Vouchers', toggle = 'vouchers', menu_id = 20085, steps = {{option = 0}}},
              {kind = 'spent_orb', label = 'spent orb', names = {'Mars Orb', 'Venus Orb'}, toggle = 'spent_orbs', steps = {{option = 0}}},
              {kind = 'voucher_buy', label = 'a Silver Voucher', toggle = 'voucher_buy', menu_id = 20084, steps = {{option = 3}}},
-             {kind = 'voucher_orb', item = 'Venus Orb', cost = 10, blocked_by = {'Mars Orb', 'Venus Orb'}, toggle = 'venus_orb',
+             {kind = 'voucher_orb', item = 'Venus Orb', cost = 10, toggle = 'venus_orb',
               menu_id = 20084, steps = {{option = 2}}}}},
 }

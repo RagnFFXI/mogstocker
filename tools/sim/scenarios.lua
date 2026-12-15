@@ -847,6 +847,18 @@ add('greyson_venus', function(sim)
     sim.run(5); w.spent = false
     sim.run(40)                                                   -- the spent one goes, a new one comes
 end)
+add('greyson_one_of_each', function(sim)
+    local w = {held = 25, bought = 5}
+    sim.files({['toggles.lua'] = 'return {_spending_off = true, spent_orbs = true, venus_orb = true}'})
+    greyson(sim, w)
+    sim.put_item('Venus Orb', 1)
+    sim.start()
+    sim.run(40)                                                   -- his refusal leaves the orb: no new one
+    sim.zone_to('Sim nowhere')
+    sim.world.bags[0] = {}; sim.put_item('Mars Orb', 1)
+    sim.run(60); sim.zone_to('Lower Jeuno')
+    sim.run(40)                                                   -- a Mars Orb held: still gets a Venus Orb
+end)
 add('greyson_sale_fails', function(sim)
     sim.files({['toggles.lua'] = 'return {_spending_off = true, voucher_buy = true}'})
     greyson(sim, {held = 0, bought = 0, no_sale = true})

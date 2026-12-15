@@ -88,7 +88,7 @@ list in chat and opens the window. `//ms setup` shows it again at any time.
 | `deposit` | stores every seal and crest you carry with Shami | off |
 | `voucher_buy` | 100,000 gil each, up to 5 a month (500,000 gil) | off |
 | `vouchers` | stores every Silver Voucher you carry with Greyson | off |
-| `venus_orb` | 10 stored Silver Vouchers each time you have no orb | off |
+| `venus_orb` | 10 stored Silver Vouchers each time you have no Venus Orb | off |
 | `spent_orbs` | your spent Mars or Venus Orb, for a random item | off |
 | `nyzul`, `neo_nyzul` | your Imperial Army I.D. tag | off |
 | `curio` | gil, for the items on your list | off |
@@ -308,7 +308,7 @@ Shami stores your Beastmen's Seals, Kindred's Seals and the three kinds of crest
  you walk up to Greyson ──► `vouchers` on, Silver Vouchers in your bag? ──► hands them all over
                        ├──► `spent_orbs` on, Mars or Venus Orb in your bag? ──► offers it once
                        ├──► `voucher_buy` on, fewer than 5 bought this month? ──► buys them, one at a time
-                       └──► `venus_orb` on, no Mars or Venus Orb held, 10 vouchers stored? ──► gets a Venus Orb
+                       └──► `venus_orb` on, no Venus Orb held, 10 vouchers stored? ──► gets a Venus Orb
 ```
 
 - **All four start off.** Switch on what you want: `//ms toggle voucher_buy on`, `vouchers`, `spent_orbs`, `venus_orb`, or in the window.
@@ -316,6 +316,8 @@ Shami stores your Beastmen's Seals, Kindred's Seals and the three kinds of crest
   you have less than 100,000 gil. After the fifth it does not ask again until the month changes in Japan.
 - **Spent orbs:** the game data does not show whether an orb is spent, so the addon offers it once each time you enter the
   zone. He refuses a fresh one and you keep it.
+- **One of each orb at a time,** spent or fresh. So a new Venus Orb is bought only after he has taken the spent one; a
+  Mars Orb you hold does not matter.
 - **Mars Orbs** (6 vouchers) are not bought yet: that menu choice needs a recording.
 
 ### 6.8 Limbus `???` NPCs (Apollyon and Temenos)
