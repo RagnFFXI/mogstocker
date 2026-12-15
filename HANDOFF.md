@@ -71,7 +71,7 @@ items appear in the recorded shop lists, with matching slot, price and category.
 | Moglophone "thought collected but was not" | Mitigated (quiet period, wait for key item list); confirm in play |
 | Auto-set RoE objectives for activities (Vagary, first-time Sortie rewards, Aman monthlies) | To do: reuse the Unity set/cancel mechanism plus an activity-to-objective table (ids learned by setting each by hand) |
 | Auto-spawning Unity NMs | Parked, separate project |
-| Greyson: vouchers, spent orbs, Venus Orb | Built 2026-12-15 (0.4.1) from the player's recording; findings at the top of `jobs/greyson.lua`. Not run in the game yet |
+| Greyson: vouchers, spent orbs, Venus Orb | Built 2026-12-15 (0.4.2) from the player's recording; findings at the top of `jobs/greyson.lua`. Seen working in the game (chat.log 13:46 to 13:49): fresh orb refused and kept, stops at five bought, spent orb traded. **Still to see:** the addon buying a voucher (next month), storing carried vouchers, getting a Venus Orb (needs 10 stored) |
 | Greyson: buying a Mars Orb | Needs a recording (6 vouchers; the Venus choice is recorded) |
 | Peculiar Foes objectives (RoE Quests 4) | Built 2026-12-15, to test in game: see section 4c |
 | Geas Fete: grisly trinkets, with Radialens and Tribulens toggles | To do (requested 2026-12-13). "Grisly trinket" is the wording in the descriptions of the pop key items (e.g. Palila's talon), not an item name: materials are traded to Affi, Dremi or Shiftrix for them, so it is a trade job like Delve. Not recorded: needs a `//ms record` log of one trade and of each lens purchase. Wiki leads for the two lenses are in section 4b, row 2 |

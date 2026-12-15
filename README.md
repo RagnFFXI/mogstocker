@@ -27,7 +27,7 @@ Walk up to an NPC and the addon quietly does the shopping for you: Curio Moogle 
 | Nyzul Isle | Sorrowful Sage, Aht Urhgan Whitegate | Nyzul Isle Assault orders, for Nyzul Isle **or** Neo Nyzul Isle (both off until you pick one) | ✅ Neo Nyzul Isle tested · Nyzul Isle recorded, same path |
 | Ambuscade primers | Records of Eminence (no NPC) | Keeps the primer objectives set while you hold no primer (you defeat the targets it names); both off until you switch them on | 🧪 built, untested |
 | Seals and orbs | Shami, Port Jeuno | Deposits your seals and crests; buys the orbs **you pick** | ✅ tested |
-| Silver Vouchers | Greyson, Lower Jeuno | Stores your Silver Vouchers, buys the 5 a month, trades in a spent Mars or Venus Orb, gets a new Venus Orb (all off until you switch them on) | 🧪 built from a recording, untested |
+| Silver Vouchers | Greyson, Lower Jeuno | Stores your Silver Vouchers, buys the 5 a month, trades in a spent Mars or Venus Orb, gets a new Venus Orb (all off until you switch them on) | ✅ spent orbs · 🧪 storing, buying vouchers and the Venus Orb not yet seen working |
 | Limbus `???` | Apollyon and Temenos | Clicks the `???` once a week for the Apollyon / Temenos Code | 🧪 built, untested |
 | Unity NM objectives | Records of Eminence (no NPC) | Objectives for the Unity NMs in your zone (all 56 ids built in) | ✅ tested |
 | Peculiar Foes | Records of Eminence (no NPC) | The monthly objective of whichever of its 15 zones you enter (all ids built in) | 🧪 built, untested |

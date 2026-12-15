@@ -12,9 +12,10 @@
 --   * A fresh Mars Orb was refused with a line of dialogue and no menu, and stayed in the bag. The spent one was
 --     taken, also without a menu. The spent orb had the same id, status and (empty) extra data as the fresh one, so
 --     the bag cannot tell them apart: it is simply offered, at most once after each zone change.
---   * Option 2 in menu 20084, with 13 vouchers stored, gave a Venus Orb. Its price (10) is what the player reads there.
--- Not recorded: the option for a Mars Orb (6 vouchers, says the player), so it is not offered; what he stores after an
--- orb is bought; and trading a spent Venus Orb.
+--   * Option 2 in menu 20084, with 13 vouchers stored, gave a Venus Orb for 10: his menu showed 3 at the next visit.
+-- Not recorded: the option for a Mars Orb (6 vouchers, says the player), so it is not offered.
+-- Seen in the game the same day, done by the addon: a fresh Venus Orb refused, the menu closed at five bought, and a
+-- spent Venus Orb taken. Not yet seen: the addon buying a voucher, storing vouchers, or getting an orb.
 return function(ms)
     local char_name, decline, find_item, item_id = ms.char_name, ms.decline, ms.find_item, ms.item_id
     local job_kinds, last_try, poke, say = ms.job_kinds, ms.last_try, ms.poke, ms.say
