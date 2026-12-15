@@ -235,6 +235,14 @@ def check_data():
     for i, what in ((0, 'objective id'), (2, 'zone')):
         if len({f[i] for f in foes}) != len(foes): fail(f'foes_data.lua: a {what} appears twice')
 
+    spend = set(re.findall(r"^    (\w+)\s*= \{cost = ", read('spending.lua'), re.M))
+    switches = set(re.findall(r"toggle = '(\w+)'", read('npc_data.lua')))
+    if not spend: fail('spending.lua: no entries')
+    for t in sorted(spend - switches): fail(f"spending.lua: '{t}' is not a switch in npc_data.lua")
+    free = {'moglophone', 'canteen', 'assault', 'limbus'}         # known to cost nothing
+    for t in sorted(switches - spend - free):
+        fail(f"npc_data.lua: switch '{t}' is neither in spending.lua nor known to be free (tools/preflight.py)")
+
     cat = read('curio_catalog.lua')
     items = re.findall(r'\[(\d+)\] = \{option = (\d+), slot = (\d+), price = (\d+)\}', cat)
     if not items: fail('curio_catalog.lua: no items')

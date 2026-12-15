@@ -6,6 +6,7 @@ return function(ms)
     local find_item, gem_data, gem_slot_of, gem_slots = ms.find_item, ms.gem_data, ms.gem_slot_of, ms.gem_slots
     local gem_slots_ok, gems, has_ki, in_list = ms.gem_slots_ok, ms.gems, ms.has_ki, ms.in_list
     local norm, save_delves, save_gems, say = ms.norm, ms.save_delves, ms.save_gems, ms.say
+    local toggle_on = ms.toggle_on
 
     return function(cmd, args)
         if cmd == 'gem' then
@@ -77,6 +78,9 @@ return function(ms)
                     delves[#delves + 1] = hits[1]
                     save_delves()
                     say('Keeping stocked: ' .. hits[1] .. ' yantric planchette')
+                    if not toggle_on('delve') then
+                        say('Delve trading is switched off, so nothing is traded yet: //ms toggle delve on')
+                    end
                 end
             elseif sub == 'remove' and text ~= '' then
                 for i = #delves, 1, -1 do

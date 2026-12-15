@@ -590,6 +590,52 @@ add('unity_nm', function(sim)
     sim.run(1)
 end)
 
+-- a first install: nothing that costs anything happens until it is switched on
+local function beside_dimmian_and_expert(sim)
+    sim.world.zone = 'Eastern Adoulin'
+    sim.put_item('Alizarin Yggrete rock', 3)
+    local dimmian = sim.add_mob({id = 17600001, index = 301, name = 'Dimmian', dist = 3})
+    sim.add_mob({id = 17600002, index = 302, name = 'Anomaly Expert', dist = 3})
+    replies(sim, dimmian, {menu = 700, on_choice = function(f)
+        if f['Option Index'] == 14 then
+            for _, n in ipairs({'Brier-proof net', 'Compass of transference', 'Magma mitigation set',
+                                'Resurrection retardant axe', 'Insulator tablet', 'Anti-glaciation gear'}) do sim.give_ki(n) end
+        end
+    end})
+end
+add('new_player_spends_nothing', function(sim)
+    sim.fresh = true
+    beside_dimmian_and_expert(sim)
+    sim.start()
+    sim.run(60)                                                   -- the welcome, and no packet at all
+    sim.command('delve add aster')
+    sim.command('toggle wildskeeper on')                          -- names the cost
+    sim.run(20)                                                   -- only now
+end)
+add('new_player_free_job', function(sim)
+    sim.fresh = true
+    sim.world.zone = 'Rabao'
+    local npc = sim.add_mob({id = 17800151, index = 151, name = '???', dist = 3})
+    replies(sim, npc, {menu = 2001, on_choice = function(f)
+        if f['Option Index'] == 4 then sim.give_ki('Moglophone') end
+        if f['Option Index'] == 268 then sim.give_ki_copy('Moglophone II') end
+    end})
+    sim.start()
+    sim.run(60)                                                   -- Moglophone (free) comes, Moglophone II does not
+end)
+add('unreadable_switches_spend_nothing', function(sim)
+    beside_dimmian_and_expert(sim)
+    sim.files({['toggles.lua'] = 'return {["deposit"] = tr'})     -- cut short, as after a crash
+    sim.start()
+    sim.run(30)
+end)
+add('upgrade_keeps_switches', function(sim)
+    beside_dimmian_and_expert(sim)
+    sim.files({['toggles.lua'] = 'return {["deposit"] = false}'})
+    sim.start()
+    sim.run(40)                                                   -- an existing player: as before, deposit stays off
+end)
+
 add('peculiar_foes', function(sim)
     sim.world.zone = 'Qufim Island'
     local active, accept = {4001}, true
@@ -705,7 +751,7 @@ add('visit_breaks', function(sim)
             end, 0.5)
         elseif id == 0x05B and broken then
             broken = false
-            error('simulated failure while answering the menu')
+            error('simulated failure while answering the menu', 0)
         end
     end
     sim.start()
@@ -718,7 +764,7 @@ add('one_part_breaks', function(sim)
     sim.start()
     sim.incoming(0x111, {['RoE Quest ID 1'] = 4001})
     local real = windower.ffxi.get_mob_array
-    windower.ffxi.get_mob_array = function() error('simulated failure in the mob list') end
+    windower.ffxi.get_mob_array = function() error('simulated failure in the mob list', 0) end
     sim.run(20)                                                   -- reported once; Peculiar Foes still runs
     windower.ffxi.get_mob_array = real
 end)
@@ -744,7 +790,7 @@ add('commands_all', function(sim)
         'click off', 'click on', 'toggle', 'toggle gems off', 'toggles', 'toggle gems on', 'toggle nonsense on',
         'ui', 'ui status', 'ui backend texts', 'ui backend auto',
         'timer', 'timer set moglophone 5', 'timer', 'timer clear moglophone', 'timer set canteen 2', 'timer',
-        'foes', 'reset', 'selftest',
+        'foes', 'reset', 'setup', 'selftest',
     }) do
         sim.command(c)
         sim.run(0.5)

@@ -9,6 +9,15 @@
 [   4.00] out 0x05B Automated Message=false Menu ID=500 Option Index=2 Target=17900001 Target Index=101 Zone=77 _unknown1=0
 [   4.00] world: key item Macabre simulacrum (60002) received
 [   5.25] chat: [Mog Stocker] Got Macabre simulacrum.
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== pilgrim_moogle_both
 [   1.00] run false
 [   1.00] chat: [Mog Stocker] Requesting Moglophone from ???. Hold still for a moment.
@@ -59,6 +68,15 @@ return {
         ["moglophone"] = {backoff = 0, taken = {1765400004}},
     },
 }
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ---- visits.log
 2025-12-10 20:53:21 ??? menu=2001 held=0 params=0 0 0 0 0 0 0 0
 ==== moglophone_on_cooldown
@@ -79,6 +97,15 @@ return {
     ["Simtester"] = {
         ["moglophone"] = {backoff = 1765403611, taken = {}},
     },
+}
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
 }
 ---- visits.log
 2025-12-10 20:53:21 ??? menu=2001 held=0 params=0 0 0 0 0 0 0 0
@@ -104,6 +131,15 @@ return {
 [  12.00] in  0x034 Menu ID=9999 NPC=17800151 Zone=77
 [  12.00] chat: [Mog Stocker] Got menu 9999 from ??? but expected 2001. Aborting.
 [  12.00]     (the addon suppressed it)
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ---- visits.log
 2025-12-10 20:53:21 ??? menu=9999 held=0 params=0 0 0 0 0 0 0 0
 2025-12-10 20:53:25 ??? menu=9999 held=0 params=0 0 0 0 0 0 0 0
@@ -131,6 +167,15 @@ return {
         ["canteen"] = {backoff = 0, taken = {1765400004}},
     },
 }
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ---- visits.log
 2025-12-10 20:53:21 Incantrix menu=600 held=0 params=0 0 0 0 0 0 0 7
 ==== rytaal_assault_tag
@@ -153,10 +198,19 @@ return {
 [  62.00] out 0x05B Automated Message=false Menu ID=268 Option Index=1 Target=16982171 Target Index=155 Zone=77 _unknown1=0
 [  62.00] world: key item Imperial Army I.D. tag (60009) received
 [  63.25] chat: [Mog Stocker] Got Imperial Army I.D. tag.
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== sorrowful_sage_nyzul
 [   0.00] world: key item Imperial Army I.D. tag (60009) received
 [   5.00] command: //ms toggle nyzul on
-[   5.00] chat: [Mog Stocker] nyzul: on
+[   5.00] chat: [Mog Stocker] nyzul: on (costs: your Imperial Army I.D. tag)
 [   6.00] run false
 [   6.00] chat: [Mog Stocker] Requesting Nyzul Isle orders from Sorrowful Sage. Hold still for a moment.
 [   6.00] out 0x01A Category=0 Param=0 Target=16982179 Target Index=163
@@ -168,7 +222,7 @@ return {
 [   7.00] world: orders for Nyzul Isle
 [   8.25] chat: [Mog Stocker] Got Nyzul Isle Assault orders.
 [  25.00] command: //ms toggle neo_nyzul on
-[  25.00] chat: [Mog Stocker] neo_nyzul: on
+[  25.00] chat: [Mog Stocker] neo_nyzul: on (costs: your Imperial Army I.D. tag)
 [  25.00] chat: [Mog Stocker] nyzul: off (only one of the two can be on)
 [  30.00] world: key item Nyzul Isle Assault orders (60010) gone
 [  30.00] world: Sorrowful Sage now 50 yalms away
@@ -205,8 +259,14 @@ return {
 [  95.00] chat: [Mog Stocker] //ms toggle <name> on|off
 ---- toggles.lua
 return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
     ["neo_nyzul"] = true,
     ["nyzul"] = false,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
 }
 ==== ambuscade_primers
 [   5.00] in  0x111 RoE Quest ID 1=4001
@@ -244,8 +304,14 @@ return {
 }
 ---- toggles.lua
 return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
     ["primer1"] = false,
     ["primer2"] = false,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
 }
 ==== dimmian_ki_set
 [   0.00] world: key item Brier-proof net (60003) received
@@ -261,6 +327,15 @@ return {
 [   2.00] out 0x05B Automated Message=false Menu ID=700 Option Index=14 Target=17600001 Target Index=301 Zone=77 _unknown1=0
 [   2.00] world: key item Anti-glaciation gear (60008) received
 [   4.25] chat: [Mog Stocker] Got Anti-glaciation gear.
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== gems_buy
 [   1.00] chat: [Mog Stocker] Sim gem 16 is slot 16, whose menu page is not confirmed yet; skipping it.
 [   1.00] run false
@@ -282,6 +357,15 @@ return {
 [   7.25] chat: [Mog Stocker] Got Feared One phantom gem.
 ---- gems.lua
 return {"Avatar phantom gem", "Feared One phantom gem", "Sim gem 16"}
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== gems_no_merits_assumed_npc
 [   1.00] chat: [Mog Stocker] Sim gem 16 is slot 16, whose menu page is not confirmed yet; skipping it.
 [   1.00] chat: [Mog Stocker] Raving Opossum is untested here: assumed to use the same menu choices as Mimble-Pimble. If it misbehaves, run //ms record, do it by hand once, then //ms record off and share addons/mogstocker/record.log.
@@ -301,17 +385,43 @@ return {"Avatar phantom gem", "Feared One phantom gem", "Sim gem 16"}
 [   3.00] out 0x05B Automated Message=false Menu ID=800 Option Index=0 Target=17500001 Target Index=401 Zone=77 _unknown1=0
 ---- gems.lua
 return {"Avatar phantom gem", "Feared One phantom gem", "Sim gem 16"}
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== gems_switched_off
 
 ---- gems.lua
 return {"Avatar phantom gem"}
 ---- toggles.lua
-return {gems = false}
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["gems"] = false,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== gems_unrecorded
 [   1.00] chat: [Mog Stocker] Gem slot numbers do not match the recordings, so gem buying is off. Run //ms gem verify.
 [   1.00] chat: [Mog Stocker] Mimble-Pimble has nothing recorded yet for: gems. Run //ms record, do it by hand once, then //ms record off and share addons/mogstocker/record.log.
 ---- gems.lua
 return {"Avatar phantom gem", "Feared One phantom gem", "Sim gem 16"}
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== delve_trade
 [   1.00] run false
 [   1.00] chat: [Mog Stocker] Trading Alizarin Yggrete rock to Anomaly Expert. Hold still for a moment.
@@ -329,6 +439,15 @@ return {"Avatar phantom gem", "Feared One phantom gem", "Sim gem 16"}
 [   4.50]     (the addon suppressed it)
 [   5.00] out 0x05B Automated Message=false Menu ID=6003 Option Index=2530 Target=17600002 Target Index=302 Zone=77 _unknown1=0
 [   6.25] chat: [Mog Stocker] Got Zaffre yantric planchette.
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== shami_deposit_and_orbs
 [   1.00] run false
 [   1.00] chat: [Mog Stocker] Depositing 2 stack(s) of seals and crests with Shami. Hold still for a moment.
@@ -360,6 +479,15 @@ return {"Avatar phantom gem", "Feared One phantom gem", "Sim gem 16"}
 [  90.00] chat: [Mog Stocker]   stored Kindred's Crests: 5
 [  90.00] chat: [Mog Stocker]   stored High Kindred's Crests: 0
 [  90.00] chat: [Mog Stocker]   stored Sacred Kindred's Crests: 0
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ---- orbs.lua
 return {"Cloudy Orb", "Phobos Orb", "Themis Orb"}
 ==== shami_edges
@@ -394,6 +522,15 @@ return {"Cloudy Orb", "Phobos Orb", "Themis Orb"}
 [  13.50]     (the addon suppressed it)
 [  14.00] out 0x05B Automated Message=false Menu ID=322 Option Index=14 Target=17400001 Target Index=501 Zone=77 _unknown1=0
 [  16.75] chat: [Mog Stocker] Microcosmic Orb did not arrive. Try //ms why, or record it with //ms record.
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ---- orbs.lua
 return {"Cloudy Orb", "Atropos Orb", "Microcosmic Orb"}
 ==== shami_orb_short
@@ -410,6 +547,15 @@ return {"Cloudy Orb", "Atropos Orb", "Microcosmic Orb"}
 [  30.00] chat: [Mog Stocker]   stored Kindred's Crests: 0
 [  30.00] chat: [Mog Stocker]   stored High Kindred's Crests: 0
 [  30.00] chat: [Mog Stocker]   stored Sacred Kindred's Crests: 0
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ---- orbs.lua
 return {"Atropos Orb"}
 ==== curio_shop_bags_full
@@ -424,7 +570,15 @@ return {"Atropos Orb"}
 ---- stock.lua
 return {["Sim item 4112"] = {stacks = 1}, ["No such item"] = {stacks = 1}}
 ---- toggles.lua
-return {curio = true}
+return {
+    ["_spending_off"] = true,
+    ["curio"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== curio_shop
 [   1.00] chat: [Mog Stocker] Skipped: Sim item 6311 (short 21, not enough gil)
 [   1.00] chat: [Mog Stocker] Buying 12x Sim item 4112, 12x Sim item 5308, 3x Sim item 6311 for about 95850 gil. Hold still for a moment.
@@ -457,7 +611,15 @@ return {curio = true}
 ---- stock.lua
 return {["Sim item 4112"] = {enabled = true, stacks = 1}, ["Sim item 6311"] = {stacks = 2}, ["Sim item 5308"] = {stacks = 1}}
 ---- toggles.lua
-return {curio = true}
+return {
+    ["_spending_off"] = true,
+    ["curio"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== limbus_click
 [   1.00] chat: [Mog Stocker] Clicking ??? in Apollyon.
 [   1.00] out 0x01A Category=0 Param=0 Target=17200649 Target Index=649
@@ -468,6 +630,15 @@ return {
     ["Simtester"] = {
         ["Apollyon"] = {backoff = 0, received = 1765400008},
     },
+}
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
 }
 ==== commands
 [   2.00] command: //ms why
@@ -516,6 +687,15 @@ return {
 [   2.00] chat: [Mog Stocker] 6. Aster planchette [missing], rocks in inventory: 0
 ---- gems.lua
 return {"Avatar phantom gem"}
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ---- orbs.lua
 return {"Cloudy Orb"}
 ==== malobra_fresh_approach
@@ -542,6 +722,15 @@ return {"Cloudy Orb"}
 [ 124.00] out 0x05B Automated Message=false Menu ID=500 Option Index=2 Target=17900001 Target Index=101 Zone=77 _unknown1=0
 [ 124.00] world: key item Macabre simulacrum (60002) received
 [ 125.25] chat: [Mog Stocker] Got Macabre simulacrum.
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== busy_in_menu_then_no_key_item
 [  10.00] world: menu closed, chat line open
 [  20.00] world: chat closed
@@ -554,6 +743,15 @@ return {"Cloudy Orb"}
 [  23.00] out 0x05B Automated Message=true Menu ID=500 Option Index=2 Target=17900001 Target Index=101 Zone=77 _unknown1=0
 [  24.00] out 0x05B Automated Message=false Menu ID=500 Option Index=2 Target=17900001 Target Index=101 Zone=77 _unknown1=0
 [  32.75] chat: [Mog Stocker] Macabre simulacrum did not arrive. If this keeps happening, //ms record a visit by hand and share record.log.
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== slow_menu_long_visit
 [   0.00] world: key item Moglophone (60000) received
 [   1.00] run false
@@ -569,6 +767,15 @@ return {"Cloudy Orb"}
 [  10.00] out 0x05B Automated Message=true Menu ID=2001 Option Index=267 Target=17800151 Target Index=151 Zone=77 _unknown1=0
 [  10.75] out 0x05B Automated Message=false Menu ID=2001 Option Index=0 Target=17800151 Target Index=151 Zone=77 _unknown1=0
 [  19.50] chat: [Mog Stocker] Moglophone II did not arrive. If this keeps happening, //ms record a visit by hand and share record.log.
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== limbus_waits_for_menu
 [  10.00] world: menu closed
 [  11.00] chat: [Mog Stocker] Clicking ??? in Apollyon.
@@ -581,6 +788,15 @@ return {
         ["Apollyon"] = {backoff = 0, received = 1765400018},
     },
 }
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== npc_silent
 [   1.00] run false
 [   1.00] chat: [Mog Stocker] Requesting Macabre simulacrum from Malobra. Hold still for a moment.
@@ -592,6 +808,15 @@ return {
 [   6.00] out 0x01A Category=0 Param=0 Target=17900001 Target Index=101
 [   8.50] out 0x01A Category=0 Param=0 Target=17900001 Target Index=101
 [  16.00] chat: [Mog Stocker] Timed out waiting for Malobra
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== curio_silent
 [   1.00] chat: [Mog Stocker] Buying 12x Sim item 4112 for about 3600 gil. Hold still for a moment.
 [   1.00] run false
@@ -604,9 +829,26 @@ return {
 ---- stock.lua
 return {["Sim item 4112"] = {stacks = 1}}
 ---- toggles.lua
-return {curio = true}
+return {
+    ["_spending_off"] = true,
+    ["curio"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== unknown_key_item
 [   1.00] chat: [Mog Stocker] Unknown key item name: Macabre simulacrum (run //ms check)
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== limbus_nothing
 [   1.00] chat: [Mog Stocker] Clicking ??? in Apollyon.
 [   1.00] out 0x01A Category=0 Param=0 Target=17200649 Target Index=649
@@ -621,8 +863,26 @@ return {
         ["Apollyon"] = {backoff = 1765407215, received = 0},
     },
 }
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== limbus_code_held
 
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== timers_by_hand
 [  25.00] world: key item Mystical canteen (60001) received
 [  26.00] chat: [Mog Stocker] Noted: Mystical canteen collected. That charge is back in 21 hours.
@@ -666,6 +926,15 @@ return {
         ["moglophone"] = {backoff = 0, taken = {1765400038}},
     },
 }
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== record_mode
 [   0.00] command: //ms record
 [   0.00] chat: [Mog Stocker] Recording ON (automation paused). Do the transaction by hand. Log: addons/mogstocker/record.log
@@ -682,6 +951,15 @@ return {
 [   6.00] run false
 [   6.00] chat: [Mog Stocker] Requesting Macabre simulacrum from Malobra. Hold still for a moment.
 [   6.00] out 0x01A Category=0 Param=0 Target=17900001 Target Index=101
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ---- record.log
 20:53:25 outgoing 0x01A zone=Ra'Kaznar Inner Court Category=0 Target=17900001 Target Index=101
     706C617965722D31
@@ -742,6 +1020,138 @@ return {
         [900] = "Bounding Belinda",
         [901] = "Bounding Belinda",
     },
+}
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
+==== new_player_spends_nothing
+[   5.00] chat: [Mog Stocker] Welcome to Mog Stocker. Nothing is spent or traded until you switch it on.
+[   5.00] chat: [Mog Stocker] These cost something, so they run only while switched on:
+[   5.00] chat: [Mog Stocker]   [off] curio        gil, for the items on your list
+[   5.00] chat: [Mog Stocker]   [off] delve        a Yggrete rock per planchette
+[   5.00] chat: [Mog Stocker]   [off] deposit      stores every seal and crest you carry
+[   5.00] chat: [Mog Stocker]   [ - ] gems         merit points, for the gems you pick (none picked)
+[   5.00] chat: [Mog Stocker]   [off] moglophone2  3,000 Odyssey segments each, up to 3
+[   5.00] chat: [Mog Stocker]   [off] neo_nyzul    your Imperial Army I.D. tag
+[   5.00] chat: [Mog Stocker]   [off] nyzul        your Imperial Army I.D. tag
+[   5.00] chat: [Mog Stocker]   [ - ] orbs         stored seals, for the orbs you pick (none picked)
+[   5.00] chat: [Mog Stocker]   [off] sinister     5,000 bayld
+[   5.00] chat: [Mog Stocker]   [off] wildskeeper  7,500 to 30,000 bayld per item, up to 6
+[   5.00] chat: [Mog Stocker] Free, on from the start: assault, canteen, limbus, moglophone
+[   5.00] chat: [Mog Stocker] Switch any of them with //ms toggle <name> on|off, or click it in the window (//ms ui).
+[   5.00] chat: [Mog Stocker] Type //ms setup to see this list again.
+[  60.00] command: //ms delve add aster
+[  60.00] chat: [Mog Stocker] Aster is already on the list.
+[  60.00] command: //ms toggle wildskeeper on
+[  60.00] chat: [Mog Stocker] wildskeeper: on (costs: 7,500 to 30,000 bayld per item, up to 6)
+[  61.00] run false
+[  61.00] chat: [Mog Stocker] Requesting Wildskeeper entry items from Dimmian. Hold still for a moment.
+[  61.00] out 0x01A Category=0 Param=0 Target=17600001 Target Index=301
+[  61.50] in  0x034 Menu ID=700 NPC=17600001 Zone=77
+[  61.50]     (the addon suppressed it)
+[  62.00] out 0x05B Automated Message=false Menu ID=700 Option Index=14 Target=17600001 Target Index=301 Zone=77 _unknown1=0
+[  62.00] world: key item Brier-proof net (60003) received
+[  62.00] world: key item Compass of transference (60004) received
+[  62.00] world: key item Magma mitigation set (60005) received
+[  62.00] world: key item Resurrection retardant axe (60006) received
+[  62.00] world: key item Insulator tablet (60007) received
+[  62.00] world: key item Anti-glaciation gear (60008) received
+[  64.25] chat: [Mog Stocker] Got Brier-proof net, Compass of transference, Magma mitigation set, Resurrection retardant axe, Insulator tablet, Anti-glaciation gear.
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["wildskeeper"] = true,
+}
+==== new_player_free_job
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Requesting Moglophone from ???. Hold still for a moment.
+[   1.00] out 0x01A Category=0 Param=0 Target=17800151 Target Index=151
+[   1.50] in  0x034 Menu ID=2001 NPC=17800151 Zone=77
+[   1.50]     (the addon suppressed it)
+[   2.00] out 0x05B Automated Message=true Menu ID=2001 Option Index=1 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[   2.75] out 0x05B Automated Message=false Menu ID=2001 Option Index=4 Target=17800151 Target Index=151 Zone=77 _unknown1=0
+[   2.75] world: key item Moglophone (60000) received
+[   4.00] chat: [Mog Stocker] Noted: Moglophone collected. That charge is back in 21 hours.
+[   5.00] chat: [Mog Stocker] Welcome to Mog Stocker. Nothing is spent or traded until you switch it on.
+[   5.00] chat: [Mog Stocker] These cost something, so they run only while switched on:
+[   5.00] chat: [Mog Stocker]   [off] curio        gil, for the items on your list
+[   5.00] chat: [Mog Stocker]   [off] delve        a Yggrete rock per planchette
+[   5.00] chat: [Mog Stocker]   [off] deposit      stores every seal and crest you carry
+[   5.00] chat: [Mog Stocker]   [ - ] gems         merit points, for the gems you pick (none picked)
+[   5.00] chat: [Mog Stocker]   [off] moglophone2  3,000 Odyssey segments each, up to 3
+[   5.00] chat: [Mog Stocker]   [off] neo_nyzul    your Imperial Army I.D. tag
+[   5.00] chat: [Mog Stocker]   [off] nyzul        your Imperial Army I.D. tag
+[   5.00] chat: [Mog Stocker]   [ - ] orbs         stored seals, for the orbs you pick (none picked)
+[   5.00] chat: [Mog Stocker]   [off] sinister     5,000 bayld
+[   5.00] chat: [Mog Stocker]   [off] wildskeeper  7,500 to 30,000 bayld per item, up to 6
+[   5.00] chat: [Mog Stocker] Free, on from the start: assault, canteen, limbus, moglophone
+[   5.00] chat: [Mog Stocker] Switch any of them with //ms toggle <name> on|off, or click it in the window (//ms ui).
+[   5.00] chat: [Mog Stocker] Type //ms setup to see this list again.
+---- timers.lua
+-- per character: [name][timer key] = {taken = {unix times collected}, backoff = unix time}
+return {
+    ["Simtester"] = {
+        ["moglophone"] = {backoff = 0, taken = {1765400004}},
+    },
+}
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+}
+---- visits.log
+2025-12-10 20:53:21 ??? menu=2001 held=0 params=0 0 0 0 0 0 0 0
+==== unreadable_switches_spend_nothing
+[   5.00] chat: [Mog Stocker] Your saved switches (toggles.lua) could not be read, so everything that costs something is off.
+[   5.00] chat: [Mog Stocker] These cost something, so they run only while switched on:
+[   5.00] chat: [Mog Stocker]   [off] curio        gil, for the items on your list
+[   5.00] chat: [Mog Stocker]   [off] delve        a Yggrete rock per planchette
+[   5.00] chat: [Mog Stocker]   [off] deposit      stores every seal and crest you carry
+[   5.00] chat: [Mog Stocker]   [ - ] gems         merit points, for the gems you pick (none picked)
+[   5.00] chat: [Mog Stocker]   [off] moglophone2  3,000 Odyssey segments each, up to 3
+[   5.00] chat: [Mog Stocker]   [off] neo_nyzul    your Imperial Army I.D. tag
+[   5.00] chat: [Mog Stocker]   [off] nyzul        your Imperial Army I.D. tag
+[   5.00] chat: [Mog Stocker]   [ - ] orbs         stored seals, for the orbs you pick (none picked)
+[   5.00] chat: [Mog Stocker]   [off] sinister     5,000 bayld
+[   5.00] chat: [Mog Stocker]   [off] wildskeeper  7,500 to 30,000 bayld per item, up to 6
+[   5.00] chat: [Mog Stocker] Free, on from the start: assault, canteen, limbus, moglophone
+[   5.00] chat: [Mog Stocker] Switch any of them with //ms toggle <name> on|off, or click it in the window (//ms ui).
+[   5.00] chat: [Mog Stocker] Type //ms setup to see this list again.
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+}
+==== upgrade_keeps_switches
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Requesting Wildskeeper entry items from Dimmian. Hold still for a moment.
+[   1.00] out 0x01A Category=0 Param=0 Target=17600001 Target Index=301
+[   1.50] in  0x034 Menu ID=700 NPC=17600001 Zone=77
+[   1.50]     (the addon suppressed it)
+[   2.00] out 0x05B Automated Message=false Menu ID=700 Option Index=14 Target=17600001 Target Index=301 Zone=77 _unknown1=0
+[   2.00] world: key item Brier-proof net (60003) received
+[   2.00] world: key item Compass of transference (60004) received
+[   2.00] world: key item Magma mitigation set (60005) received
+[   2.00] world: key item Resurrection retardant axe (60006) received
+[   2.00] world: key item Insulator tablet (60007) received
+[   2.00] world: key item Anti-glaciation gear (60008) received
+[   4.25] chat: [Mog Stocker] Got Brier-proof net, Compass of transference, Magma mitigation set, Resurrection retardant axe, Insulator tablet, Anti-glaciation gear.
+[   5.00] run false
+[   5.00] chat: [Mog Stocker] Trading Alizarin Yggrete rock to Anomaly Expert. Hold still for a moment.
+[   5.00] out 0x036 Item Count 1=1 Item Index 1=1 Number of Items=1 Target=17600002 Target Index=302
+[  20.00] chat: [Mog Stocker] Timed out waiting for Anomaly Expert
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = false,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
 }
 ==== peculiar_foes
 [  10.00] in  0x111 RoE Quest ID 1=4001
@@ -812,7 +1222,13 @@ return {
 }
 ---- toggles.lua
 return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
     ["foes"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
 }
 ==== npc_answers_late
 [   1.00] run false
@@ -828,12 +1244,30 @@ return {
 [   8.00] out 0x05B Automated Message=true Menu ID=1 Option Index=2 Target=17700001 Target Index=101 Zone=276 _unknown1=0
 [   9.00] out 0x05B Automated Message=false Menu ID=1 Option Index=2 Target=17700001 Target Index=101 Zone=276 _unknown1=0
 [  10.25] chat: [Mog Stocker] Got Macabre simulacrum.
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== npc_silent_walk_away
 [   1.00] run false
 [   1.00] chat: [Mog Stocker] Requesting Macabre simulacrum from Malobra. Hold still for a moment.
 [   1.00] out 0x01A Category=0 Param=0 Target=17700001 Target Index=101
 [   2.00] world: Malobra now 20 yalms away
 [  16.00] chat: [Mog Stocker] Timed out waiting for Malobra
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== stuck_then_reset
 [   1.00] run false
 [   1.00] chat: [Mog Stocker] Requesting Macabre simulacrum from Malobra. Hold still for a moment.
@@ -855,11 +1289,29 @@ return {
 [  45.00] to the client 0x052 0000000000000000
 [  45.00] to the client 0x052 0000000001000000
 [  45.00] chat: [Mog Stocker] Reset: the visit is cancelled and the conversation closed. NPC visits wait a minute. If you still cannot move, zone or relog.
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== trade_item_in_bazaar
 [   1.00] chat: [Mog Stocker] Alizarin Yggrete rock is equipped or in your bazaar, so it was not traded.
 [  31.00] run false
 [  31.00] chat: [Mog Stocker] Trading Alizarin Yggrete rock to Anomaly Expert. Hold still for a moment.
 [  31.00] out 0x036 Item Count 1=1 Item Index 1=1 Number of Items=1 Target=17600002 Target Index=302
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== visit_breaks
 [   1.00] run false
 [   1.00] chat: [Mog Stocker] Requesting Macabre simulacrum from Malobra. Hold still for a moment.
@@ -867,13 +1319,22 @@ return {
 [   1.50] in  0x034 Menu ID=1 NPC=17700001 Zone=276 params=0,0,0,0,0,0,0,0
 [   1.50]     (the addon suppressed it)
 [   2.00] out 0x05B Automated Message=true Menu ID=1 Option Index=1 Target=17700001 Target Index=101 Zone=276 _unknown1=0
-[   2.00] LUA ERROR: /home/claude/mogstocker/tools/sim/scenarios.lua:708: simulated failure while answering the menu
+[   2.00] LUA ERROR: simulated failure while answering the menu
 [  62.00] chat: [Mog Stocker] The visit to Malobra stopped part-way, so it was dropped. If you cannot move: //ms reset
 [  90.00] command: //ms status
 [  90.00] chat: [Mog Stocker] enabled=true paused=false recording=false range=5.5 zone=Ra'Kaznar Inner Court
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== one_part_breaks
 [   0.00] in  0x111 RoE Quest ID 1=4001
-[   6.00] chat: [Mog Stocker] Error in Unity NMs (the rest keeps running): /home/claude/mogstocker/tools/sim/scenarios.lua:721: simulated failure in the mob list
+[   6.00] chat: [Mog Stocker] Error in Unity NMs (the rest keeps running): simulated failure in the mob list
 [   6.00] chat: [Mog Stocker] Setting the objective Peculiar Foes XI (Qufim Island, G-8).
 [   6.00] out 0x10C RoE Quest=3799
 ---- unm_active.lua
@@ -887,10 +1348,19 @@ return {
         [3799] = "XI",
     },
 }
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== commands_all
 [   0.00] in  0x111 RoE Quest ID 1=817 RoE Quest ID 2=4001
 [   2.00] command: //ms bogus
-[   2.00] chat: [Mog Stocker] //ms on|off|resume|reset|now|status|why|check|ki <name>|record [off]|chatlog on|off|stock add|remove|list|gem add|remove|list|known|verify|delve add|remove|list|verify|orb add|remove|list|known|seals|verify|click on|off|toggle|ui|selftest|timer|unm here|find|check|foes
+[   2.00] chat: [Mog Stocker] //ms setup|on|off|resume|reset|now|status|why|check|ki <name>|record [off]|chatlog on|off|stock add|remove|list|gem add|remove|list|known|verify|delve add|remove|list|verify|orb add|remove|list|known|seals|verify|click on|off|toggle|ui|selftest|timer|unm here|find|check|foes
 [   2.50] command: //ms off
 [   2.50] settings saved
 [   2.50] chat: [Mog Stocker] Auto-restock off
@@ -1126,7 +1596,7 @@ return {
 [  33.00] chat: [Mog Stocker]   foes         on
 [  33.00] chat: [Mog Stocker] //ms toggle <name> on|off
 [  33.50] command: //ms toggle gems on
-[  33.50] chat: [Mog Stocker] gems: on
+[  33.50] chat: [Mog Stocker] gems: on (costs: merit points, for the gems you pick)
 [  34.00] command: //ms toggle nonsense on
 [  34.00] chat: [Mog Stocker]   curio        off
 [  34.00] chat: [Mog Stocker]   moglophone   on
@@ -1197,8 +1667,22 @@ return {
 [  40.00] to the client 0x052 0000000000000000
 [  40.00] to the client 0x052 0000000001000000
 [  40.00] chat: [Mog Stocker] Reset: the visit is cancelled and the conversation closed. NPC visits wait a minute. If you still cannot move, zone or relog.
-[  40.50] command: //ms selftest
-[  40.50] chat: [Mog Stocker] Self-test: 251 checks, 0 problem(s).
+[  40.50] command: //ms setup
+[  40.50] chat: [Mog Stocker] These cost something, so they run only while switched on:
+[  40.50] chat: [Mog Stocker]   [off] curio        gil, for the items on your list
+[  40.50] chat: [Mog Stocker]   [on ] delve        a Yggrete rock per planchette
+[  40.50] chat: [Mog Stocker]   [on ] deposit      stores every seal and crest you carry
+[  40.50] chat: [Mog Stocker]   [on ] gems         merit points, for the gems you pick
+[  40.50] chat: [Mog Stocker]   [on ] moglophone2  3,000 Odyssey segments each, up to 3
+[  40.50] chat: [Mog Stocker]   [off] neo_nyzul    your Imperial Army I.D. tag
+[  40.50] chat: [Mog Stocker]   [off] nyzul        your Imperial Army I.D. tag
+[  40.50] chat: [Mog Stocker]   [on ] orbs         stored seals, for the orbs you pick
+[  40.50] chat: [Mog Stocker]   [on ] sinister     5,000 bayld
+[  40.50] chat: [Mog Stocker]   [on ] wildskeeper  7,500 to 30,000 bayld per item, up to 6
+[  40.50] chat: [Mog Stocker] Free, on from the start: assault, canteen, limbus, moglophone
+[  40.50] chat: [Mog Stocker] Switch any of them with //ms toggle <name> on|off, or click it in the window (//ms ui).
+[  41.00] command: //ms selftest
+[  41.00] chat: [Mog Stocker] Self-test: 251 checks, 0 problem(s).
 ---- stock.lua
 return {
 }
@@ -1230,8 +1714,14 @@ return {
 }
 ---- toggles.lua
 return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
     ["gems"] = true,
     ["limbus"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
 }
 ---- orbs.lua
 return {

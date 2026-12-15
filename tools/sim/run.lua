@@ -36,7 +36,13 @@ sim.files = function(files)
         f:close()
     end
 end
-sim.start = function() sim.load_addon(addon) end
+-- Scenarios run as a player from before 0.3.0, whose spending switches are on, unless they say sim.fresh = true
+-- (a first install, with no saved files).
+sim.start = function()
+    local f = io.open(dir .. '/toggles.lua')
+    if f then f:close() elseif not sim.fresh then sim.files({['toggles.lua'] = 'return {}'}) end
+    sim.load_addon(addon)
+end
 
 sc.run(sim)
 

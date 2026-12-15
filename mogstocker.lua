@@ -1,6 +1,7 @@
+-- Mog Stocker. Copyright (c) 2026, RagnAsura. BSD 3-Clause License: see LICENSE.
 _addon.name     = 'mogstocker'
 _addon.author   = 'RagnAsura'
-_addon.version  = '0.2.2'
+_addon.version  = '0.3.0'
 _addon.commands = {'mogstocker', 'ms', 'restock', 'rs'}
 
 require('luau')
@@ -14,6 +15,7 @@ local delve_data = require('delve_data')
 local unm_data = require('unm_data')
 local orb_data = require('orb_data')
 local foes_data = require('foes_data')       -- the fifteen Peculiar Foes objectives, one per zone
+local spending = require('spending')         -- what each switch can cost; those start switched off
 local roe_data = require('roe_data')         -- Records of Eminence objectives kept set (Ambuscade primers)
 local ui_ok, ui = pcall(require, 'mogstocker_ui')        -- the clickable window, plain (texts library); optional
 local nui_ok, nui_ui = pcall(require, 'mogstocker_nui')  -- the same window in the game's own style; needs libs/_mogstocker.dll
@@ -99,11 +101,30 @@ local function save_limbus()
 end
 
 -- On/off switches for each automatic job (set in the //ms ui window), kept in toggles.lua.
--- Everything is on unless switched off, except the ones in off_by_default.
+-- What is free is on unless switched off; what costs something (spending.lua) is off until switched on.
 local toggles_path = saved_path('toggles.lua')
 local toggles = store.load(toggles_path)
 local function save_toggles() store.save(toggles_path, toggles) end
-local off_by_default = {curio = true, nyzul = true, neo_nyzul = true, primer1 = true, primer2 = true}
+local off_by_default = {primer1 = true, primer2 = true}
+for name, s in pairs(spending) do if not s.listed then off_by_default[name] = true end end
+
+-- Before 0.3.0 five of the spending switches started on. A saved switch file from then (it has no `_spending_off`
+-- mark) belongs to someone already using them, so they are written down as on and nothing changes for that player.
+-- No file, or one that cannot be read, is treated as a new player: everything that spends stays off.
+local new_player = false     -- or 'new', or 'damaged' when the file is there but cannot be read
+if not toggles._spending_off then
+    if loadfile(toggles_path) then
+        for _, name in ipairs({'moglophone2', 'wildskeeper', 'sinister', 'delve', 'deposit'}) do
+            if toggles[name] == nil then toggles[name] = true end
+        end
+    else
+        local f = io.open(toggles_path)
+        new_player = f and 'damaged' or 'new'
+        if f then f:close() end
+    end
+    toggles._spending_off = true
+    save_toggles()
+end
 -- Switches of which only one may be on: turning one on turns the other off. Both Nyzul Isle modes give the
 -- same key item, so the addon could not keep both stocked.
 local exclusive = {nyzul = 'neo_nyzul', neo_nyzul = 'nyzul'}
@@ -573,6 +594,7 @@ local ms = {
     stock = stock, timer_defs = timer_defs, timer_rec = timer_rec, timer_reported = timer_reported,
     timer_state = timer_state, toggle_on = toggle_on, toggles = toggles, set_toggle = set_toggle, ui = ui,
     ui_ok = ui_ok, unm_data = unm_data, unm_id_of = unm_id_of, unms_in = unms_in,
+    spending = spending, new_player = new_player, refresh_ui = refresh_ui,
     roe_data = roe_data, foes_data = foes_data, foe_in = foes.foe_in, foe_label = foes.label,
     zone_name = zone_name,
 }
@@ -584,6 +606,7 @@ local command_groups = {
     require('commands.gems_delve')(ms),
     require('commands.unity')(ms),
     require('commands.reset')(ms),
+    require('commands.setup')(ms),
     require('commands.foes')(ms),
     require('commands.timers_orbs')(ms),
     require('commands.switches')(ms),
@@ -599,7 +622,7 @@ windower.register_event('addon command', function(cmd, ...)
         if group(cmd, args) then handled = true; break end
     end
     if not handled then
-            say('//ms on|off|resume|reset|now|status|why|check|ki <name>|record [off]|chatlog on|off|stock add|remove|list|gem add|remove|list|known|verify|delve add|remove|list|verify|orb add|remove|list|known|seals|verify|click on|off|toggle|ui|selftest|timer|unm here|find|check|foes')
+            say('//ms setup|on|off|resume|reset|now|status|why|check|ki <name>|record [off]|chatlog on|off|stock add|remove|list|gem add|remove|list|known|verify|delve add|remove|list|verify|orb add|remove|list|known|seals|verify|click on|off|toggle|ui|selftest|timer|unm here|find|check|foes')
     end
     refresh_ui()
 end)
@@ -608,7 +631,7 @@ end)
 -- lists and settings the commands do.
 local ui_api = {
         res = res, norm = norm, say = say, settings = settings,
-        toggle_get = toggle_on,
+        toggle_get = toggle_on, spending = spending,
         is_paused = function() return state.paused end,
         resume = function() state.paused = false end,
         toggle_set = function(k, v) set_toggle(k, v) end,

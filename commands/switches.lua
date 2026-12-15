@@ -5,7 +5,7 @@ return function(ms)
     local limbus_rec, norm, npcs, nui_ok = ms.limbus_rec, ms.norm, ms.npcs, ms.nui_ok
     local nui_ui, save_toggles, say, set_toggle = ms.nui_ui, ms.save_toggles, ms.say, ms.set_toggle
     local settings, toggle_on, toggles, ui, ui_ok = ms.settings, ms.toggle_on, ms.toggles, ms.ui, ms.ui_ok
-    local roe_data = ms.roe_data
+    local roe_data, spending = ms.roe_data, ms.spending
 
     return function(cmd, args)
         if cmd == 'toggle' or cmd == 'toggles' then
@@ -21,7 +21,8 @@ return function(ms)
             local which, state = norm(args[1]), norm(args[2])
             if known[which] and (state == 'on' or state == 'off') then
                 local other = set_toggle(which, state == 'on')
-                say(('%s: %s'):format(which, state))
+                local s = spending[which]
+                say(('%s: %s%s'):format(which, state, state == 'on' and s and ' (costs: ' .. s.cost .. ')' or ''))
                 if other then say(('%s: off (only one of the two can be on)'):format(other)) end
             else
                 for _, n in ipairs(names) do say(('  %-12s %s'):format(n, toggle_on(n) and 'on' or 'off')) end

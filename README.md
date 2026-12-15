@@ -67,15 +67,39 @@ the plain window instead, which does the same things.
 - [ ] `//ms check` → should say *All names resolve.*
 - [ ] `//ms gem verify` → should say *Slots match the recordings.*
 - [ ] `//ms delve verify` → should say *Matches the recorded trades.*
-- [ ] `//ms ui` opens the window: switch on what you want fetched (see 6.11). Or use the commands: `//ms add ...`, `//ms gem add ...`, `//ms delve add ...`
+- [ ] `//ms ui` opens the window: switch on what you want fetched (see 6.12). Or use the commands: `//ms add ...`, `//ms gem add ...`, `//ms delve add ...`
 
 Chat messages from the addon start with `[Mog Stocker]`. Short command: `//ms` (also `//mogstocker`; the old `//rs` and `//restock` still work).
+
+---
+
+### What it can spend
+
+**Nothing is spent, traded or handed over until you switch it on.** The first time you load it, the addon shows this
+list in chat and opens the window. `//ms setup` shows it again at any time.
+
+| Switch | What it costs you | At the start |
+|---|---|---|
+| `moglophone2` | 3,000 Odyssey segments each, up to 3 | off |
+| `wildskeeper` | 7,500 to 30,000 bayld per item, up to 6 items | off |
+| `sinister` | 5,000 bayld | off |
+| `delve` | a Yggrete rock per planchette | off |
+| `deposit` | stores every seal and crest you carry with Shami | off |
+| `nyzul`, `neo_nyzul` | your Imperial Army I.D. tag | off |
+| `curio` | gil, for the items on your list | off |
+| `gems` | merit points | on, but buys nothing until you pick a gem |
+| `orbs` | stored seals | on, but buys nothing until you pick an orb |
+| `moglophone`, `canteen`, `assault`, `limbus` | free | on |
+
+Switch one on with `//ms toggle wildskeeper on`, or click it in the window. Upgrading from before 0.3.0? Your switches
+stay exactly as they were. If the switches file is ever damaged, everything in the "off" rows goes back to off.
 
 ---
 
 ## 3. Cheat sheet
 
 ```
+ WHAT COSTS WHAT     //ms setup     (what is free, what spends, what is on)
  THE WINDOW          //ms ui        (click to switch things on and off)
  ON / OFF            //ms on        //ms off
  WHY NOTHING?        //ms why       (explains what it sees near each NPC)
@@ -160,7 +184,7 @@ Rules, in order:
 
 ### 6.2 Odyssey key items
 
-Automatic, nothing to configure. At the Pilgrim Moogle it buys **Moglophone** if you hold none, and **Moglophone II** up to 3 copies (3,000 segments each). When a purchase works and you are still short, it immediately buys the next one. Out of segments? The attempt just fails and tries again in 15 minutes.
+At the Pilgrim Moogle it takes the free **Moglophone** if you hold none. **Moglophone II** costs 3,000 segments each, so it is off until you run `//ms toggle moglophone2 on`; then it keeps 3. When a purchase works and you are still short, it immediately buys the next one. Out of segments? The attempt just fails and tries again in 15 minutes.
 
 ### 6.3 Phantom gems
 
@@ -187,7 +211,7 @@ Automatic, nothing to configure. At the Pilgrim Moogle it buys **Moglophone** if
  //ms delve verify          shows the rock and key item found for every color
 ```
 
-Within range of the Anomaly Expert it trades **one Yggrete rock** for each listed color whose planchette you lack. You get an echo first. Trading stays off unless the rocks and planchettes it finds match the two recorded trades.
+Off until you run `//ms toggle delve on`. Within range of the Anomaly Expert it trades **one Yggrete rock** for each listed color whose planchette you lack. You get an echo first. Trading stays off unless the rocks and planchettes it finds match the two recorded trades.
 
 ### 6.5 Unity NM objectives (Records of Eminence)
 
@@ -253,7 +277,7 @@ Both come back **21 hours** after you collect them, and you can hold only one of
 Shami stores your Beastmen's Seals, Kindred's Seals and the three kinds of crest, and sells battlefield orbs for them.
 
 ```
- you walk up to Shami ──► seals / crests in your bag?  ──► deposits them (up to 8 stacks per trade)
+ you walk up to Shami ──► seals / crests in your bag, and `deposit` switched on? ──► deposits them (up to 8 stacks per trade)
                      └──► a listed orb missing and affordable? ──► buys it
 ```
 
@@ -352,19 +376,19 @@ A clickable window with two tabs. Everything in it edits the same lists and swit
  ┌──────────────────────────────────────────────────────────────────┐
  │ MOG STOCKER   [*Automation*] [ Curio shop ]   [Close]            │
  │ Click a row to switch it on or off.                              │
- │ KEY ITEMS: fetched automatically when you are near the NPC       │
+ │ FREE: done automatically when you are near                       │
  │ [x] Moglophone: Pilgrim Moogle, Rabao (every 21 h)               │
  │ [x] Mystical canteen: Incantrix, Reisenjima (3 stored)           │
- │ [x] Wildskeeper Reives: all six items, Dimmian                   │
- │ CHOOSE WHAT YOU WANT (click [+ choose] to open a list)           │
- │ [x] Delve planchettes (Anomaly Expert)  (6 chosen)  [+] choose   │
+ │ COSTS SOMETHING: only what you switch on                         │
+ │ [ ] Wildskeeper items, Dimmian (up to 30,000 bayld each)         │
+ │ [ ] Delve planchettes (trades a rock)   (6 chosen)  [+] choose   │
  │ [x] Phantom gems (merit points)         (0 chosen)  [+] choose   │
  │ ...                                                              │
  └──────────────────────────────────────────────────────────────────┘
 ```
 
 **Automation tab**
-- One row per automatic job: click it to switch it on or off. **Everything starts on except the Curio shop, the two Nyzul Isle rows** (only one of which can be on at a time) **and the two Ambuscade primer rows.**
+- One row per automatic job: click it to switch it on or off. **What is free starts on; what costs something starts off** and says what it costs (see *What it can spend* in section 2). Only one of the two Nyzul Isle rows can be on at a time. The two Ambuscade primer rows also start off.
 - **Delve, phantom gems and Shami orbs** have a master switch and a list you open with `[+] choose`. Delve starts with all six colors chosen; the gem and orb lists start empty, because they spend merit points and seals.
 - **Unity NM objectives:** choose `junction`, `zone` or `off`, and whether to cancel them after you zone.
 - **Peculiar Foes:** one row, on by default.
@@ -434,6 +458,7 @@ The window and the commands change the same switches and lists, and the window r
 | `//ms on` / `off` | Turn automation on or off (saved) |
 | `//ms resume` | Un-pause after a "make room" pause |
 | `//ms now` | Clear retry timers and any pause |
+| `//ms setup` | What is free, what costs something, and which of it is on |
 | `//ms reset` | Stuck in a conversation? Cancels the visit and frees your character |
 | `//ms status` | Zone, status, enabled / paused / recording |
 | `//ms why` | For each NPC in this zone: found? distance? job needed? wait left? |
@@ -495,7 +520,7 @@ Saved in `addons/mogstocker/data/settings.xml` (change a few with the commands a
 ```
  addons/mogstocker/
  ├─ mogstocker.lua       the addon
- ├─ commands/            the //ms commands, in eight files (the addon needs this folder)
+ ├─ commands/            the //ms commands, in nine files (the addon needs this folder)
  ├─ npc_data.lua         which NPCs, zones, and menu steps
  ├─ DEVELOPING.md        notes for changing the code (limits, checks, how to add things)
  ├─ tools/preflight.py   static checks to run before a change is used
@@ -516,6 +541,8 @@ Saved in `addons/mogstocker/data/settings.xml` (change a few with the commands a
  ├─ delve_data.lua       Delve rock/planchette recordings
  ├─ orb_data.lua         Shami's orbs, costs and menu layout
  ├─ unm_data.lua         the 56 Unity NMs, with their objective ids
+ ├─ spending.lua         what each switch can cost; those start switched off
+ ├─ LICENSE              BSD 3-Clause
  ├─ roe_data.lua         Records of Eminence objectives kept set (the Ambuscade primers)
  ├─ foes_data.lua        the 15 Peculiar Foes: objective id, zone, map square
  │
@@ -609,3 +636,11 @@ The log holds the exact menu choices and packets, which get turned into replay s
 - Curio submenus beyond the first four (keys and similar) are not in the catalog.
 - The window is a first version: it is untested in game, and some rows (such as sorting or searching the Curio items) are still plain.
 - **The game-style window** is written but untested, and the DLL has not been built or run by anyone yet.
+
+---
+
+## License
+
+Mog Stocker is copyright (c) 2026, RagnAsura, under the BSD 3-Clause License: use it, change it and share it, as long as
+the copyright notice stays with it. It comes with no warranty. See [LICENSE](LICENSE). The nui library in `plugin/nui/`
+is by jintawk, under its own BSD 3-Clause License (`plugin/nui/LICENSE`).

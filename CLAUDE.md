@@ -24,6 +24,8 @@ through recorded menu packets. Author: RagnAsura. Read `HANDOFF.md` first (what 
   recording (`record.log`), a table the project supplied, or the game's own resources. If it is not known, say so and ask
   for a recording (`//ms record`).
 - Never edit anything under `plugin/nui/`: it is the third-party nui library, copied unchanged (BSD licence).
+- **Never let anything that spends, trades or hands over items start switched on.** Add its switch to `spending.lua` with
+  the cost.
 - Never send an untested change to the game as if it were tested. Say what was and was not run.
 
 ## Where things are

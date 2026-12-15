@@ -50,9 +50,11 @@ function M.new(api, st)
     ------------------------------------------------------------------
     -- Automation tab
     ------------------------------------------------------------------
-    local function toggle_row(key, label)
+    -- costs = true: say after the label what it costs (spending.lua)
+    local function toggle_row(key, label, costs)
         local on = api.toggle_get(key)
         local f = function() api.toggle_set(key, not on) end
+        if costs then label = ('%s (%s)'):format(label, api.spending[key].short) end
         return line({{check(on), f}, {label, f}}, on and C.on or C.off)
     end
 
@@ -85,28 +87,26 @@ function M.new(api, st)
             rows[#rows + 1] = line({{'[Resume]', function() api.resume() end},
                 {'  paused (a Curio order needed room in your bag)'}}, C.warn)
         end
-        rows[#rows + 1] = line({{'KEY ITEMS: fetched automatically when you are near the NPC'}}, C.head)
-        rows[#rows + 1] = toggle_row('moglophone',  'Moglophone: Pilgrim Moogle, Rabao (every 21 h)')
-        rows[#rows + 1] = toggle_row('moglophone2', 'Moglophone II: keep 3 (3,000 segments each)')
-        rows[#rows + 1] = toggle_row('canteen',     'Mystical canteen: Incantrix, Reisenjima (3 stored)')
-        rows[#rows + 1] = toggle_row('sinister',    'Sinister Reign: Macabre simulacrum, Malobra')
-        rows[#rows + 1] = toggle_row('wildskeeper', 'Wildskeeper Reives: all six items, Dimmian')
-        rows[#rows + 1] = toggle_row('assault',     'Assault: Imperial Army I.D. tag, Rytaal (Whitegate)')
-        rows[#rows + 1] = toggle_row('nyzul',       'Nyzul Isle orders: Sorrowful Sage (takes an I.D. tag)')
-        rows[#rows + 1] = toggle_row('neo_nyzul',   'Neo Nyzul Isle orders: Sorrowful Sage (one mode at a time)')
-        rows[#rows + 1] = line({{'RECORDS OF EMINENCE: objectives kept set while you hold no reward'}}, C.head)
-        rows[#rows + 1] = toggle_row('primer1',     'Ambuscade Primer Vol. 1 (you still defeat the Mamool Ja)')
-        rows[#rows + 1] = toggle_row('primer2',     'Ambuscade Primer Vol. 2 (you still defeat the birds)')
-        rows[#rows + 1] = line({{'CHOOSE WHAT YOU WANT (click [+ choose] to open a list)'}}, C.head)
-        list_rows(rows, 'delve', 'Delve planchettes (Anomaly Expert)', api.delve_colors, api.delves, api.save_delves)
-        list_rows(rows, 'gems', 'Phantom gems (merit points)', api.gem_names(), api.gems, api.save_gems, api.gem_label)
-        rows[#rows + 1] = line({{'SHAMI, PORT JEUNO'}}, C.head)
-        rows[#rows + 1] = toggle_row('deposit', 'Deposit seals and crests automatically')
         local orb_names = {}
         for _, o in ipairs(api.orb_list) do orb_names[#orb_names + 1] = o.name end
-        list_rows(rows, 'orbs', 'Buy orbs with the stored seals', orb_names, api.orbs, api.save_orbs)
-        rows[#rows + 1] = line({{'OTHER'}}, C.head)
-        rows[#rows + 1] = toggle_row('limbus', 'Limbus ??? : click once a week for the Apollyon / Temenos Code')
+        rows[#rows + 1] = line({{'FREE: done automatically when you are near'}}, C.head)
+        rows[#rows + 1] = toggle_row('moglophone',  'Moglophone: Pilgrim Moogle, Rabao (every 21 h)')
+        rows[#rows + 1] = toggle_row('canteen',     'Mystical canteen: Incantrix, Reisenjima (3 stored)')
+        rows[#rows + 1] = toggle_row('assault',     'Assault: Imperial Army I.D. tag, Rytaal (Whitegate)')
+        rows[#rows + 1] = toggle_row('limbus',      'Limbus ???: weekly Apollyon / Temenos Code')
+        rows[#rows + 1] = line({{'COSTS SOMETHING: only what you switch on'}}, C.head)
+        rows[#rows + 1] = toggle_row('moglophone2', 'Moglophone II: keep 3', true)
+        rows[#rows + 1] = toggle_row('wildskeeper', 'Wildskeeper items, Dimmian', true)
+        rows[#rows + 1] = toggle_row('sinister',    'Sinister Reign entry, Malobra', true)
+        rows[#rows + 1] = toggle_row('deposit',     'Shami: deposit seals and crests', true)
+        rows[#rows + 1] = toggle_row('nyzul',       'Nyzul Isle orders: Sorrowful Sage', true)
+        rows[#rows + 1] = toggle_row('neo_nyzul',   'Neo Nyzul Isle orders, or this', true)
+        list_rows(rows, 'delve', 'Delve planchettes (trades a rock)', api.delve_colors, api.delves, api.save_delves)
+        list_rows(rows, 'gems', 'Phantom gems (merit points)', api.gem_names(), api.gems, api.save_gems, api.gem_label)
+        list_rows(rows, 'orbs', 'Shami orbs (stored seals)', orb_names, api.orbs, api.save_orbs)
+        rows[#rows + 1] = line({{'RECORDS OF EMINENCE: sets objectives only, spends nothing'}}, C.head)
+        rows[#rows + 1] = toggle_row('primer1',     'Ambuscade Primer Vol. 1 (you still defeat the Mamool Ja)')
+        rows[#rows + 1] = toggle_row('primer2',     'Ambuscade Primer Vol. 2 (you still defeat the birds)')
         local mode = api.settings.unm_mode
         local parts = {{'Unity NM objectives:  '}}
         for _, m in ipairs({'junction', 'zone', 'off'}) do
