@@ -132,7 +132,8 @@ function sim.build_resources(root, opts)
     end
     add_zone(zone_id, 'Sim nowhere')
     res.roe_objectives = {}
-    for _, r in ipairs(data('roe_data')) do res.roe_objectives[r.objective] = {id = r.objective, en = r.label:gsub(' %(.*', '')} end
+    for _, r in ipairs(data('roe_data')) do res.roe_objectives[r.objective] = {id = r.objective, en = r.label,
+        endesc = 'Vanquish experience-yielding sim ' .. r.toggle .. ' in non-Legion areas.'} end
     for _, f in ipairs(data('foes_data')) do
         if not zone_by_name[f.zone] then zone_id = zone_id + 1; add_zone(zone_id, f.zone) end
         res.roe_objectives[f.id] = {id = f.id, en = 'Peculiar Foes ' .. f.number .. ' (M)'}
@@ -220,6 +221,7 @@ end
 sim.dispatch = dispatch
 
 local parsed, packet_n = {}, 0
+sim.last_in = {}        -- [packet id] = the latest one, as Windower keeps them
 -- an incoming packet: `fields` is what packets.parse returns, `params` the eight uint32 menu parameters
 function sim.incoming(id, fields, params, injected)
     packet_n = packet_n + 1
@@ -233,7 +235,8 @@ function sim.incoming(id, fields, params, injected)
     for _ = #bytes + 1, 0x40 do bytes[#bytes + 1] = 0 end
     local data = string.char(unpack(bytes))
     parsed[data] = fields
-    note('in  0x%03X %s%s%s', id, fields_text(fields), params and (' params=' .. table.concat(params, ',')) or '',
+    sim.last_in[id] = data
+    note('in  0x%03X %s%s%s', id, fields.note or fields_text(fields), params and (' params=' .. table.concat(params, ',')) or '',
          injected and ' (injected)' or '')
     local blocked = dispatch('incoming chunk', id, data, data, injected or false)
     if blocked then note('    (the addon suppressed it)') end
@@ -315,7 +318,7 @@ function sim.install(addon_dir)
     pairs = sorted_pairs
     _addon = {}
     windower = {
-        packets = {inject_incoming = function(id, data) note('to the client 0x%03X %s', id, data:hex()) end},
+        packets = {last_incoming = function(id) return sim.last_in[id] end, inject_incoming = function(id, data) note('to the client 0x%03X %s', id, data:hex()) end},
         addon_path = addon_dir .. '/',
         add_to_chat = function(_, msg) note('chat: %s', msg) end,
         register_event = function(name, fn)

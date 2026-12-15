@@ -769,6 +769,63 @@ add('one_part_breaks', function(sim)
     windower.ffxi.get_mob_array = real
 end)
 
+-- the list of what is done: each way an entry gets on it and off it again
+local function foes_server(sim)
+    local s = {active = {4001}, refuse = {}}
+    function s.send()
+        local f = {}
+        for i, id in ipairs(s.active) do f['RoE Quest ID ' .. i] = id end
+        sim.incoming(0x111, f)
+    end
+    function s.drop(q)
+        for i, id in ipairs(s.active) do if id == q then table.remove(s.active, i); return end end
+    end
+    function s.flags(ids)                                         -- 0x112, Order 3: objectives 3072 to 4095
+        local bytes = {}
+        for i = 1, 128 do bytes[i] = 0 end
+        for _, id in ipairs(ids) do
+            local n = id - 3072
+            bytes[math.floor(n / 8) + 1] = bytes[math.floor(n / 8) + 1] + 2 ^ (n % 8)
+        end
+        sim.incoming(0x112, {Order = 3, ['RoE Quest Bitfield'] = string.char(unpack(bytes)), note = 'flags for ' .. table.concat(ids, ' ')})
+    end
+    sim.on_outgoing = function(id, f)
+        local q = f['RoE Quest']
+        if id == 0x10C and not s.refuse[q] then s.active[#s.active + 1] = q; coroutine.schedule(s.send, 0.5)
+        elseif id == 0x10D then s.drop(q); coroutine.schedule(s.send, 0.5) end
+    end
+    return s
+end
+add('foes_done_list', function(sim)
+    sim.world.zone = 'Wajaom Woodlands'
+    local s = foes_server(sim)
+    s.send()                                                      -- sent before the addon loads: a reload mid-zone
+    s.flags({3789, 3799})
+    sim.start()
+    sim.run(10)                                                   -- sets I (3789) all the same
+    sim.command('foes')                                           -- I and XI: maybe done
+    sim.command('record')
+    s.drop(3789); s.send()
+    sim.run(5)                                                    -- won while recording: counts
+    sim.command('record off')
+    sim.zone_to('Mount Zhayolm')
+    sim.run(10)                                                   -- sets II (3790)
+    s.drop(3790); sim.outgoing(0x10D, {['RoE Quest'] = 3790}); s.send()
+    sim.run(40)                                                   -- cancelled by hand: not done, not set again
+    s.refuse[3799] = true
+    sim.zone_to('Qufim Island')
+    sim.run(50)                                                   -- refused: down as done
+    sim.command('foes done XV')
+    sim.command('foes todo XV')
+    sim.command('foes done')
+    sim.command('foes')
+    sim.zone_to('Wajaom Woodlands')                               -- accepted again: a new cycle, the list starts over
+    s.flags({3799})
+    sim.run(10)
+    sim.command('foes')
+    sim.command('foes done XII')
+end)
+
 add('commands_all', function(sim)
     sim.world.zone = 'East Ronfaure'
     sim.add_mob({id = 17100001, index = 701, name = 'Ethereal Junction', dist = 8})

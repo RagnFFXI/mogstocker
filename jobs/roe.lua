@@ -9,6 +9,15 @@ return function(ms)
 
     local tried = {}    -- [objective id] = {at = last try, n = tries since it was last seen set, warned, full}
 
+    -- "Ambuscade Primer Vol. 1 (Target: Mamool Ja)". The target changes with version updates, so it is read from the
+    -- objective's description in the game's resources; if that cannot be read, no target is named.
+    local function label(r)
+        local o = res.roe_objectives and res.roe_objectives[r.objective]
+        local target = o and o.endesc and o.endesc:match('experience%-yielding (.-) in non%-')
+        if not target then return r.label end
+        return ('%s (Target: %s)'):format(r.label, target:sub(1, 1):upper() .. target:sub(2))
+    end
+
     local function tick()
         if state.recording or state.paused or state.busy or not settings.enabled or not state.roe_known then return end
         local info = windower.ffxi.get_info()
@@ -24,18 +33,18 @@ return function(ms)
                 if t.n >= 3 and not t.warned and now - t.at >= 60 then
                     t.warned = true
                     say(('The objective %s was not accepted after 3 tries. Is Ambuscade unlocked (Gorpa-Masorpa in '
-                        .. 'Mhaura)? Trying again every 30 minutes.'):format(r.label))
+                        .. 'Mhaura)? Trying again every 30 minutes.'):format(label(r)))
                 end
                 if now - t.at >= (t.n >= 3 and 1800 or 60) then
                     if state.roe_count >= 30 then
                         if now - (t.full or 0) >= 300 then
                             t.full = now
-                            say('All 30 Records of Eminence slots are in use, so ' .. r.label .. ' was not set.')
+                            say('All 30 Records of Eminence slots are in use, so ' .. label(r) .. ' was not set.')
                         end
                         return
                     end
                     t.at, t.n = now, t.n + 1
-                    if t.n <= 3 then say(('Setting the Records of Eminence objective %s.'):format(r.label)) end
+                    if t.n <= 3 then say(('Setting the Records of Eminence objective %s.'):format(label(r))) end
                     set_objective(id)
                     return
                 end
@@ -43,5 +52,5 @@ return function(ms)
         end
     end
 
-    return {tick = tick}
+    return {tick = tick, label = label}
 end

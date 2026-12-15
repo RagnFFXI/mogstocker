@@ -10,6 +10,8 @@
 /unm_ids.lua
 /unm_active.lua
 /foes_active.lua
+/foes_done.lua
+/foes.log
 /record.log
 /visits.log
 /chat.log

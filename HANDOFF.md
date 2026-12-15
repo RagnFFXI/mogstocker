@@ -124,10 +124,17 @@ Built the same day: `foes_data.lua`, `jobs/foes.lua`, `commands/foes.lua` (switc
 Sets the objective (0x10C) on entering the zone and cancels it (0x10D) after leaving, only if the addon set it.
 
 - **Once per version update, not per calendar month** (player; BG Wiki's monthly content guide says the same).
-- **Which are done this cycle is not known from a packet.** 0x112 (sent on zone-in, one bit per objective id) is read as
-  "ever completed" by the player's `chronicle` addon, so it is not trusted here. Instead the game decides: two tries per
-  visit, then one line. Open: that the game really refuses a finished one. `//ms record` now logs 0x112, so a recording
-  made zoning in before and after a win, and after the next update, would settle what its bits mean.
+- **What is done this cycle** is kept in `foes_done.lua` (won: gone from 0x111 in its zone without a 0x10D; refused;
+  or marked by the player) and shown by `//ms foes` and the window. It starts over when the game accepts one that was won.
+- **The completion flags (0x112, Order 3, sent on zone-in) are not trusted**: the player's `chronicle` addon reads them as
+  "ever completed". They only add a `?`. `foes.log` records every change of them next to wins and refusals: compare the
+  line before a win with the next zone-in, and again after the next version update. If they clear with the update, use
+  them instead of guessing.
+- **Open:** that the game really refuses one that is finished.
+- **Reload in the middle of a zone** (2026-12-15): 0x111 and 0x112 are now read again with `last_incoming` at load. In the
+  first in-game test (Wajaom Woodlands, 0.3.0, `//ms selftest` 251 checks, 0 problems) the addon had not set the
+  objective; this gap is the likely reason but not a proven one.
+
 - **Disappearing objectives are left alone** until the next visit (won, or cancelled by the player).
 
 Fighting and examining the footprints stay with the player.

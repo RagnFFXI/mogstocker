@@ -231,6 +231,7 @@ def check_data():
     if len({n[4] for n in nms}) != len(nms): fail('unm_data.lua: an objective id appears twice')
 
     foes = re.findall(r"\{id = (\d+), number = '(\w+)', zone = '(.+?)', at = '.+?'\}", read('foes_data.lua'))
+    if any(not 3072 <= int(f[0]) <= 4095 for f in foes): fail('foes_data.lua: an objective id outside 3072 to 4095 (jobs/foes.lua reads only those flags)')
     if len(foes) != 15: fail(f'foes_data.lua: expected 15 Peculiar Foes, found {len(foes)}')
     for i, what in ((0, 'objective id'), (2, 'zone')):
         if len({f[i] for f in foes}) != len(foes): fail(f'foes_data.lua: a {what} appears twice')

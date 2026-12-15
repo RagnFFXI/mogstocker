@@ -1,7 +1,7 @@
 -- Mog Stocker. Copyright (c) 2026, RagnAsura. BSD 3-Clause License: see LICENSE.
 _addon.name     = 'mogstocker'
 _addon.author   = 'RagnAsura'
-_addon.version  = '0.3.0'
+_addon.version  = '0.3.1'
 _addon.commands = {'mogstocker', 'ms', 'restock', 'rs'}
 
 require('luau')
@@ -548,9 +548,9 @@ local unm_id_of, unms_in, describe_unms = unm.unm_id_of, unm.unms_in, unm.descri
 local set_objective, nearby_junction = unm.set_objective, unm.nearby_junction
 
 -- Records of Eminence objectives kept set while their reward is not held (jobs/roe.lua, roe_data.lua)
-local roe_tick = require('jobs.roe')({
+local primers = require('jobs.roe')({
     has_ki = has_ki, roe_data = roe_data, say = say, set_objective = set_objective, settings = settings,
-    state = state, toggle_on = toggle_on}).tick
+    state = state, toggle_on = toggle_on})
 
 -- Peculiar Foes: the zone's monthly objective, set on entering and cleared after leaving (jobs/foes.lua, foes_data.lua)
 local foes = require('jobs.foes')({
@@ -566,7 +566,7 @@ require('mogstocker_events')({
     observe_timer_kis = observe_timer_kis, run_steps = run_steps, say = say, send_choice = send_choice,
     send_poke = send_poke, shop_buy = shop_buy, shop_choose = shop_choose, state = state, tick = tick,
     timer_reminders = timer_reminders, timer_reported = timer_reported, u32 = u32, unm = unm, unm_tick = unm.tick,
-    roe_tick = roe_tick, foes_tick = foes.tick, zone_name = zone_name})
+    roe_tick = primers.tick, foes = foes, zone_name = zone_name})
 
 ----------------------------------------------------------------------
 -- commands
@@ -576,6 +576,8 @@ local function refresh_ui()
         if type(b) == 'table' and b.refresh then pcall(b.refresh) end
     end
 end
+
+state.refresh = refresh_ui       -- for the parts loaded before it (jobs/foes.lua)
 
 -- `ms`: what the command files (commands/*.lua) are handed. Each takes the names it needs from it, under
 -- the same names as here. Only values that are never replaced go in; flags that change live in `state`.
@@ -595,7 +597,7 @@ local ms = {
     timer_state = timer_state, toggle_on = toggle_on, toggles = toggles, set_toggle = set_toggle, ui = ui,
     ui_ok = ui_ok, unm_data = unm_data, unm_id_of = unm_id_of, unms_in = unms_in,
     spending = spending, new_player = new_player, refresh_ui = refresh_ui,
-    roe_data = roe_data, foes_data = foes_data, foe_in = foes.foe_in, foe_label = foes.label,
+    roe_data = roe_data, foes_data = foes_data, foes = foes,
     zone_name = zone_name,
 }
 
@@ -644,6 +646,8 @@ local ui_api = {
         end)(),
         gems = gems, save_gems = save_gems,
         delves = delves, save_delves = save_delves, delve_colors = delve_data.colors,
+        foes_list = foes.list, foes_mark = foes.mark,
+        primer_label = function(i) return primers.label(roe_data[i]) end,
         orbs = orbs, save_orbs = save_orbs, orb_list = orb_data.orbs,
         gem_label = function(name)
             local g = gem_info(name)

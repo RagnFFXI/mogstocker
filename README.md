@@ -25,7 +25,7 @@ Walk up to an NPC and the addon quietly does the shopping for you: Curio Moogle 
 | Sinister Reign | Malobra, Ra'Kaznar Inner Court | Macabre simulacrum | ✅ tested |
 | Assault | Rytaal, Aht Urhgan Whitegate | Imperial Army I.D. tag (whenever you hold none) | ✅ tested |
 | Nyzul Isle | Sorrowful Sage, Aht Urhgan Whitegate | Nyzul Isle Assault orders, for Nyzul Isle **or** Neo Nyzul Isle (both off until you pick one) | ✅ Neo Nyzul Isle tested · Nyzul Isle recorded, same path |
-| Ambuscade primers | Records of Eminence (no NPC) | Keeps the primer objectives set while you hold no primer (you still defeat the Mamool Ja or birds); both off until you switch them on | 🧪 built, untested |
+| Ambuscade primers | Records of Eminence (no NPC) | Keeps the primer objectives set while you hold no primer (you defeat the targets it names); both off until you switch them on | 🧪 built, untested |
 | Seals and orbs | Shami, Port Jeuno | Deposits your seals and crests; buys the orbs **you pick** | ✅ tested |
 | Limbus `???` | Apollyon and Temenos | Clicks the `???` once a week for the Apollyon / Temenos Code | 🧪 built, untested |
 | Unity NM objectives | Records of Eminence (no NPC) | Objectives for the Unity NMs in your zone (all 56 ids built in) | ✅ tested |
@@ -331,8 +331,8 @@ Each `???` gives you a **code item once a real-life week** (Apollyon Code or Tem
 ### 6.10 Ambuscade primers (Records of Eminence)
 
 Ambuscade needs a primer key item (Volume One or Two) on every party member, and a primer comes from a Records of
-Eminence objective: defeat experience-yielding **Mamool Ja** (Vol. 1, objective 3998) or **birds** (Vol. 2, objective
-3999). You can hold one of each, and a primer is used up when you win an Ambuscade.
+Eminence objective: defeat experience-yielding monsters of one kind (Vol. 1, objective 3998; Vol. 2, objective 3999).
+The target can change with a version update, so the window names the current one, for example *(Target: Mamool Ja)*. You can hold one of each, and a primer is used up when you win an Ambuscade.
 
 - Switch on **Ambuscade Primer Vol. 1** (`primer1`) and/or **Vol. 2** (`primer2`); both start **off**.
 - While a switch is on and you hold no primer of that volume, the addon sets its objective (anywhere, any zone). You
@@ -342,8 +342,8 @@ Eminence objective: defeat experience-yielding **Mamool Ja** (Vol. 1, objective 
 - Each objective takes one of your 30 Records of Eminence slots; with all 30 in use it waits and says so.
 
 ```
- //ms toggle primer1 on       keep the Vol. 1 objective (Mamool Ja) set
- //ms toggle primer2 on       keep the Vol. 2 objective (birds) set
+ //ms toggle primer1 on       keep the Vol. 1 objective set
+ //ms toggle primer2 on       keep the Vol. 2 objective set
 ```
 
 ### 6.11 Peculiar Foes (Records of Eminence)
@@ -358,13 +358,17 @@ the NM, and each win gives a Silver A.M.A.N. Voucher. Each can be done **once pe
 ```
 
 - On from the start. It sets the objective only; spawning and fighting the NM is up to you.
-- **Already done since the last update?** The game should refuse the objective. The addon asks twice, says so once, and
-  stays quiet until you next enter the zone.
+- **What is left this update:** click `[+] list` on the Peculiar Foes row of the window, or type `//ms foes`. Still to do
+  comes first. The addon ticks one off when you win it, or when the game refuses to set it. A `?` means the game has you
+  down as having done it before, perhaps this update and perhaps an earlier one.
+- **List wrong?** Click an entry in the window, or use `//ms foes done XI` / `//ms foes todo XI`. The list starts over by
+  itself after a version update, the first time the game accepts one you had already won (or `//ms foes todo all`).
 - It only clears objectives it set itself, not ones you set by hand (remembered in `foes_active.lua`).
 - The objective takes one of your 30 Records of Eminence slots; with all 30 in use it waits and says so.
 
 ```
- //ms foes                    all 15 with zone and map square, and which are set now
+ //ms foes                    what is still to do, with zone and map square
+ //ms foes done XI            tick one off by hand    //ms foes todo XI   put it back
  //ms toggle foes off         leave these objectives alone
 ```
 
@@ -391,7 +395,7 @@ A clickable window with two tabs. Everything in it edits the same lists and swit
 - One row per automatic job: click it to switch it on or off. **What is free starts on; what costs something starts off** and says what it costs (see *What it can spend* in section 2). Only one of the two Nyzul Isle rows can be on at a time. The two Ambuscade primer rows also start off.
 - **Delve, phantom gems and Shami orbs** have a master switch and a list you open with `[+] choose`. Delve starts with all six colors chosen; the gem and orb lists start empty, because they spend merit points and seals.
 - **Unity NM objectives:** choose `junction`, `zone` or `off`, and whether to cancel them after you zone.
-- **Peculiar Foes:** one row, on by default.
+- **Peculiar Foes:** one switch, on by default, and `[+] list` shows which are still to do.
 
 **Curio shop tab**
 - The master switch at the top is **off by default**: turn it on when you want shopping.
@@ -479,7 +483,8 @@ The window and the commands change the same switches and lists, and the window r
 | `//ms unm learn <name>` | Override an NM's objective id by setting it by hand once |
 | `//ms unm mode off\|junction\|zone` | When objectives are set |
 | `//ms unm cleanup on\|all\|off` | After you zone: cancel what it set · any Unity NM objective outside the zone · nothing |
-| `//ms foes` | The 15 Peculiar Foes: zone, map square, set or not |
+| `//ms foes` | Peculiar Foes still to do this version update: zone, map square, set or not |
+| `//ms foes done / todo <number>` | Correct that list by hand (`all` works too) |
 | `//ms orb add / remove <name>` | Shami orb list |
 | `//ms orb list / known / seals / verify` | Show list and balances · all orbs · stored balances · name check |
 | `//ms click on\|off` | Turn the Limbus `???` clicking on or off (the window's Limbus row; no argument: show what it clicks) |
@@ -553,6 +558,8 @@ Saved in `addons/mogstocker/data/settings.xml` (change a few with the commands a
  ├─ timers.lua           YOUR cooldown history  (created automatically)
  ├─ unm_active.lua       objectives the addon set, per character (created automatically)
  ├─ foes_active.lua      Peculiar Foes objectives the addon set, per character (created automatically)
+ ├─ foes_done.lua        Peculiar Foes done this version update, per character (created automatically)
+ ├─ foes.log             wins, refusals and the game's completion flags (to learn what the flags mean)
  ├─ orbs.lua             YOUR Shami orb list    (created by //ms orb add)
  ├─ limbus.lua           weekly Limbus code clicks, per character (created automatically)
  ├─ toggles.lua          YOUR on/off switches   (created by the window)

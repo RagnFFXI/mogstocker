@@ -11,7 +11,7 @@ return {
     {id = 3793, number = 'V', zone = 'Palborough Mines', at = 'G-10'},
     {id = 3794, number = 'VI', zone = 'Aydeewa Subterrane', at = 'E-7'},
     {id = 3795, number = 'VII', zone = 'Arrapago Reef', at = 'H-6'},
-    {id = 3796, number = 'VIII', zone = 'Reisenjima', at = 'near Ethereal Ingress #9'},
+    {id = 3796, number = 'VIII', zone = 'Reisenjima', at = 'Ethereal Ingress #9'},
     {id = 3797, number = 'IX', zone = 'Western Altepa Desert', at = 'I-6'},
     {id = 3798, number = 'X', zone = 'Batallia Downs', at = 'J-7'},
     {id = 3799, number = 'XI', zone = 'Qufim Island', at = 'G-8'},

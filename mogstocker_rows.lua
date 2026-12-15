@@ -105,8 +105,8 @@ function M.new(api, st)
         list_rows(rows, 'gems', 'Phantom gems (merit points)', api.gem_names(), api.gems, api.save_gems, api.gem_label)
         list_rows(rows, 'orbs', 'Shami orbs (stored seals)', orb_names, api.orbs, api.save_orbs)
         rows[#rows + 1] = line({{'RECORDS OF EMINENCE: sets objectives only, spends nothing'}}, C.head)
-        rows[#rows + 1] = toggle_row('primer1',     'Ambuscade Primer Vol. 1 (you still defeat the Mamool Ja)')
-        rows[#rows + 1] = toggle_row('primer2',     'Ambuscade Primer Vol. 2 (you still defeat the birds)')
+        rows[#rows + 1] = toggle_row('primer1',     api.primer_label(1))
+        rows[#rows + 1] = toggle_row('primer2',     api.primer_label(2))
         local mode = api.settings.unm_mode
         local parts = {{'Unity NM objectives:  '}}
         for _, m in ipairs({'junction', 'zone', 'off'}) do
@@ -119,7 +119,24 @@ function M.new(api, st)
         local cf = function() api.settings.unm_cleanup = not cleanup; api.settings:save() end
         rows[#rows + 1] = line({{'      '}, {check(cleanup), cf}, {'cancel those objectives again after you zone', cf}},
             cleanup and C.on or C.off)
-        rows[#rows + 1] = toggle_row('foes', 'Peculiar Foes: set the monthly objective in its 15 zones')
+        -- Peculiar Foes: the switch, and a list of what is still to do (click one to correct it)
+        local todo, finished = api.foes_list()
+        local foes_on, open = api.toggle_get('foes'), st.expanded.foes
+        local flip = function() api.toggle_set('foes', not foes_on) end
+        rows[#rows + 1] = line({{check(foes_on), flip}, {'Peculiar Foes objectives', flip},
+            {('  (%d of %d to do)  '):format(#todo, #todo + #finished)},
+            {open and '[-] hide' or '[+] list', function() st.expanded.foes = not open end}}, foes_on and C.on or C.off)
+        if open then
+            rows[#rows + 1] = line({{'      [x] done this update   ? done before, maybe this update'}}, C.dim)
+            for _, group in ipairs({todo, finished}) do
+                for _, r in ipairs(group) do
+                    local f = function() api.foes_mark(r.foe, not r.done and 'marked' or nil) end
+                    rows[#rows + 1] = line({{'      '}, {check(r.done), f},
+                        {('%-5s %s (%s)%s'):format(r.foe.number, r.foe.zone, r.foe.at,
+                            (r.maybe and ' ?' or '') .. (r.set and '  set now' or '')), f}}, r.done and C.off or C.on)
+                end
+            end
+        end
         return rows
     end
 

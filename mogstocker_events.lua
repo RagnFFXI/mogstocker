@@ -10,11 +10,11 @@ return function(ms)
     local send_choice, send_poke, shop_buy, shop_choose = ms.send_choice, ms.send_poke, ms.shop_buy, ms.shop_choose
     local state, tick, timer_reminders, timer_reported = ms.state, ms.tick, ms.timer_reminders, ms.timer_reported
     local u32, unm, unm_tick, zone_name = ms.u32, ms.unm, ms.unm_tick, ms.zone_name
-    local foes_tick, roe_tick = ms.foes_tick, ms.roe_tick
+    local foes, roe_tick = ms.foes, ms.roe_tick
 
     -- once a second: start a visit if one is needed, click a Limbus "???", keep Unity NM objectives, remind of timers
     local parts = {{'NPC visits', tick}, {'the Limbus click', click_tick}, {'Unity NMs', unm_tick},
-                   {'Ambuscade primers', roe_tick}, {'Peculiar Foes', foes_tick}, {'timer reminders', timer_reminders}}
+                   {'Ambuscade primers', roe_tick}, {'Peculiar Foes', foes.tick}, {'timer reminders', timer_reminders}}
     local reported = {}
     local last = 0
     windower.register_event('prerender', function()
@@ -45,17 +45,33 @@ return function(ms)
         f:close()
     end
 
+    -- the active Records of Eminence objectives
+    local function read_objectives(data)
+        local p = packets.parse('incoming', data)
+        local set, n = {}, 0
+        for i = 1, 30 do
+            local q = p['RoE Quest ID ' .. i]
+            if q and q ~= 0 then set[q] = true; n = n + 1 end
+        end
+        state.roe_active, state.roe_count, state.roe_known = set, n, true
+    end
+    -- the completion flags come in four packets, 1024 objectives each; Peculiar Foes are in the last (Order 3)
+    local function read_flags(data)
+        local p = packets.parse('incoming', data)
+        if p and p['Order'] == 3 then foes.read_flags(p['RoE Quest Bitfield']) end
+    end
+    -- The game sends these on zoning in. After a //lua reload in the middle of a zone, read the last ones again, or
+    -- nothing that depends on them would work until the next zone.
+    if windower.ffxi.get_info().logged_in then
+        local list, bits = windower.packets.last_incoming(0x111), windower.packets.last_incoming(0x112)
+        if list then read_objectives(list) end
+        if bits then read_flags(bits) end
+    end
+
     windower.register_event('incoming chunk', function(id, data, modified, injected)
         if injected then return end
-        if id == 0x111 then
-            local p = packets.parse('incoming', data)
-            local set, n = {}, 0
-            for i = 1, 30 do
-                local q = p['RoE Quest ID ' .. i]
-                if q and q ~= 0 then set[q] = true; n = n + 1 end
-            end
-            state.roe_active, state.roe_count, state.roe_known = set, n, true
-        end
+        if id == 0x111 then read_objectives(data) end
+        if id == 0x112 then read_flags(data) end
         if id == 0x055 then coroutine.schedule(observe_timer_kis, 1) end
         -- 0x055 key items, 0x113/0x118 currencies, 0x110/0x111/0x112 Records of Eminence, and the NPC event
         -- packets (0x032, 0x033, 0x036, 0x052, 0x05C) so whatever an NPC does in reply is captured
@@ -147,6 +163,7 @@ return function(ms)
         if id == 0x10C and state.learning and not injected then
             unm.learned(packets.parse('outgoing', data)['RoE Quest'])
         end
+        if id == 0x10D then foes.cancelled(packets.parse('outgoing', data)['RoE Quest']) end
         if not state.recording or injected then return end
         -- log everything but the constant position updates, so we can spot a shop-close packet
         if id ~= 0x015 then log('outgoing', id, data) end
