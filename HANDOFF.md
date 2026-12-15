@@ -68,8 +68,9 @@ items appear in the recorded shop lists, with matching slot, price and category.
 | Moglophone "thought collected but was not" | Mitigated (quiet period, wait for key item list); confirm in play |
 | Auto-set RoE objectives for activities (Vagary, first-time Sortie rewards, Aman monthlies) | To do: reuse the Unity set/cancel mechanism plus an activity-to-objective table (ids learned by setting each by hand) |
 | Auto-spawning Unity NMs | Parked, separate project |
-| Geas Fete | Not started |
-
+| Grayson: silver vouchers | To do (requested 2026-12-13). Not recorded: needs a `//ms record` log of his menu |
+| Geas Fete: grisly trinkets, with Radialens and Tribulens toggles | To do (requested 2026-12-13). Not recorded: needs a `//ms record` log of each purchase. Wiki leads for the two lenses are in section 4b, row 2 |
+| Abyssea trade pops | To do (requested 2026-12-13): trade pop items automatically. Needs a table of pop item, NM and `???` per zone, plus one recorded trade; the Delve trade job is the closest existing pattern |
 | nui DLL | Build (MSYS2 MinGW 32-bit, see `plugin/README.md`) and test; treat the third-party library as unaudited native code |
 | Refactor | Roadmap stages 1 to 5 are done |
 
@@ -96,6 +97,7 @@ check the result):
 - Direct analysis, no diplomatic filtering.
 - Tests in game and pastes back `record.log`, screenshots and chat lines; with `//ms chatlog on`, read `chat.log` from the install instead. Ask for the whole error line.
 - Never guess a packet, option or id: new NPCs are learned from `//ms record` logs.
+- Plays on Pop!_OS, on a desktop and a laptop with separate installs. On the laptop FFXI runs through Lumoria, and the Windower addons live inside the Lumoria prefix. Ask which machine a log or test came from.
 
 ## 6. Good first tasks, in order
 1. ~~Run the preflight with LuaJIT~~ (done, 0 failures).
