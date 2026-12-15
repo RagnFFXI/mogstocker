@@ -1550,6 +1550,8 @@ return {_spending_off = true, vouchers = true, spent_orbs = true, venus_orb = tr
 [ 106.00] out 0x05B Automated Message=false Menu ID=20084 Option Index=2 Target=17781000 Target Index=264 Zone=245 _unknown1=0
 [ 106.00] world: Venus Orb handed over
 [ 108.75] chat: [Mog Stocker] Got a Venus Orb for 10 stored vouchers.
+[ 140.00] zone change: Sim nowhere
+[ 200.00] zone change: Lower Jeuno
 ---- vouchers.lua
 -- per character: Silver Vouchers bought from Greyson this month, and stored with him
 return {

@@ -316,7 +316,7 @@ Shami stores your Beastmen's Seals, Kindred's Seals and the three kinds of crest
   you have less than 100,000 gil. After the fifth it does not ask again until the month changes in Japan.
 - **Spent orbs:** the game data does not show whether an orb is spent, so the addon offers it once each time you enter the
   zone. He refuses a fresh one and you keep it.
-- **One of each orb at a time,** spent or fresh. So a new Venus Orb is bought only after he has taken the spent one; a
+- **One of each orb at a time,** spent or fresh, in any bag. So a new Venus Orb is bought only after he has taken the spent one; a
   Mars Orb you hold does not matter.
 - **Mars Orbs** (6 vouchers) are not bought yet: that menu choice needs a recording.
 

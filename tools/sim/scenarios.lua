@@ -858,6 +858,10 @@ add('greyson_one_of_each', function(sim)
     sim.world.bags[0] = {}; sim.put_item('Mars Orb', 1)
     sim.run(60); sim.zone_to('Lower Jeuno')
     sim.run(40)                                                   -- a Mars Orb held: still gets a Venus Orb
+    sim.zone_to('Sim nowhere')
+    sim.world.bags[0] = {}; sim.put_item('Venus Orb', 1, 5)
+    sim.run(60); sim.zone_to('Lower Jeuno')
+    sim.run(40)                                                   -- one in the satchel: no new one
 end)
 add('greyson_sale_fails', function(sim)
     sim.files({['toggles.lua'] = 'return {_spending_off = true, voucher_buy = true}'})
