@@ -315,6 +315,7 @@ function sim.install(addon_dir)
     pairs = sorted_pairs
     _addon = {}
     windower = {
+        packets = {inject_incoming = function(id, data) note('to the client 0x%03X %s', id, data:hex()) end},
         addon_path = addon_dir .. '/',
         add_to_chat = function(_, msg) note('chat: %s', msg) end,
         register_event = function(name, fn)
@@ -324,7 +325,7 @@ function sim.install(addon_dir)
         ffxi = {
             get_info = function() return {logged_in = true, zone = zone_by_name[world.zone], mog_house = false,
                                           menu_open = world.menu_open, chat_open = world.chat_open} end,
-            get_player = function() return {name = world.player, status = 0} end,
+            get_player = function() return {name = world.player, status = world.status or 0} end,
             get_key_items = function()
                 local t = {}
                 for i, k in ipairs(world.kis) do t[i] = k end
@@ -335,7 +336,7 @@ function sim.install(addon_dir)
                 local slots, t, n = bag(b), {max = 80}, 0
                 for i = 1, 80 do
                     local s = slots[i]
-                    t[i] = s and {id = s.id, count = s.count} or {id = 0, count = 0}
+                    t[i] = s and {id = s.id, count = s.count, status = s.status or 0} or {id = 0, count = 0, status = 0}
                     if s then n = n + 1 end
                 end
                 t.count = n

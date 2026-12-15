@@ -411,8 +411,10 @@ add('slow_menu_long_visit', function(sim)
     sim.world.zone = 'Rabao'
     sim.give_ki('Moglophone')
     local npc = sim.add_mob({id = 17800151, index = 151, name = '???', dist = 3})
+    local asked = false
     sim.on_outgoing = function(id, f)
-        if id == 0x01A and f['Target'] == npc.id then
+        if id == 0x01A and f['Target'] == npc.id and not asked then   -- one conversation, however often it is asked
+            asked = true
             coroutine.schedule(function()
                 sim.incoming(0x034, {['NPC'] = npc.id, ['Menu ID'] = 2001, ['Zone'] = 77})
             end, 6)
@@ -639,6 +641,88 @@ add('peculiar_foes', function(sim)
     sim.run(20)                                                   -- relog in the same zone: kept
 end)
 
+add('npc_answers_late', function(sim)
+    sim.world.zone = "Ra'Kaznar Inner Court"
+    local npc = sim.add_mob({id = 17700001, index = 101, name = 'Malobra', dist = 3})
+    local pokes = 0
+    sim.on_outgoing = function(id, f)
+        if id == 0x01A then
+            pokes = pokes + 1
+            if pokes == 3 then                                    -- the first two are lost
+                coroutine.schedule(function()
+                    sim.incoming(0x034, {NPC = npc.id, ['Menu ID'] = 1, Zone = 276}, {0, 0, 0, 0, 0, 0, 0, 0})
+                end, 0.5)
+            end
+        elseif id == 0x05B then
+            sim.give_ki('Macabre simulacrum')
+        end
+    end
+    sim.start()
+    sim.run(40)                                                   -- asked three times, answered, no more pokes
+end)
+
+add('npc_silent_walk_away', function(sim)
+    sim.world.zone = "Ra'Kaznar Inner Court"
+    local npc = sim.add_mob({id = 17700001, index = 101, name = 'Malobra', dist = 3})
+    sim.start()
+    sim.run(2)
+    sim.move(npc, 20)                                             -- walked off: not asked again
+    sim.run(30)
+end)
+
+add('stuck_then_reset', function(sim)
+    sim.world.zone = "Ra'Kaznar Inner Court"
+    local npc = sim.add_mob({id = 17700001, index = 101, name = 'Malobra', dist = 3})
+    replies(sim, npc, {menu = 1, on_choice = function() sim.world.status = 4 end})   -- the event never ends
+    sim.start()
+    sim.run(40)                                                   -- says so once
+    sim.command('reset')                                          -- closes our menu and frees the client
+    sim.world.status = 0
+    sim.run(5)
+    sim.command('reset')                                          -- nothing of ours left open: client release only
+end)
+
+add('trade_item_in_bazaar', function(sim)
+    sim.world.zone = 'Eastern Adoulin'
+    local slot = sim.put_item('Alizarin Yggrete rock', 3)
+    sim.world.bags[0][slot].status = 25                           -- for sale in the bazaar
+    local npc = sim.add_mob({id = 17600002, index = 302, name = 'Anomaly Expert', dist = 3})
+    sim.start()
+    sim.run(30)                                                   -- says why once, trades nothing
+    sim.world.bags[0][slot].status = 0
+    sim.run(5)                                                    -- traded
+end)
+
+-- the error is deliberate (preflight lets "simulated failure" through): the addon must recover from it
+add('visit_breaks', function(sim)
+    sim.world.zone = "Ra'Kaznar Inner Court"
+    local npc = sim.add_mob({id = 17700001, index = 101, name = 'Malobra', dist = 3})
+    local broken = true
+    sim.on_outgoing = function(id)
+        if id == 0x01A then
+            coroutine.schedule(function()
+                sim.incoming(0x034, {NPC = npc.id, ['Menu ID'] = 1, Zone = 276}, {0, 0, 0, 0, 0, 0, 0, 0})
+            end, 0.5)
+        elseif id == 0x05B and broken then
+            broken = false
+            error('simulated failure while answering the menu')
+        end
+    end
+    sim.start()
+    sim.run(90)                                                   -- gives up on the broken visit after a minute
+    sim.command('status')
+end)
+
+add('one_part_breaks', function(sim)
+    sim.world.zone = 'Qufim Island'
+    sim.start()
+    sim.incoming(0x111, {['RoE Quest ID 1'] = 4001})
+    local real = windower.ffxi.get_mob_array
+    windower.ffxi.get_mob_array = function() error('simulated failure in the mob list') end
+    sim.run(20)                                                   -- reported once; Peculiar Foes still runs
+    windower.ffxi.get_mob_array = real
+end)
+
 add('commands_all', function(sim)
     sim.world.zone = 'East Ronfaure'
     sim.add_mob({id = 17100001, index = 701, name = 'Ethereal Junction', dist = 8})
@@ -660,7 +744,7 @@ add('commands_all', function(sim)
         'click off', 'click on', 'toggle', 'toggle gems off', 'toggles', 'toggle gems on', 'toggle nonsense on',
         'ui', 'ui status', 'ui backend texts', 'ui backend auto',
         'timer', 'timer set moglophone 5', 'timer', 'timer clear moglophone', 'timer set canteen 2', 'timer',
-        'foes', 'selftest',
+        'foes', 'reset', 'selftest',
     }) do
         sim.command(c)
         sim.run(0.5)

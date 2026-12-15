@@ -13,17 +13,22 @@ return function(ms)
     local foes_tick, roe_tick = ms.foes_tick, ms.roe_tick
 
     -- once a second: start a visit if one is needed, click a Limbus "???", keep Unity NM objectives, remind of timers
+    local parts = {{'NPC visits', tick}, {'the Limbus click', click_tick}, {'Unity NMs', unm_tick},
+                   {'Ambuscade primers', roe_tick}, {'Peculiar Foes', foes_tick}, {'timer reminders', timer_reminders}}
+    local reported = {}
     local last = 0
     windower.register_event('prerender', function()
         local now = os.clock()
         if now - last < 1 then return end
         last = now
-        tick()
-        click_tick()
-        unm_tick()
-        roe_tick()
-        foes_tick()
-        timer_reminders()
+        for _, part in ipairs(parts) do
+            -- each on its own, so an error in one does not stop the ones after it; the same error is said once
+            local ok, err = pcall(part[2])
+            if not ok and reported[part[1]] ~= err then
+                reported[part[1]] = err
+                say(('Error in %s (the rest keeps running): %s'):format(part[1], tostring(err)))
+            end
+        end
     end)
 
     local function log(dir, id, data)
@@ -68,6 +73,7 @@ return function(ms)
                 state.busy.menu = {id = p['Menu ID'], zone = p['Zone'],
                              p1 = data:byte(9) + data:byte(10) * 256,
                              p2 = data:byte(13) + data:byte(14) * 256, params = params}
+                state.last_menu = {npc = state.busy.npc, menu = state.busy.menu, where = zone_name()}
                 local report = state.busy.job and state.busy.job.timer and state.busy.job.timer.report_param
                 if report and char_name() then
                     -- parameter `report_param` looks like a bit mask of the canteens ready (7 = three, 3 = two)

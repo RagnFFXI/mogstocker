@@ -42,9 +42,11 @@ local settings = config.load(defaults)
 -- Flags and state shared by every part of the addon (and, after stage 4, by its modules):
 --   busy       the visit in progress (nil when idle)       paused     an order was cancelled; //ms resume
 --   recording  //ms record is on                           learning   Unity NM name waiting for an objective set by hand
+--   last_menu  the latest NPC menu the addon answered, {npc, menu}, so //ms reset can close it
+--   hold       no NPC visit starts before this time (a minute after //ms reset)
 --   roe_active / roe_count / roe_known  the active Records of Eminence objectives (from packet 0x111)
 local state = {busy = nil, recording = false, paused = false, learning = nil,
-               roe_active = {}, roe_count = 0, roe_known = false}
+               roe_active = {}, roe_count = 0, roe_known = false, last_menu = nil, hold = 0}
 local last_try, warned, reminded = {}, {}, {}
 local approached = {}   -- [npc@zone] = the last time we saw the player within range of it
 
@@ -194,15 +196,24 @@ local function has_ki(name)
     return c > 0
 end
 
--- returns bag slot, count (nil if name unresolved or not held)
+-- Can this inventory entry be traded? Status 0 is an ordinary item; anything else is equipped or in the bazaar.
+local function tradable(it) return (it.status or 0) == 0 end
+
+-- returns bag slot, count (nil if name unresolved or not held). Only items that can be traded count; when every
+-- one held is equipped or in the bazaar the result is nil, nil, true.
 local function find_item(name)
     local id = item_id(name)
     if not id then return nil end
     local bag = windower.ffxi.get_items(0)
+    local in_use
     for i = 1, bag.max do
         local it = bag[i]
-        if it and it.id == id and it.count > 0 then return i, it.count end
+        if it and it.id == id and it.count > 0 then
+            if tradable(it) then return i, it.count end
+            in_use = true
+        end
     end
+    return nil, nil, in_use
 end
 
 -- how many of an item are held across the given bags (default: settings.bags)
@@ -486,13 +497,14 @@ local fmt_wait, timer_reported = timer_jobs.fmt_wait, timer_jobs.timer_reported
 local observe_timer_kis, timer_reminders = timer_jobs.observe_timer_kis, timer_jobs.timer_reminders
 
 local shop = require('jobs.shop')({
-    job_kinds = job_kinds, plan_order = plan_order, say = say, send_choice = send_choice, send_poke = send_poke,
+    job_kinds = job_kinds, plan_order = plan_order, say = say, send_choice = send_choice, poke = visit.poke,
     settings = settings, state = state})
 local shop_choose, shop_buy = shop.shop_choose, shop.shop_buy
 
 local seal_balances = require('jobs.shami')({
     char_name = char_name, decline = decline, held_count = held_count, item_id = item_id, job_kinds = job_kinds,
-    last_try = last_try, orb_data = orb_data, say = say, warned = warned}).seal_balances
+    last_try = last_try, orb_data = orb_data, say = say, tradable = tradable,
+    warned = warned}).seal_balances
 
 require('jobs.key_items')({
     decline = decline, delve_jobs = delve_jobs, find_item = find_item, gem_jobs = gem_jobs, gem_slots = gem_slots,
@@ -571,6 +583,7 @@ local command_groups = {
     require('commands.basic')(ms),
     require('commands.gems_delve')(ms),
     require('commands.unity')(ms),
+    require('commands.reset')(ms),
     require('commands.foes')(ms),
     require('commands.timers_orbs')(ms),
     require('commands.switches')(ms),
@@ -586,7 +599,7 @@ windower.register_event('addon command', function(cmd, ...)
         if group(cmd, args) then handled = true; break end
     end
     if not handled then
-            say('//ms on|off|resume|now|status|why|check|ki <name>|record [off]|chatlog on|off|stock add|remove|list|gem add|remove|list|known|verify|delve add|remove|list|verify|orb add|remove|list|known|seals|verify|click on|off|toggle|ui|selftest|timer|unm here|find|check|foes')
+            say('//ms on|off|resume|reset|now|status|why|check|ki <name>|record [off]|chatlog on|off|stock add|remove|list|gem add|remove|list|known|verify|delve add|remove|list|verify|orb add|remove|list|known|seals|verify|click on|off|toggle|ui|selftest|timer|unm here|find|check|foes')
     end
     refresh_ui()
 end)

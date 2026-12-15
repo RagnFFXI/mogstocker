@@ -133,7 +133,12 @@ return function(ms)
     job_kinds.trade = {
         needed = function(_, job)
             local h = has_ki(job.gives)
-            local slot = find_item(job.item)
+            local slot, _, in_use = find_item(job.item)
+            if h == false and in_use and not warned[job.item] then
+                warned[job.item] = true
+                say(job.item .. ' is equipped or in your bazaar, so it was not traded.')
+            end
+            if slot then warned[job.item] = nil end
             return h == false and slot ~= nil
         end,
         open = function(b)

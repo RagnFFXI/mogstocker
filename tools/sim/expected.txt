@@ -559,6 +559,9 @@ return {"Cloudy Orb"}
 [   1.00] run false
 [   1.00] chat: [Mog Stocker] Requesting Moglophone II from ???. Hold still for a moment.
 [   1.00] out 0x01A Category=0 Param=0 Target=17800151 Target Index=151
+[   3.50] chat: [Mog Stocker] No answer from ??? yet; asking again.
+[   3.50] out 0x01A Category=0 Param=0 Target=17800151 Target Index=151
+[   6.00] out 0x01A Category=0 Param=0 Target=17800151 Target Index=151
 [   7.00] in  0x034 Menu ID=2001 NPC=17800151 Zone=77
 [   7.00]     (the addon suppressed it)
 [   7.50] out 0x05B Automated Message=true Menu ID=2001 Option Index=11 Target=17800151 Target Index=151 Zone=77 _unknown1=0
@@ -584,11 +587,19 @@ return {
 [   1.00] out 0x01A Category=0 Param=0 Target=17900001 Target Index=101
 [   3.00] in  0x034 Menu ID=500 NPC=17900099 Zone=77
 [   3.00] in  0x034 Menu ID=500 NPC=17900001 Zone=77 (injected)
+[   3.50] chat: [Mog Stocker] No answer from Malobra yet; asking again.
+[   3.50] out 0x01A Category=0 Param=0 Target=17900001 Target Index=101
+[   6.00] out 0x01A Category=0 Param=0 Target=17900001 Target Index=101
+[   8.50] out 0x01A Category=0 Param=0 Target=17900001 Target Index=101
 [  16.00] chat: [Mog Stocker] Timed out waiting for Malobra
 ==== curio_silent
 [   1.00] chat: [Mog Stocker] Buying 12x Sim item 4112 for about 3600 gil. Hold still for a moment.
 [   1.00] run false
 [   1.00] out 0x01A Category=0 Param=0 Target=17300001 Target Index=601
+[   3.50] chat: [Mog Stocker] No answer from Curio Vendor Moogle yet; asking again.
+[   3.50] out 0x01A Category=0 Param=0 Target=17300001 Target Index=601
+[   6.00] out 0x01A Category=0 Param=0 Target=17300001 Target Index=601
+[   8.50] out 0x01A Category=0 Param=0 Target=17300001 Target Index=601
 [  11.00] chat: [Mog Stocker] Shop did not respond. Aborting. Re-run //ms record if this keeps happening.
 ---- stock.lua
 return {["Sim item 4112"] = {stacks = 1}}
@@ -803,10 +814,83 @@ return {
 return {
     ["foes"] = true,
 }
+==== npc_answers_late
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Requesting Macabre simulacrum from Malobra. Hold still for a moment.
+[   1.00] out 0x01A Category=0 Param=0 Target=17700001 Target Index=101
+[   3.50] chat: [Mog Stocker] No answer from Malobra yet; asking again.
+[   3.50] out 0x01A Category=0 Param=0 Target=17700001 Target Index=101
+[   6.00] out 0x01A Category=0 Param=0 Target=17700001 Target Index=101
+[   6.50] in  0x034 Menu ID=1 NPC=17700001 Zone=276 params=0,0,0,0,0,0,0,0
+[   6.50]     (the addon suppressed it)
+[   7.00] out 0x05B Automated Message=true Menu ID=1 Option Index=1 Target=17700001 Target Index=101 Zone=276 _unknown1=0
+[   7.00] world: key item Macabre simulacrum (60002) received
+[   8.00] out 0x05B Automated Message=true Menu ID=1 Option Index=2 Target=17700001 Target Index=101 Zone=276 _unknown1=0
+[   9.00] out 0x05B Automated Message=false Menu ID=1 Option Index=2 Target=17700001 Target Index=101 Zone=276 _unknown1=0
+[  10.25] chat: [Mog Stocker] Got Macabre simulacrum.
+==== npc_silent_walk_away
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Requesting Macabre simulacrum from Malobra. Hold still for a moment.
+[   1.00] out 0x01A Category=0 Param=0 Target=17700001 Target Index=101
+[   2.00] world: Malobra now 20 yalms away
+[  16.00] chat: [Mog Stocker] Timed out waiting for Malobra
+==== stuck_then_reset
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Requesting Macabre simulacrum from Malobra. Hold still for a moment.
+[   1.00] out 0x01A Category=0 Param=0 Target=17700001 Target Index=101
+[   1.50] in  0x034 Menu ID=1 NPC=17700001 Zone=77
+[   1.50]     (the addon suppressed it)
+[   2.00] out 0x05B Automated Message=true Menu ID=1 Option Index=1 Target=17700001 Target Index=101 Zone=77 _unknown1=0
+[   3.00] out 0x05B Automated Message=true Menu ID=1 Option Index=2 Target=17700001 Target Index=101 Zone=77 _unknown1=0
+[   4.00] out 0x05B Automated Message=false Menu ID=1 Option Index=2 Target=17700001 Target Index=101 Zone=77 _unknown1=0
+[  12.75] chat: [Mog Stocker] Macabre simulacrum did not arrive. If this keeps happening, //ms record a visit by hand and share record.log.
+[  16.75] chat: [Mog Stocker] You still seem to be in the conversation with Malobra. If you cannot move: //ms reset
+[  40.00] command: //ms reset
+[  40.00] out 0x05B Automated Message=false Menu ID=1 Option Index=0 Target=17700001 Target Index=101 Zone=77 _unknown1=16384
+[  40.00] to the client 0x052 0000000002010000
+[  40.00] to the client 0x052 0000000000000000
+[  40.00] to the client 0x052 0000000001000000
+[  40.00] chat: [Mog Stocker] Reset: the visit is cancelled and the conversation closed. NPC visits wait a minute. If you still cannot move, zone or relog.
+[  45.00] command: //ms reset
+[  45.00] to the client 0x052 0000000000000000
+[  45.00] to the client 0x052 0000000001000000
+[  45.00] chat: [Mog Stocker] Reset: the visit is cancelled and the conversation closed. NPC visits wait a minute. If you still cannot move, zone or relog.
+==== trade_item_in_bazaar
+[   1.00] chat: [Mog Stocker] Alizarin Yggrete rock is equipped or in your bazaar, so it was not traded.
+[  31.00] run false
+[  31.00] chat: [Mog Stocker] Trading Alizarin Yggrete rock to Anomaly Expert. Hold still for a moment.
+[  31.00] out 0x036 Item Count 1=1 Item Index 1=1 Number of Items=1 Target=17600002 Target Index=302
+==== visit_breaks
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Requesting Macabre simulacrum from Malobra. Hold still for a moment.
+[   1.00] out 0x01A Category=0 Param=0 Target=17700001 Target Index=101
+[   1.50] in  0x034 Menu ID=1 NPC=17700001 Zone=276 params=0,0,0,0,0,0,0,0
+[   1.50]     (the addon suppressed it)
+[   2.00] out 0x05B Automated Message=true Menu ID=1 Option Index=1 Target=17700001 Target Index=101 Zone=276 _unknown1=0
+[   2.00] LUA ERROR: /home/claude/mogstocker/tools/sim/scenarios.lua:708: simulated failure while answering the menu
+[  62.00] chat: [Mog Stocker] The visit to Malobra stopped part-way, so it was dropped. If you cannot move: //ms reset
+[  90.00] command: //ms status
+[  90.00] chat: [Mog Stocker] enabled=true paused=false recording=false range=5.5 zone=Ra'Kaznar Inner Court
+==== one_part_breaks
+[   0.00] in  0x111 RoE Quest ID 1=4001
+[   6.00] chat: [Mog Stocker] Error in Unity NMs (the rest keeps running): /home/claude/mogstocker/tools/sim/scenarios.lua:721: simulated failure in the mob list
+[   6.00] chat: [Mog Stocker] Setting the objective Peculiar Foes XI (Qufim Island, G-8).
+[   6.00] out 0x10C RoE Quest=3799
+---- unm_active.lua
+return {
+    ["Simtester"] = {
+    },
+}
+---- foes_active.lua
+return {
+    ["Simtester"] = {
+        [3799] = "XI",
+    },
+}
 ==== commands_all
 [   0.00] in  0x111 RoE Quest ID 1=817 RoE Quest ID 2=4001
 [   2.00] command: //ms bogus
-[   2.00] chat: [Mog Stocker] //ms on|off|resume|now|status|why|check|ki <name>|record [off]|chatlog on|off|stock add|remove|list|gem add|remove|list|known|verify|delve add|remove|list|verify|orb add|remove|list|known|seals|verify|click on|off|toggle|ui|selftest|timer|unm here|find|check|foes
+[   2.00] chat: [Mog Stocker] //ms on|off|resume|reset|now|status|why|check|ki <name>|record [off]|chatlog on|off|stock add|remove|list|gem add|remove|list|known|verify|delve add|remove|list|verify|orb add|remove|list|known|seals|verify|click on|off|toggle|ui|selftest|timer|unm here|find|check|foes
 [   2.50] command: //ms off
 [   2.50] settings saved
 [   2.50] chat: [Mog Stocker] Auto-restock off
@@ -1109,8 +1193,12 @@ return {
 [  39.50] chat: [Mog Stocker]   Peculiar Foes XIII (Rala Waterways, N-5)
 [  39.50] chat: [Mog Stocker]   Peculiar Foes XIV (Newton Movalpolos, L-9)
 [  39.50] chat: [Mog Stocker]   Peculiar Foes XV (Xarcabard, D-8)
-[  40.00] command: //ms selftest
-[  40.00] chat: [Mog Stocker] Self-test: 251 checks, 0 problem(s).
+[  40.00] command: //ms reset
+[  40.00] to the client 0x052 0000000000000000
+[  40.00] to the client 0x052 0000000001000000
+[  40.00] chat: [Mog Stocker] Reset: the visit is cancelled and the conversation closed. NPC visits wait a minute. If you still cannot move, zone or relog.
+[  40.50] command: //ms selftest
+[  40.50] chat: [Mog Stocker] Self-test: 251 checks, 0 problem(s).
 ---- stock.lua
 return {
 }

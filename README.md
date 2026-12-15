@@ -434,6 +434,7 @@ The window and the commands change the same switches and lists, and the window r
 | `//ms on` / `off` | Turn automation on or off (saved) |
 | `//ms resume` | Un-pause after a "make room" pause |
 | `//ms now` | Clear retry timers and any pause |
+| `//ms reset` | Stuck in a conversation? Cancels the visit and frees your character |
 | `//ms status` | Zone, status, enabled / paused / recording |
 | `//ms why` | For each NPC in this zone: found? distance? job needed? wait left? |
 | `//ms check` | Confirms key item, item and gem names resolve |
@@ -494,7 +495,7 @@ Saved in `addons/mogstocker/data/settings.xml` (change a few with the commands a
 ```
  addons/mogstocker/
  ├─ mogstocker.lua       the addon
- ├─ commands/            the //ms commands, in seven files (the addon needs this folder)
+ ├─ commands/            the //ms commands, in eight files (the addon needs this folder)
  ├─ npc_data.lua         which NPCs, zones, and menu steps
  ├─ DEVELOPING.md        notes for changing the code (limits, checks, how to add things)
  ├─ tools/preflight.py   static checks to run before a change is used
@@ -584,6 +585,9 @@ The log holds the exact menu choices and packets, which get turned into replay s
 |---|---|---|
 | Nothing happens | `//ms why` | Recording left on, paused, wrong NPC name, or too far away |
 | "NOT FOUND" for an NPC | Read the nearby names it lists | The NPC has a different name (like `???`) |
+| **Cannot move or talk after a visit** | `//ms reset` | The NPC's menu did not close. Cancels the visit, closes the conversation, and waits a minute before the next one |
+| "No answer from … yet; asking again" | nothing | Lag. It asks up to three more times while you stand there |
+| "… is equipped or in your bazaar" | take it out of the bazaar | Only free items are traded |
 | Worked once, won't repeat | `//ms now` | The 15-minute wait timer |
 | Gem not bought | `//ms gem verify`, `//ms gem list` | Safety check, a page-boundary slot (15-17), or not enough merits (it says so) |
 | Nothing with Delve | `//ms delve verify`, `//ms delve list` | No rock in inventory, or you already hold that planchette |

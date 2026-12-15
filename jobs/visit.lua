@@ -16,6 +16,26 @@ return function(ms)
         }))
     end
 
+    -- Poke the visit's NPC, and ask again if no menu comes: a poke is easily lost to lag. Up to three more times,
+    -- 2.5 s apart, and only while the player is still beside the NPC and free to talk. Trades are never repeated:
+    -- one that was only slow would hand over the items twice.
+    local function poke(b)
+        send_poke(b.npc)
+        b.poke = (b.poke or 0) + 1
+        local this = b.poke
+        local function again(left)
+            coroutine.schedule(function()
+                if state.busy ~= b or b.menu or b.poke ~= this then return end
+                local npc, player = find_npc(b.entry), windower.ffxi.get_player()
+                if not npc or math.sqrt(npc.distance) > settings.range or not player or player.status ~= 0 then return end
+                if left == 3 then say(('No answer from %s yet; asking again.'):format(b.npc.name)) end
+                send_poke(b.npc)
+                if left > 1 then again(left - 1) end
+            end, 2.5)
+        end
+        again(3)
+    end
+
     local function send_trade(npc, slot, count)   -- VERIFY 0x036 fields
         packets.inject(packets.new('outgoing', 0x036, {
             ['Target'] = npc.id, ['Target Index'] = npc.index,
@@ -26,6 +46,7 @@ return function(ms)
 
     local function send_choice(option, unk1, auto) -- 0x05B fields confirmed by record.log
         local b = state.busy
+        b.alive = os.time()
         packets.inject(packets.new('outgoing', 0x05B, {
             ['Target'] = b.npc.id, ['Target Index'] = b.npc.index,
             ['Option Index'] = option, ['_unknown1'] = unk1 or 0,
@@ -51,8 +72,17 @@ return function(ms)
         return needed(entry, job)
     end
 
+    -- The visit is over. If the game still has the player in an event a few seconds later, with no menu on screen
+    -- and no new visit running, the menu did not close: say how to get free.
     local function finish(b)
-        if state.busy == b then state.busy = nil end
+        if state.busy ~= b then return end
+        state.busy = nil
+        coroutine.schedule(function()
+            local player = windower.ffxi.get_player()
+            if not state.busy and player and player.status == 4 and not windower.ffxi.get_info().menu_open then
+                say('You still seem to be in the conversation with ' .. b.npc.name .. '. If you cannot move: //ms reset')
+            end
+        end, 4)
     end
 
     local function run_steps()
@@ -82,7 +112,7 @@ return function(ms)
 
     local function request(b)
         say(('Requesting %s from %s. Hold still for a moment.'):format(job_label(b.job), b.npc.name))
-        send_poke(b.npc)
+        poke(b)
     end
 
     -- close a menu we will not answer, and end the visit
@@ -105,7 +135,22 @@ return function(ms)
         end, 15)
     end
 
+    -- A visit that has done nothing for a minute has broken (an error part-way, say): drop it, so the addon does
+    -- not stay busy, and silent, until the next reload.
+    local function drop_broken_visit()
+        local b, now = state.busy, os.time()
+        if not b then return end
+        b.alive = b.alive or now
+        -- still beside this NPC: without this, a visit of over 30 s would count as leaving and coming back
+        if b.entry then approached[b.entry.name .. '@' .. tostring(zone_name())] = now end
+        if now - b.alive < 60 then return end
+        say(('The visit to %s stopped part-way, so it was dropped. If you cannot move: //ms reset'):format(b.npc.name))
+        state.busy = nil
+    end
+
     local function tick()
+        drop_broken_visit()
+        if os.time() < state.hold then return end
         if state.busy or state.recording or state.paused or not settings.enabled then return end
         local info, player = windower.ffxi.get_info(), windower.ffxi.get_player()
         if not info.logged_in or not player or player.status ~= 0 or info.mog_house then return end
@@ -152,7 +197,7 @@ return function(ms)
         end
     end
 
-    return {send_poke = send_poke, send_trade = send_trade, send_choice = send_choice,
+    return {send_poke = send_poke, poke = poke, send_trade = send_trade, send_choice = send_choice,
             unrecorded_jobs = unrecorded_jobs, job_needed = job_needed, finish = finish, run_steps = run_steps,
             request = request, decline = decline, begin = begin, tick = tick}
 end

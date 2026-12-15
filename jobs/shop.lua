@@ -3,7 +3,7 @@
 -- and takes back the names it returns.
 return function(ms)
     local job_kinds, plan_order, say, send_choice = ms.job_kinds, ms.plan_order, ms.say, ms.send_choice
-    local send_poke, settings, state = ms.send_poke, ms.settings, ms.state
+    local poke, settings, state = ms.poke, ms.settings, ms.state
 
     -- shop flow: one pass per category (menu option) that holds items we need.
     -- poke -> menu (0x034) -> choose category -> shop list (0x03C) -> buy (0x083)
@@ -45,6 +45,7 @@ return function(ms)
                         ['Count'] = n, ['Shop Slot'] = live.slot,
                     }))
                     left = left - n
+                    b.alive = os.time()
                     coroutine.sleep(settings.step_delay)
                 end
                 say(('Requested %dx %s.'):format(it.qty, it.name))
@@ -64,7 +65,7 @@ return function(ms)
             return
         end
         b.group, b.menu, b.live, b.buying = g, nil, {}, false
-        send_poke(b.npc)
+        poke(b)
         arm_timeout(b, 'Shop did not respond.')
     end
 

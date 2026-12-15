@@ -347,7 +347,7 @@ def check_sim(update):
     scenarios = got.count('\n==== ') + 1
     if 'LUA ERROR' in got:
         for line in got.splitlines():
-            if 'LUA ERROR' in line: fail('sim: ' + line.strip())
+            if 'LUA ERROR' in line and 'simulated failure' not in line: fail('sim: ' + line.strip())
     if update:
         open(expected_path, 'w', encoding='utf-8').write(got)
         print(f'tools/sim/expected.txt updated ({scenarios} scenarios)')

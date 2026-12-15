@@ -4,6 +4,7 @@
 return function(ms)
     local char_name, decline, held_count, item_id = ms.char_name, ms.decline, ms.held_count, ms.item_id
     local job_kinds, last_try, orb_data, say, warned = ms.job_kinds, ms.last_try, ms.orb_data, ms.say, ms.warned
+    local tradable = ms.tradable
 
     -- Shami: deposit seals and crests, buy designated orbs with the stored balances
     local seal_balances = {}   -- [character] = {Beastmen's, Kindred's, Kindred's Crest, High, Sacred}
@@ -32,7 +33,7 @@ return function(ms)
         local bag = windower.ffxi.get_items(0)
         for i = 1, bag.max do
             local it = bag[i]
-            if it and ids[it.id] and it.count > 0 then
+            if it and ids[it.id] and it.count > 0 and tradable(it) then
                 stacks[#stacks + 1] = {slot = i, count = it.count}
                 if #stacks == 8 then break end
             end

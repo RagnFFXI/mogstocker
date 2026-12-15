@@ -52,10 +52,10 @@ Unlike the Delve rocks, these trades **spawn a monster**, so this should run on 
 
 | Practice | Who | Mog Stocker today |
 |---|---|---|
-| Re-send the poke if no menu comes (every 1.75 s, limited tries) | superwarp | Waits 15 s, gives up until the next check |
-| A `reset` command that frees a character stuck in a menu (0x052 to the client, then an option 0 close to the NPC) | superwarp | None |
+| Re-send the poke if no menu comes (every 1.75 s, limited tries) | superwarp | **Adopted 2026-12-15:** every 2.5 s, three more times, only beside the NPC; never for a trade |
+| A `reset` command that frees a character stuck in a menu (0x052 to the client, then an option 0 close to the NPC) | superwarp | **Adopted 2026-12-15:** `//ms reset` |
 | Wait for the server's answer to a step, with a timeout, instead of a fixed delay | superwarp | Fixed 0.7 s between steps |
-| Trade only items with status 0 (not equipped, not in the bazaar) | TradeNPC | `find_item` does not look at the status |
+| Trade only items with status 0 (not equipped, not in the bazaar) | TradeNPC | **Adopted 2026-12-15**, also for Shami's seal deposit |
 | Skip a trade whose key item is already held | Steward, SirPopAlot | Already does this |
 | Suppress the menu and answer from a table | most of them | Already does this |
 | Cooldown timers, unrecorded-NPC reminders, scripted test runs | none of those read | Mog Stocker only |
