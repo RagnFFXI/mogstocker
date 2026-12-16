@@ -959,6 +959,27 @@ add('geas_dremi', function(sim)
     sim.start()
     sim.run(60)                                                   -- Bia, Emputa, Sava Savanovic, Pakecet, then the lens
 end)
+add('geas_shiftrix', function(sim)
+    sim.add_item(720, 'Ancient Lumber', 12)
+    sim.world.zone = 'Reisenjima'
+    local npc = sim.add_mob({id = 17969977, index = 825, name = 'Shiftrix', dist = 3})
+    local trade
+    sim.on_outgoing = function(id, f)
+        if id == 0x036 then
+            trade = f
+            coroutine.schedule(function()
+                sim.incoming(0x034, {['NPC'] = npc.id, ['Menu ID'] = 9702, ['Zone'] = 291}, {0, 0, 0})
+            end, 0.5)
+        elseif id == 0x05B then
+            sim.take_slot(trade['Item Index 1'], trade['Item Count 1']); table.insert(sim.world.kis, 2990 + f['Option Index'] / 256)
+        end
+    end
+    sim.files({['geas.lua'] = 'return {[2991] = true, [2998] = true, [3002] = true}',
+               ['toggles.lua'] = 'return {_spending_off = true, geas_trade = true}'})
+    sim.put_item('Ancient Lumber', 12)
+    sim.start()
+    sim.run(30)                                                   -- Crom Dubh, Selkit, Oryx
+end)
 add('geas_refused', function(sim)
     local w = {silt = 9000, refuse = true}
     affi(sim, w)

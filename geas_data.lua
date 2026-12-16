@@ -20,7 +20,11 @@
 --   * Dremi (2026-12-16), menu 9702 again: options 256, 3072, 1536 and 2560 gave Bia (2927), Sava Savanovic (2938), Khun
 --     (2932) and Asida (2936), so (key item id - 2926) * 256. Menu parameter 3 is a bit mask of the Tier I key items held,
 --     in the same order: bit 4 was set from the start with Met's ring (2931) held. Each trade took 2 Steel Ingot.
---   * A tier that asks and has neither is not recorded (Tier I at Shiftrix): not traded by the addon.
+--   * Shiftrix (2026-12-16), menu 9702: options 256, 3072 and 2048 gave Crom Dubh (2991), Oryx (3002) and Selkit (2998), so
+--     (key item id - 2990) * 256. Parameter 3 had bits 5 and 10 set from the start, with Belphegor's crown (2996) and
+--     Zduhac's talon (3001) held. Each trade took 2 of a stack: that fits Ancient Lumber.
+--   * The Radialens left the key items between Ru'Aun and Reisenjima (bought 14:31, gone 14:37): zoning ends it.
+--   * A tier that asks and has neither `choose` nor `choice` would be one not recorded: the addon does not trade for it.
 --   * Without `asks` the key item comes at once, with no menu: seen for Pazuzu and Shockmaw. The others are from the sources above.
 --   * The first trade offered a stack of 12 of one shared item, and 6 were left: that fits 6 Fish Mithkabob.
 -- Not here: Warder of Courage, popped with the ten nazars (key items), not with traded items.
@@ -110,7 +114,7 @@ return {
     {zone = 'Reisenjima', npc = 'Shiftrix', at = 'F-12',
      shared = {{12302, 1}, {720, 2}, {13206, 1}, {862, 1}, {13983, 1}, {17601, 1}, {4418, 1}, {4471, 1}},   -- 1 Darksteel Buckler, 2 Ancient Lumber, 1 Gold Obi, 1 Behem. Leather, 1 Gold Bangles, 1 Demon's Knife, 1 Turtle Soup, 1 Bladefish
      tiers = {
-        {name = 'Tier I', shared = true, asks = true, nms = {
+        {name = 'Tier I', shared = true, asks = true, choose = 2990, nms = {
             {ki = 2991, name = 'Crom Dubh'},
             {ki = 2992, name = 'Golden Kist'},
             {ki = 2993, name = 'Mauve-wristed Gomberry'},

@@ -17,7 +17,7 @@ local dimmian = {
      steps = {{option = 14}}},
 }
 
--- sold by both Affi and Dremi (see their entries)
+-- sold by Affi, Dremi and Shiftrix (see their entries)
 local radialens = {kind = 'radialens', label = 'a Radialens', toggle = 'radialens', cost = 10000, menu_id = 9701,
     steps = {{option = 14, auto = true}, {option = 8, auto = true}, {option = 9, auto = true}, {option = 3, auto = true},
              {option = 2308, auto = true}, {option = 0, unk1 = 16384}}}
@@ -67,15 +67,14 @@ return {
     {name = 'Dimmian', zones = {'Eastern Adoulin'}, jobs = dimmian},
 
     -- Geas Fete: the key items for the monsters picked in the window (jobs/geas.lua, geas_data.lua), and the Radialens.
-    -- The Radialens was recorded with Affi and with Dremi (2026-12-16): same menu 9701, same options. Shiftrix uses them too
-    -- in two other addons, but is not recorded here, so nothing is bought from him yet.
+    -- The Radialens was recorded with all three (2026-12-16): same menu 9701, same options.
     {name = 'Affi', zones = {"Escha - Zi'Tah"},
      jobs = {{kind = 'geas_pop', label = 'Geas Fete key items', toggle = 'geas_trade'},
              radialens}},
     {name = 'Dremi', zones = {"Escha - Ru'Aun"},
      jobs = {{kind = 'geas_pop', label = 'Geas Fete key items', toggle = 'geas_trade'}, radialens}},
     {name = 'Shiftrix', zones = {'Reisenjima'},
-     jobs = {{kind = 'geas_pop', label = 'Geas Fete key items', toggle = 'geas_trade'}}},
+     jobs = {{kind = 'geas_pop', label = 'Geas Fete key items', toggle = 'geas_trade'}, radialens}},
 
     -- Rytaal (Aht Urhgan Whitegate) hands out the Imperial Army I.D. tag for Assaults. He keeps up to four and
     -- restocks them on a timer the player calls negligible in today's game, so the timer is not tracked: the tag

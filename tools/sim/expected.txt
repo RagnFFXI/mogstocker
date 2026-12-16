@@ -1762,6 +1762,32 @@ return {_spending_off = true, geas_trade = true}
 return {[2927] = true, [2934] = true, [2938] = true, [2945] = true, [2895] = true}
 ---- toggles.lua
 return {_spending_off = true, geas_trade = true, radialens = true}
+==== geas_shiftrix
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Trading 2 Ancient Lumber to Shiftrix for Crom Dubh. Hold still for a moment.
+[   1.00] out 0x036 Item Count 1=2 Item Index 1=1 Number of Items=1 Target=17969977 Target Index=825
+[   1.50] in  0x034 Menu ID=9702 NPC=17969977 Zone=291 params=0,0,0
+[   1.50]     (the addon suppressed it)
+[   2.00] out 0x05B Automated Message=false Menu ID=9702 Option Index=256 Target=17969977 Target Index=825 Zone=291 _unknown1=0
+[   2.00] chat: [Mog Stocker] Got the key item for Crom Dubh.
+[   3.00] run false
+[   3.00] chat: [Mog Stocker] Trading 2 Ancient Lumber to Shiftrix for Selkit. Hold still for a moment.
+[   3.00] out 0x036 Item Count 1=2 Item Index 1=1 Number of Items=1 Target=17969977 Target Index=825
+[   3.50] in  0x034 Menu ID=9702 NPC=17969977 Zone=291 params=0,0,0
+[   3.50]     (the addon suppressed it)
+[   4.00] out 0x05B Automated Message=false Menu ID=9702 Option Index=2048 Target=17969977 Target Index=825 Zone=291 _unknown1=0
+[   4.00] chat: [Mog Stocker] Got the key item for Selkit.
+[   5.00] run false
+[   5.00] chat: [Mog Stocker] Trading 2 Ancient Lumber to Shiftrix for Oryx. Hold still for a moment.
+[   5.00] out 0x036 Item Count 1=2 Item Index 1=1 Number of Items=1 Target=17969977 Target Index=825
+[   5.50] in  0x034 Menu ID=9702 NPC=17969977 Zone=291 params=0,0,0
+[   5.50]     (the addon suppressed it)
+[   6.00] out 0x05B Automated Message=false Menu ID=9702 Option Index=3072 Target=17969977 Target Index=825 Zone=291 _unknown1=0
+[   6.00] chat: [Mog Stocker] Got the key item for Oryx.
+---- geas.lua
+return {[2991] = true, [2998] = true, [3002] = true}
+---- toggles.lua
+return {_spending_off = true, geas_trade = true}
 ==== geas_refused
 [   1.00] run false
 [   1.00] chat: [Mog Stocker] Trading 1 Ashweed + 1 Duskcrawler to Affi for Pazuzu. Hold still for a moment.
