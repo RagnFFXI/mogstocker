@@ -1720,6 +1720,48 @@ return {_spending_off = true, geas_trade = true, radialens = true}
 return {[2911] = true, [2912] = true, [2913] = true, [2914] = true, [2915] = true, [2916] = true}
 ---- toggles.lua
 return {_spending_off = true, geas_trade = true}
+==== geas_dremi
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Trading 2 Steel Ingot to Dremi for Bia. Hold still for a moment.
+[   1.00] out 0x036 Item Count 1=2 Item Index 1=1 Number of Items=1 Target=17961711 Target Index=751
+[   1.50] in  0x034 Menu ID=9702 NPC=17961711 Zone=289 params=0,12000,0
+[   1.50]     (the addon suppressed it)
+[   2.00] out 0x05B Automated Message=false Menu ID=9702 Option Index=256 Target=17961711 Target Index=751 Zone=289 _unknown1=0
+[   2.00] chat: [Mog Stocker] Got the key item for Bia.
+[   3.00] run false
+[   3.00] chat: [Mog Stocker] Trading 2 Steel Ingot to Dremi for Emputa. Hold still for a moment.
+[   3.00] out 0x036 Item Count 1=2 Item Index 1=1 Number of Items=1 Target=17961711 Target Index=751
+[   3.50] in  0x034 Menu ID=9702 NPC=17961711 Zone=289 params=0,12000,0
+[   3.50]     (the addon suppressed it)
+[   4.00] out 0x05B Automated Message=false Menu ID=9702 Option Index=2048 Target=17961711 Target Index=751 Zone=289 _unknown1=0
+[   4.00] chat: [Mog Stocker] Got the key item for Emputa.
+[   5.00] run false
+[   5.00] chat: [Mog Stocker] Trading 2 Steel Ingot to Dremi for Sava Savanovic. Hold still for a moment.
+[   5.00] out 0x036 Item Count 1=2 Item Index 1=1 Number of Items=1 Target=17961711 Target Index=751
+[   5.50] in  0x034 Menu ID=9702 NPC=17961711 Zone=289 params=0,12000,0
+[   5.50]     (the addon suppressed it)
+[   6.00] out 0x05B Automated Message=false Menu ID=9702 Option Index=3072 Target=17961711 Target Index=751 Zone=289 _unknown1=0
+[   6.00] chat: [Mog Stocker] Got the key item for Sava Savanovic.
+[   7.00] run false
+[   7.00] chat: [Mog Stocker] Trading 1 Waktza Crest to Dremi for Pakecet. Hold still for a moment.
+[   7.00] out 0x036 Item Count 1=1 Item Index 1=2 Number of Items=1 Target=17961711 Target Index=751
+[  10.00] chat: [Mog Stocker] Got the key item for Pakecet.
+[  11.00] run false
+[  11.00] chat: [Mog Stocker] Requesting a Radialens from Dremi. Hold still for a moment.
+[  11.00] out 0x01A Category=0 Param=0 Target=17961711 Target Index=751
+[  11.50] in  0x034 Menu ID=9701 NPC=17961711 Zone=289 params=0,12000,0
+[  11.50]     (the addon suppressed it)
+[  12.00] out 0x05B Automated Message=true Menu ID=9701 Option Index=14 Target=17961711 Target Index=751 Zone=289 _unknown1=0
+[  12.75] out 0x05B Automated Message=true Menu ID=9701 Option Index=8 Target=17961711 Target Index=751 Zone=289 _unknown1=0
+[  13.50] out 0x05B Automated Message=true Menu ID=9701 Option Index=9 Target=17961711 Target Index=751 Zone=289 _unknown1=0
+[  14.25] out 0x05B Automated Message=true Menu ID=9701 Option Index=3 Target=17961711 Target Index=751 Zone=289 _unknown1=0
+[  15.00] out 0x05B Automated Message=true Menu ID=9701 Option Index=2308 Target=17961711 Target Index=751 Zone=289 _unknown1=0
+[  15.75] out 0x05B Automated Message=false Menu ID=9701 Option Index=0 Target=17961711 Target Index=751 Zone=289 _unknown1=16384
+[  16.50] chat: [Mog Stocker] Radialens bought for 10000 silt (2000 left). It lasts one hour, or until you leave the zone.
+---- geas.lua
+return {[2927] = true, [2934] = true, [2938] = true, [2945] = true, [2895] = true}
+---- toggles.lua
+return {_spending_off = true, geas_trade = true, radialens = true}
 ==== geas_refused
 [   1.00] run false
 [   1.00] chat: [Mog Stocker] Trading 1 Ashweed + 1 Duskcrawler to Affi for Pazuzu. Hold still for a moment.

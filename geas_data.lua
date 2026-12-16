@@ -17,7 +17,10 @@
 --   * Zi'Tah Tier II asks with its own menus, three monsters each: 9703 for Ayapec's Shell (option 256 = Ionos) and 9704
 --     for Ethereal Incense (256 = Sensual Sandy, 768 = Umdhlebi). `choice` * 256 = the option. Brittlis (2, between the
 --     two recorded) and Nosoi and Kamohoalii (2 and 3) follow the same order but are not recorded.
---   * A tier that asks and has neither is not recorded (Tier I at Dremi and Shiftrix): not traded by the addon.
+--   * Dremi (2026-12-16), menu 9702 again: options 256, 3072, 1536 and 2560 gave Bia (2927), Sava Savanovic (2938), Khun
+--     (2932) and Asida (2936), so (key item id - 2926) * 256. Menu parameter 3 is a bit mask of the Tier I key items held,
+--     in the same order: bit 4 was set from the start with Met's ring (2931) held. Each trade took 2 Steel Ingot.
+--   * A tier that asks and has neither is not recorded (Tier I at Shiftrix): not traded by the addon.
 --   * Without `asks` the key item comes at once, with no menu: seen for Pazuzu and Shockmaw. The others are from the sources above.
 --   * The first trade offered a stack of 12 of one shared item, and 6 were left: that fits 6 Fish Mithkabob.
 -- Not here: Warder of Courage, popped with the ten nazars (key items), not with traded items.
@@ -62,7 +65,7 @@ return {
     {zone = "Escha - Ru'Aun", npc = 'Dremi', at = 'H-11',
      shared = {{652, 2}, {719, 2}, {2288, 2}, {2124, 2}, {746, 2}, {931, 2}, {13981, 1}, {4563, 1}, {4479, 1}},   -- 2 Steel Ingot, 2 Ebony Lumber, 2 Karakul Cloth, 2 Catobl. Leather, 2 Platinum Ingot, 2 Cermet Chunk, 1 Turtle Bangles, 1 Pamama Tart, 1 Bhefhel Marlin
      tiers = {
-        {name = 'Tier I', shared = true, asks = true, nms = {
+        {name = 'Tier I', shared = true, asks = true, choose = 2926, nms = {
             {ki = 2927, name = 'Bia'},
             {ki = 2928, name = 'Ruea'},
             {ki = 2929, name = 'Ma'},

@@ -165,7 +165,7 @@ function M.new(api, st)
         rows[#rows + 1] = line({{'GEAS FETE: tick the monsters you farm  '}, {'[Refresh]', function() end}}, C.head)
         rows[#rows + 1] = line({{'Lens: ' .. (lens or 'none held (needed to pop a monster)')}}, lens and C.on or C.warn)
         rows[#rows + 1] = toggle_row('geas_trade', 'Trade for the monsters ticked below', true)
-        rows[#rows + 1] = toggle_row('radialens', 'Affi: keep a Radialens', true)
+        rows[#rows + 1] = toggle_row('radialens', 'Affi, Dremi: keep a Radialens', true)
         for i, z in ipairs(zones) do
             local every = {}
             for _, t in ipairs(z.tiers) do for _, nm in ipairs(t.nms) do every[#every + 1] = nm end end

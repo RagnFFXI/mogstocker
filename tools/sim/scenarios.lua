@@ -934,6 +934,31 @@ add('geas_tier2', function(sim)
     sim.start()
     sim.run(60)                                                   -- all six, by their own menus
 end)
+add('geas_dremi', function(sim)
+    for id, name in pairs({[652] = 'Steel Ingot', [4013] = 'Waktza Crest'}) do sim.add_item(id, name, 12) end
+    sim.world.zone = "Escha - Ru'Aun"
+    local npc = sim.add_mob({id = 17961711, index = 751, name = 'Dremi', dist = 3})
+    local silt, trade = 12000, nil
+    sim.on_outgoing = function(id, f)
+        local menu
+        if id == 0x036 and sim.world.bags[0][f['Item Index 1']].id == 652 then trade = f; menu = 9702
+        elseif id == 0x036 then sim.take_slot(f['Item Index 1'], 1); table.insert(sim.world.kis, 2945)
+        elseif id == 0x01A then menu = 9701
+        elseif id == 0x05B and f['Menu ID'] == 9702 then
+            sim.take_slot(trade['Item Index 1'], trade['Item Count 1']); table.insert(sim.world.kis, 2926 + f['Option Index'] / 256)
+        elseif id == 0x05B and f['Option Index'] == 2308 then silt = silt - 10000; table.insert(sim.world.kis, 3031) end
+        if menu then
+            coroutine.schedule(function()
+                sim.incoming(0x034, {['NPC'] = npc.id, ['Menu ID'] = menu, ['Zone'] = 289}, {0, silt, 0})
+            end, 0.5)
+        end
+    end
+    sim.files({['geas.lua'] = 'return {[2927] = true, [2934] = true, [2938] = true, [2945] = true, [2895] = true}',
+               ['toggles.lua'] = 'return {_spending_off = true, geas_trade = true, radialens = true}'})
+    sim.put_item('Steel Ingot', 12); sim.put_item('Waktza Crest', 1)
+    sim.start()
+    sim.run(60)                                                   -- Bia, Emputa, Sava Savanovic, Pakecet, then the lens
+end)
 add('geas_refused', function(sim)
     local w = {silt = 9000, refuse = true}
     affi(sim, w)

@@ -2,7 +2,7 @@
 -- for those key items, and the Radialens. Part of Mog Stocker: mogstocker.lua loads it with a table of the names below
 -- (see "the jobs" there). What was recorded, and what was not, is at the top of geas_data.lua. Both switches start off.
 --
--- Radialens, recorded with Affi on 2026-12-16 (menu 9701): options 14, 8, 9, 3, then 2308 buys it (key item 3031 came at
+-- Radialens, recorded with Affi and Dremi on 2026-12-16 (menu 9701): options 14, 8, 9, 3, then 2308 buys it (key item 3031 came at
 -- once), all automated; then option 0 with unknown1 = 16384 closes the menu. Menu parameter 2 = silt held (10382369 before,
 -- 10372369 after). Not recorded: the Tribulens (two other addons use option 4), so it is not bought.
 return function(ms)
