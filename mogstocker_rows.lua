@@ -164,7 +164,8 @@ function M.new(api, st)
         local zones, lens = api.geas_list()
         rows[#rows + 1] = line({{'GEAS FETE: tick the monsters you farm  '}, {'[Refresh]', function() end}}, C.head)
         rows[#rows + 1] = line({{'Lens: ' .. (lens or 'none held (needed to pop a monster)')}}, lens and C.on or C.warn)
-        rows[#rows + 1] = line({{'Shows what you have. Trading is not built yet.'}}, C.dim)
+        rows[#rows + 1] = toggle_row('geas_trade', 'Trade for the monsters ticked below', true)
+        rows[#rows + 1] = toggle_row('radialens', 'Affi: keep a Radialens', true)
         for i, z in ipairs(zones) do
             local every = {}
             for _, t in ipairs(z.tiers) do for _, nm in ipairs(t.nms) do every[#every + 1] = nm end end
@@ -181,7 +182,7 @@ function M.new(api, st)
                     end
                 end
                 for _, t in ipairs(z.tiers) do
-                    rows[#rows + 1] = line(all_none({{('  %s  (%d of %d)  '):format(t.name, t.picked, #t.nms)}}, t.nms), C.head)
+                    rows[#rows + 1] = line(all_none({{('  %s  (%d of %d)%s  '):format(t.name, t.picked, #t.nms, t.by_hand and '  trade by hand' or '')}}, t.nms), C.head)
                     for _, nm in ipairs(t.nms) do
                         local f = function() api.geas_pick({nm}, not nm.picked) end
                         rows[#rows + 1] = line({{'  '}, {check(nm.picked), f},

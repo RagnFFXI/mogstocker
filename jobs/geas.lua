@@ -1,10 +1,15 @@
--- jobs/geas.lua: Geas Fete: which monsters the player picked, and what is held or missing for each one's key item.
--- Part of Mog Stocker: mogstocker.lua loads it with a table of the names below (see "the jobs" there). It only looks at
--- the bags and the key items. The trades themselves are not built: no trade with Affi, Dremi or Shiftrix, and no menu of
--- theirs, has been recorded yet.
+-- jobs/geas.lua: Geas Fete: which monsters the player picked, what is held or missing for each one's key item, the trades
+-- for those key items, and the Radialens. Part of Mog Stocker: mogstocker.lua loads it with a table of the names below
+-- (see "the jobs" there). What was recorded, and what was not, is at the top of geas_data.lua. Both switches start off.
+--
+-- Radialens, recorded with Affi on 2026-12-16 (menu 9701): options 14, 8, 9, 3, then 2308 buys it (key item 3031 came at
+-- once), all automated; then option 0 with unknown1 = 16384 closes the menu. Menu parameter 2 = silt held (10382369 before,
+-- 10372369 after). Not recorded: the Tribulens (two other addons use option 4), so it is not bought.
 return function(ms)
     local geas_data, norm, res, saved_path = ms.geas_data, ms.norm, ms.res, ms.saved_path
     local store, tradable = ms.store, ms.tradable
+    local finish, job_kinds, last_try, say = ms.finish, ms.job_kinds, ms.last_try, ms.say
+    local send_choice, send_trade_multi, state = ms.send_choice, ms.send_trade_multi, ms.state
 
     local TRIBULENS, RADIALENS = 2894, 3031
     local path = saved_path('geas.lua')
@@ -54,7 +59,7 @@ return function(ms)
                 zone.shared[j] = {name = item_name(s[1]), need = s[2], have = items[s[1]] or 0}
             end
             for j, t in ipairs(z.tiers) do
-                local tier = {name = t.name, shared = t.shared, nms = {}, picked = 0}
+                local tier = {name = t.name, shared = t.shared, by_hand = t.asks and not t.choose, nms = {}, picked = 0}
                 for k, nm in ipairs(t.nms) do
                     local state, short, full = status(z, t, nm, items, kis)
                     local on = picked[nm.ki] == true
@@ -92,6 +97,137 @@ return function(ms)
         end
         return hits
     end
+
+    ------------------------------------------------------------------
+    -- the trades
+    ------------------------------------------------------------------
+    local CHOICE_MENU, RETRY = 9702, 900
+    local failed = {}                            -- [key item id] = when a trade for it did not work
+    windower.register_event('zone change', function() failed = {} end)
+
+    local function has(ki)
+        for _, id in pairs(windower.ffxi.get_key_items() or {}) do if id == ki then return true end end
+        return false
+    end
+    local function wait_for(ki, seconds)
+        for _ = 1, seconds do
+            if has(ki) then return true end
+            coroutine.sleep(1)
+        end
+        return has(ki)
+    end
+
+    -- the bag slots to hand over for a recipe, exactly as many as it takes; nil if the inventory falls short
+    local function stacks_for(recipe)
+        local bag, stacks = windower.ffxi.get_items(0) or {}, {}
+        for _, r in ipairs(recipe) do
+            local need = r[2]
+            for i = 1, bag.max or 0 do
+                local it = bag[i]
+                if need > 0 and it and it.id == r[1] and it.count > 0 and tradable(it) then
+                    local n = math.min(need, it.count)
+                    stacks[#stacks + 1] = {slot = i, count = n}
+                    need = need - n
+                end
+            end
+            if need > 0 then return nil end
+        end
+        return #stacks <= 8 and stacks or nil
+    end
+
+    -- the first picked monster of this zone, in list order, whose key item is missing and whose items are held
+    local function next_pop(zone_name)
+        for _, z in ipairs(geas_data) do
+            if z.zone == zone_name then
+                for _, t in ipairs(z.tiers) do
+                    if t.choose or not t.asks then
+                        for _, nm in ipairs(t.nms) do
+                            if picked[nm.ki] and not has(nm.ki) and os.time() - (failed[nm.ki] or 0) >= RETRY then
+                                local recipes = {nm.items}
+                                if t.shared then
+                                    recipes = {}
+                                    for i, s in ipairs(z.shared) do recipes[i] = {s} end
+                                end
+                                for _, recipe in ipairs(recipes) do
+                                    local stacks = stacks_for(recipe)
+                                    if stacks then return {nm = nm, tier = t, recipe = recipe, stacks = stacks} end
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+
+    local function result(b)
+        local nm = b.pop.nm
+        if wait_for(nm.ki, 4) then
+            say(('Got the key item for %s.'):format(nm.name))
+            last_try[b.key] = 0                  -- the next one right away
+            coroutine.sleep(1)
+        else
+            failed[nm.ki] = os.time()
+            last_try[b.key] = 0
+            say(('%s did not give the key item for %s. Not trying it again for now. You may have to beat another '
+                .. 'monster first; if not, please send a //ms record of the trade.'):format(b.npc.name, nm.name))
+        end
+        if state.refresh then state.refresh() end
+        finish(b)
+    end
+
+    job_kinds.geas_pop = {
+        recorded = function() return true end,
+        needed = function(entry) return next_pop(entry.zones[1]) ~= nil end,
+        open = function(b)
+            b.pop = next_pop(b.entry.zones[1])
+            local words = {}
+            for i, r in ipairs(b.pop.recipe) do words[i] = ('%d %s'):format(r[2], item_name(r[1])) end
+            say(('Trading %s to %s for %s. Hold still for a moment.'):format(table.concat(words, ' + '), b.npc.name, b.pop.nm.name))
+            send_trade_multi(b.npc, b.pop.stacks)
+            coroutine.schedule(function()        -- no menu: the key item came at once, or he refused
+                if state.busy == b and not b.menu then result(b) end
+            end, 3)
+        end,
+        menu = function(b)
+            coroutine.schedule(function()
+                if state.busy ~= b then return end
+                local pop = b.pop
+                if pop.tier.choose and b.menu.id == CHOICE_MENU then
+                    send_choice((pop.nm.ki - pop.tier.choose) * 256)
+                else                             -- not a menu we know: leave it without choosing
+                    say(('%s opened a menu that was not expected (%d); closing it.'):format(b.npc.name, b.menu.id))
+                    send_choice(0, 16384)
+                end
+                result(b)
+            end, 0.5)
+            return true
+        end,
+    }
+
+    ------------------------------------------------------------------
+    -- the Radialens
+    ------------------------------------------------------------------
+    job_kinds.radialens = {
+        needed = function() return not has(RADIALENS) end,
+        menu = function(b)
+            local silt = b.menu.params[2]
+            if silt >= b.job.cost then return false end
+            say(('Not enough silt for a Radialens (have %d, need %d).'):format(silt, b.job.cost))
+            coroutine.schedule(function()
+                if state.busy == b then send_choice(0, 16384); finish(b) end
+            end, 0.3)
+            return true
+        end,
+        after = function(b)
+            if wait_for(RADIALENS, 4) then
+                say(('Radialens bought for %d silt (%d left). It lasts one hour, or until you leave the zone.'):format(
+                    b.job.cost, b.menu.params[2] - b.job.cost))
+            else
+                say('The Radialens did not arrive. Please send a //ms record of buying one by hand.')
+            end
+        end,
+    }
 
     return {list = list, pick = pick, find = find}
 end

@@ -24,13 +24,13 @@ return function(ms)
                     z.zone, z.npc, z.at, z.picked, z.ready, z.held))
                 for _, t in ipairs(z.tiers) do
                     for _, nm in ipairs(t.nms) do
-                        if nm.picked then say(('  %s: %s'):format(nm.name, nm.full)) end
+                        if nm.picked then say(('  %s: %s%s'):format(nm.name, nm.full, t.by_hand and ' (trade by hand)' or '')) end
                     end
                 end
             end
         end
         if not any then say('No Geas Fete monsters picked. //ms geas add <name, zone or all>, or the Geas Fete tab of //ms ui.') end
-        say('Lens: ' .. (lens or 'none held (needed to pop a monster)') .. '. Trading is not built yet: it needs a recording.')
+        say('Lens: ' .. (lens or 'none held (needed to pop a monster)') .. '. Trades: ' .. (ms.toggle_on('geas_trade') and 'on' or 'off (//ms toggle geas_trade on)'))
         return true
     end
 end

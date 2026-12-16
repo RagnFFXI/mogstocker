@@ -28,6 +28,7 @@ Walk up to an NPC and the addon quietly does the shopping for you: Curio Moogle 
 | Ambuscade primers | Records of Eminence (no NPC) | Keeps the primer objectives set while you hold no primer (you defeat the targets it names); both off until you switch them on | 🧪 built, untested |
 | Seals and orbs | Shami, Port Jeuno | Deposits your seals and crests; buys the orbs **you pick** | ✅ tested |
 | Silver Vouchers | Greyson, Lower Jeuno | Stores your Silver Vouchers, buys the 5 a month, trades in a spent Mars or Venus Orb, gets a new Venus Orb (all off until you switch them on) | ✅ spent orbs · 🧪 storing, buying vouchers and the Venus Orb not yet seen working |
+| Geas Fete | Affi, Dremi, Shiftrix | Trades for the key items of the monsters you ticked; buys a Radialens from Affi (6.13) | 🧪 built from a recording, untested |
 | Limbus `???` | Apollyon and Temenos | Clicks the `???` once a week for the Apollyon / Temenos Code | 🧪 built, untested |
 | Unity NM objectives | Records of Eminence (no NPC) | Objectives for the Unity NMs in your zone (all 56 ids built in) | ✅ tested |
 | Peculiar Foes | Records of Eminence (no NPC) | The monthly objective of whichever of its 15 zones you enter (all ids built in) | 🧪 built, untested |
@@ -89,6 +90,8 @@ list in chat and opens the window. `//ms setup` shows it again at any time.
 | `voucher_buy` | 100,000 gil each, up to 5 a month (500,000 gil) | off |
 | `vouchers` | stores every Silver Voucher you carry with Greyson | off |
 | `venus_orb` | 10 stored Silver Vouchers each time you have no Venus Orb | off |
+| `geas_trade` | the items for each Geas Fete monster you ticked | off |
+| `radialens` | 10,000 silt each time you have none | off |
 | `spent_orbs` | your spent Mars or Venus Orb, for a random item | off |
 | `nyzul`, `neo_nyzul` | your Imperial Army I.D. tag | off |
 | `curio` | gil, for the items on your list | off |
@@ -157,6 +160,9 @@ Jobs with nothing recorded wait an hour before trying again, so they never spam.
 | Rytaal | Aht Urhgan Whitegate | Keeps up to 4 tags and restocks quickly, so no timer |
 | Sorrowful Sage | Aht Urhgan Whitegate | Takes an I.D. tag for Nyzul Isle orders; the mode is picked in his menu |
 | Shami | Port Jeuno (H-8) | 4 of the 15 orb choices were recorded and 2 more seen working (Sky, Microcosmic); the rest follow the same order |
+| Affi | Escha - Zi'Tah (F-10) | Geas Fete key items and the Radialens |
+| Dremi | Escha - Ru'Aun (H-11) | Geas Fete key items |
+| Shiftrix | Reisenjima (F-12) | Geas Fete key items |
 | Greyson | Lower Jeuno (G-11) | Vouchers you buy go straight into his store |
 | Dimmian | Eastern Adoulin | One menu pick restocks every missing Wildskeeper item |
 | Trisvain | Northern San d'Oria | Phantom gems |
@@ -493,8 +499,25 @@ for traded items. Tick the ones you farm in the Geas Fete tab (one by one, a tie
 | Tribulens | from 1,000 silt, rising with each one you buy and falling again after 30 minutes | one pop |
 | Radialens | 10,000 silt | one hour of pops; lost when you leave the zone or log out |
 
-**Not built yet:** the trades themselves and buying a lens. The recipes come from BG Wiki and four other addons that were
-compared with each other (see `geas_data.lua`); none of them has been traded by this addon yet.
+**Automatic trades** (`//ms toggle geas_trade on`, off by default): walk up to the NPC and the addon trades for the monsters
+you ticked, from the top of the list down. It skips key items you already hold, hands over exactly what one takes, and
+checks that the key item arrived. If it did not, that monster is left alone for 15 minutes or until you zone.
+
+- **It uses up the items.** For Tier I that is the first shared set it finds in your inventory, in the order the tab lists
+  them, so move a Holy Sword or ingots you want to keep to another bag.
+- **Radialens** (`//ms toggle radialens on`, off by default): Affi sells you one whenever you have none, for 10,000 silt
+  each time. Zoning ends it, so every return to Affi buys another.
+
+| | Affi | Dremi | Shiftrix |
+|---|---|---|---|
+| Tier I (you choose the monster) | ✅ recorded for the first and last of twelve; the others follow the same order | by hand | by hand |
+| Zi'Tah Tier II (shared between three) | by hand | | |
+| Everything else (key item at once) | recorded for Pazuzu | not recorded; same kind of trade | not recorded; same kind of trade |
+| Radialens | ✅ recorded | by hand | by hand |
+| Tribulens | by hand | by hand | by hand |
+
+"By hand" means the NPC's menu has not been recorded; the window marks those tiers. The recipes come from BG Wiki and four
+other addons that were compared with each other (see `geas_data.lua`).
 
 ---
 
@@ -683,7 +706,7 @@ The log holds the exact menu choices and packets, which get turned into replay s
 
 ## 13. Not done yet
 
-- **Shami:** only four of the 15 orb choices were recorded; the others follow the same order but are unconfirmed. **Geas Fete** shows what you have and need (6.13), but does not trade or buy a lens yet: that needs a recording.
+- **Shami:** only four of the 15 orb choices were recorded; the others follow the same order but are unconfirmed. **Geas Fete:** some menus still need a recording (the table in 6.13).
 - **Limbus `???` NPCs:** the NPC's reply to a click is not recorded; the addon only checks that the code item arrived.
 - **To do:** set Records of Eminence objectives automatically for activities, such as Vagary, first-time Sortie rewards and the Aman monthlies. It reuses what the Unity NM feature already does (set and cancel an objective, learn its id by setting it once by hand), plus a table of which objectives go with which activity and when to set them.
 - **Segments and bayld** are not read yet; a shortage means a harmless failed attempt. (Merit points for gems and the stored seals at Shami are read.)

@@ -871,6 +871,66 @@ add('greyson_sale_fails', function(sim)
     sim.run(100)                                                  -- says so once and stops
 end)
 
+-- Affi as recorded: Tier I asks with menu 9702, the rest give the key item at once; menu 9701 sells the Radialens
+local function affi(sim, w)
+    for id, name in pairs({[9078] = 'Ashweed', [9077] = 'Duskcrawler', [654] = 'Darksteel Ingot', [4398] = 'Fish Mithkabob',
+                           [4061] = 'Riftborn Boulder', [9057] = "Ayapec's Shell"}) do sim.add_item(id, name, 12) end
+    sim.world.zone = "Escha - Zi'Tah"
+    local npc = sim.add_mob({id = 17957449, index = 585, name = 'Affi', dist = 3})
+    local function take(f)
+        for i = 1, f['Number of Items'] do sim.take_slot(f['Item Index ' .. i], f['Item Count ' .. i]) end
+    end
+    sim.on_outgoing = function(id, f)
+        local menu
+        if id == 0x036 then
+            local first = sim.world.bags[0][f['Item Index 1']].id
+            if first == 654 or first == 4398 then w.trade = f; menu = 9702
+            elseif w.refuse then sim.note('world: refused, items kept')
+            else take(f); table.insert(sim.world.kis, first == 4061 and 2917 or 2909) end
+        elseif id == 0x01A then menu = 9701
+        elseif id == 0x05B and f['Menu ID'] == 9702 and f['_unknown1'] == 0 then
+            take(w.trade); table.insert(sim.world.kis, 2894 + f['Option Index'] / 256)
+        elseif id == 0x05B and f['Option Index'] == 2308 then
+            w.silt = w.silt - 10000; table.insert(sim.world.kis, 3031)
+        end
+        if menu then
+            coroutine.schedule(function()
+                sim.incoming(0x034, {['NPC'] = npc.id, ['Menu ID'] = menu, ['Zone'] = 288}, {2096138, w.silt, 0})
+            end, 0.5)
+        end
+    end
+end
+add('geas_off_by_default', function(sim)
+    affi(sim, {silt = 500000})
+    sim.files({['geas.lua'] = 'return {[2895] = true, [2909] = true}'})
+    sim.put_item('Fish Mithkabob', 12); sim.put_item('Ashweed', 5); sim.put_item('Duskcrawler', 1)
+    sim.start()
+    sim.run(40)
+end)
+add('geas_trades', function(sim)
+    local w = {silt = 25000}
+    affi(sim, w)
+    sim.files({['geas.lua'] = 'return {[2895] = true, [2906] = true, [2900] = true, [2909] = true, [2917] = true, [2911] = true}',
+               ['toggles.lua'] = 'return {_spending_off = true, geas_trade = true, radialens = true}'})
+    sim.put_item('Fish Mithkabob', 12); sim.put_item('Ashweed', 5); sim.put_item('Duskcrawler', 1)
+    sim.put_item('Riftborn Boulder', 3); sim.put_item('Riftborn Boulder', 4); sim.put_item("Ayapec's Shell", 5)
+    sim.start()
+    sim.run(90)                                                   -- Wepwawet, Gestalt (Vyala has no items left), Pazuzu, Fleetstalker; then a lens
+    sim.command('geas')
+    sim.run(1000)                                                 -- nothing more while he stands there
+    for i, k in ipairs(sim.world.kis) do if k == 3031 then table.remove(sim.world.kis, i); break end end
+    sim.run(1000)                                                 -- the lens ran out: a new one
+end)
+add('geas_refused', function(sim)
+    local w = {silt = 9000, refuse = true}
+    affi(sim, w)
+    sim.files({['geas.lua'] = 'return {[2909] = true}',
+               ['toggles.lua'] = 'return {_spending_off = true, geas_trade = true, radialens = true}'})
+    sim.put_item('Ashweed', 1); sim.put_item('Duskcrawler', 1)
+    sim.start()
+    sim.run(120)                                                  -- refused once, then left alone; too little silt, said once
+end)
+
 add('geas_list', function(sim)
     for id, name in pairs({[9078] = 'Ashweed', [9077] = 'Duskcrawler', [654] = 'Darksteel Ingot', [4061] = 'Riftborn Boulder'}) do
         sim.add_item(id, name, 12)

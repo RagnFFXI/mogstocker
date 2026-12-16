@@ -1,7 +1,7 @@
 -- Mog Stocker. Copyright (c) 2026, RagnAsura. BSD 3-Clause License: see LICENSE.
 _addon.name     = 'mogstocker'
 _addon.author   = 'RagnAsura'
-_addon.version  = '0.5.0'
+_addon.version  = '0.6.0'
 _addon.commands = {'mogstocker', 'ms', 'restock', 'rs'}
 
 require('luau')
@@ -560,7 +560,8 @@ local primers = require('jobs.roe')({
 
 -- Geas Fete: the monsters picked and what each key item needs (jobs/geas.lua, geas_data.lua)
 local geas = require('jobs.geas')({geas_data = require('geas_data'), norm = norm, res = res, saved_path = saved_path,
-    store = store, tradable = tradable})
+    store = store, tradable = tradable, finish = visit.finish, job_kinds = job_kinds, last_try = last_try, say = say,
+    send_choice = send_choice, send_trade_multi = shami.send_trade_multi, state = state})
 
 -- Peculiar Foes: the zone's monthly objective, set on entering and cleared after leaving (jobs/foes.lua, foes_data.lua)
 local foes = require('jobs.foes')({

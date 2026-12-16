@@ -61,6 +61,19 @@ return {
 
     {name = 'Dimmian', zones = {'Eastern Adoulin'}, jobs = dimmian},
 
+    -- Geas Fete: the key items for the monsters picked in the window (jobs/geas.lua, geas_data.lua), and the Radialens.
+    -- Recorded with Affi only (2026-12-16). Dremi and Shiftrix open the same menu 9701 with the same lens options in two
+    -- other addons, but they are not recorded here, so the Radialens is bought from Affi only.
+    {name = 'Affi', zones = {"Escha - Zi'Tah"},
+     jobs = {{kind = 'geas_pop', label = 'Geas Fete key items', toggle = 'geas_trade'},
+             {kind = 'radialens', label = 'a Radialens', toggle = 'radialens', cost = 10000, menu_id = 9701,
+              steps = {{option = 14, auto = true}, {option = 8, auto = true}, {option = 9, auto = true}, {option = 3, auto = true},
+                       {option = 2308, auto = true}, {option = 0, unk1 = 16384}}}}},
+    {name = 'Dremi', zones = {"Escha - Ru'Aun"},
+     jobs = {{kind = 'geas_pop', label = 'Geas Fete key items', toggle = 'geas_trade'}}},
+    {name = 'Shiftrix', zones = {'Reisenjima'},
+     jobs = {{kind = 'geas_pop', label = 'Geas Fete key items', toggle = 'geas_trade'}}},
+
     -- Rytaal (Aht Urhgan Whitegate) hands out the Imperial Army I.D. tag for Assaults. He keeps up to four and
     -- restocks them on a timer the player calls negligible in today's game, so the timer is not tracked: the tag
     -- is fetched whenever none is held, and an empty-handed visit just waits the normal retry. Recorded 2026-12-11

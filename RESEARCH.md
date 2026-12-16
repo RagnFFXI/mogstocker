@@ -28,6 +28,9 @@ own parameters before buying: parameter 2 = silt held, parameter 3 = a bit mask 
 Radialens, bit 10 Mollifier). Mog Stocker already keeps the menu parameters, so it could check silt first, as it does
 merit points for gems.
 
+**Confirmed by our own recording (Affi, 2026-12-16):** option 2308 for the Radialens, parameter 2 = silt (10,000 less
+afterwards), and bit 9 of parameter 3 set by the purchase. Bit 0 was set with a Tribulens held. Option 4 is still unrecorded.
+
 ## Geas Fete pops (to-do: grisly trinkets)
 
 `SirPopAlot` lists one recipe per pop key item. Of the recipes that could be compared automatically with `Steward`

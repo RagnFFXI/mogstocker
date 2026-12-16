@@ -245,6 +245,8 @@ return {
 [  95.00] chat: [Mog Stocker]   canteen      on
 [  95.00] chat: [Mog Stocker]   sinister     on
 [  95.00] chat: [Mog Stocker]   wildskeeper  on
+[  95.00] chat: [Mog Stocker]   geas_trade   off
+[  95.00] chat: [Mog Stocker]   radialens    off
 [  95.00] chat: [Mog Stocker]   assault      on
 [  95.00] chat: [Mog Stocker]   nyzul        off
 [  95.00] chat: [Mog Stocker]   neo_nyzul    on
@@ -653,7 +655,7 @@ return {
 [   2.00] command: //ms check
 [   2.00] chat: [Mog Stocker] All names resolve.
 [   2.00] command: //ms selftest
-[   2.00] chat: [Mog Stocker] Self-test: 256 checks, 0 problem(s).
+[   2.00] chat: [Mog Stocker] Self-test: 262 checks, 0 problem(s).
 [   2.00] command: //ms status
 [   2.00] chat: [Mog Stocker] enabled=true paused=false recording=false range=5.5 zone=Port Jeuno
 [   2.00] command: //ms toggles
@@ -663,6 +665,8 @@ return {
 [   2.00] chat: [Mog Stocker]   canteen      on
 [   2.00] chat: [Mog Stocker]   sinister     on
 [   2.00] chat: [Mog Stocker]   wildskeeper  on
+[   2.00] chat: [Mog Stocker]   geas_trade   off
+[   2.00] chat: [Mog Stocker]   radialens    off
 [   2.00] chat: [Mog Stocker]   assault      on
 [   2.00] chat: [Mog Stocker]   nyzul        off
 [   2.00] chat: [Mog Stocker]   neo_nyzul    off
@@ -1046,11 +1050,13 @@ return {
 [   5.00] chat: [Mog Stocker]   [off] curio        gil, for the items on your list
 [   5.00] chat: [Mog Stocker]   [off] delve        a Yggrete rock per planchette
 [   5.00] chat: [Mog Stocker]   [off] deposit      stores every seal and crest you carry
+[   5.00] chat: [Mog Stocker]   [off] geas_trade   the items for each Geas Fete monster you picked
 [   5.00] chat: [Mog Stocker]   [ - ] gems         merit points, for the gems you pick (none picked)
 [   5.00] chat: [Mog Stocker]   [off] moglophone2  3,000 Odyssey segments each, up to 3
 [   5.00] chat: [Mog Stocker]   [off] neo_nyzul    your Imperial Army I.D. tag
 [   5.00] chat: [Mog Stocker]   [off] nyzul        your Imperial Army I.D. tag
 [   5.00] chat: [Mog Stocker]   [ - ] orbs         stored seals, for the orbs you pick (none picked)
+[   5.00] chat: [Mog Stocker]   [off] radialens    10,000 silt each time you have none (it lasts an hour, or until you zone)
 [   5.00] chat: [Mog Stocker]   [off] sinister     5,000 bayld
 [   5.00] chat: [Mog Stocker]   [off] spent_orbs   your spent Mars or Venus Orb, for a random item
 [   5.00] chat: [Mog Stocker]   [off] venus_orb    10 stored Silver Vouchers each time
@@ -1097,11 +1103,13 @@ return {
 [   5.00] chat: [Mog Stocker]   [off] curio        gil, for the items on your list
 [   5.00] chat: [Mog Stocker]   [off] delve        a Yggrete rock per planchette
 [   5.00] chat: [Mog Stocker]   [off] deposit      stores every seal and crest you carry
+[   5.00] chat: [Mog Stocker]   [off] geas_trade   the items for each Geas Fete monster you picked
 [   5.00] chat: [Mog Stocker]   [ - ] gems         merit points, for the gems you pick (none picked)
 [   5.00] chat: [Mog Stocker]   [off] moglophone2  3,000 Odyssey segments each, up to 3
 [   5.00] chat: [Mog Stocker]   [off] neo_nyzul    your Imperial Army I.D. tag
 [   5.00] chat: [Mog Stocker]   [off] nyzul        your Imperial Army I.D. tag
 [   5.00] chat: [Mog Stocker]   [ - ] orbs         stored seals, for the orbs you pick (none picked)
+[   5.00] chat: [Mog Stocker]   [off] radialens    10,000 silt each time you have none (it lasts an hour, or until you zone)
 [   5.00] chat: [Mog Stocker]   [off] sinister     5,000 bayld
 [   5.00] chat: [Mog Stocker]   [off] spent_orbs   your spent Mars or Venus Orb, for a random item
 [   5.00] chat: [Mog Stocker]   [off] venus_orb    10 stored Silver Vouchers each time
@@ -1130,11 +1138,13 @@ return {
 [   5.00] chat: [Mog Stocker]   [off] curio        gil, for the items on your list
 [   5.00] chat: [Mog Stocker]   [off] delve        a Yggrete rock per planchette
 [   5.00] chat: [Mog Stocker]   [off] deposit      stores every seal and crest you carry
+[   5.00] chat: [Mog Stocker]   [off] geas_trade   the items for each Geas Fete monster you picked
 [   5.00] chat: [Mog Stocker]   [ - ] gems         merit points, for the gems you pick (none picked)
 [   5.00] chat: [Mog Stocker]   [off] moglophone2  3,000 Odyssey segments each, up to 3
 [   5.00] chat: [Mog Stocker]   [off] neo_nyzul    your Imperial Army I.D. tag
 [   5.00] chat: [Mog Stocker]   [off] nyzul        your Imperial Army I.D. tag
 [   5.00] chat: [Mog Stocker]   [ - ] orbs         stored seals, for the orbs you pick (none picked)
+[   5.00] chat: [Mog Stocker]   [off] radialens    10,000 silt each time you have none (it lasts an hour, or until you zone)
 [   5.00] chat: [Mog Stocker]   [off] sinister     5,000 bayld
 [   5.00] chat: [Mog Stocker]   [off] spent_orbs   your spent Mars or Venus Orb, for a random item
 [   5.00] chat: [Mog Stocker]   [off] venus_orb    10 stored Silver Vouchers each time
@@ -1583,10 +1593,100 @@ return {
 }
 ---- toggles.lua
 return {_spending_off = true, voucher_buy = true}
+==== geas_off_by_default
+
+---- geas.lua
+return {[2895] = true, [2909] = true}
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
+==== geas_trades
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Trading 6 Fish Mithkabob to Affi for Wepwawet. Hold still for a moment.
+[   1.00] out 0x036 Item Count 1=6 Item Index 1=1 Number of Items=1 Target=17957449 Target Index=585
+[   1.50] in  0x034 Menu ID=9702 NPC=17957449 Zone=288 params=2096138,25000,0
+[   1.50]     (the addon suppressed it)
+[   2.00] out 0x05B Automated Message=false Menu ID=9702 Option Index=256 Target=17957449 Target Index=585 Zone=288 _unknown1=0
+[   2.00] chat: [Mog Stocker] Got the key item for Wepwawet.
+[   3.00] run false
+[   3.00] chat: [Mog Stocker] Trading 6 Fish Mithkabob to Affi for Gestalt. Hold still for a moment.
+[   3.00] out 0x036 Item Count 1=6 Item Index 1=1 Number of Items=1 Target=17957449 Target Index=585
+[   3.50] in  0x034 Menu ID=9702 NPC=17957449 Zone=288 params=2096138,25000,0
+[   3.50]     (the addon suppressed it)
+[   4.00] out 0x05B Automated Message=false Menu ID=9702 Option Index=1536 Target=17957449 Target Index=585 Zone=288 _unknown1=0
+[   4.00] chat: [Mog Stocker] Got the key item for Gestalt.
+[   5.00] run false
+[   5.00] chat: [Mog Stocker] Trading 5 Riftborn Boulder to Affi for Fleetstalker. Hold still for a moment.
+[   5.00] out 0x036 Item Count 1=3 Item Count 2=2 Item Index 1=4 Item Index 2=5 Number of Items=2 Target=17957449 Target Index=585
+[   8.00] chat: [Mog Stocker] Got the key item for Fleetstalker.
+[   9.00] run false
+[   9.00] chat: [Mog Stocker] Trading 1 Ashweed + 1 Duskcrawler to Affi for Pazuzu. Hold still for a moment.
+[   9.00] out 0x036 Item Count 1=1 Item Count 2=1 Item Index 1=2 Item Index 2=3 Number of Items=2 Target=17957449 Target Index=585
+[  12.00] chat: [Mog Stocker] Got the key item for Pazuzu.
+[  13.00] run false
+[  13.00] chat: [Mog Stocker] Requesting a Radialens from Affi. Hold still for a moment.
+[  13.00] out 0x01A Category=0 Param=0 Target=17957449 Target Index=585
+[  13.50] in  0x034 Menu ID=9701 NPC=17957449 Zone=288 params=2096138,25000,0
+[  13.50]     (the addon suppressed it)
+[  14.00] out 0x05B Automated Message=true Menu ID=9701 Option Index=14 Target=17957449 Target Index=585 Zone=288 _unknown1=0
+[  14.75] out 0x05B Automated Message=true Menu ID=9701 Option Index=8 Target=17957449 Target Index=585 Zone=288 _unknown1=0
+[  15.50] out 0x05B Automated Message=true Menu ID=9701 Option Index=9 Target=17957449 Target Index=585 Zone=288 _unknown1=0
+[  16.25] out 0x05B Automated Message=true Menu ID=9701 Option Index=3 Target=17957449 Target Index=585 Zone=288 _unknown1=0
+[  17.00] out 0x05B Automated Message=true Menu ID=9701 Option Index=2308 Target=17957449 Target Index=585 Zone=288 _unknown1=0
+[  17.75] out 0x05B Automated Message=false Menu ID=9701 Option Index=0 Target=17957449 Target Index=585 Zone=288 _unknown1=16384
+[  18.50] chat: [Mog Stocker] Radialens bought for 10000 silt (15000 left). It lasts one hour, or until you leave the zone.
+[  90.00] command: //ms geas
+[  90.00] chat: [Mog Stocker] Escha - Zi'Tah (Affi, F-10): 6 picked, 1 ready to trade, 4 key items held
+[  90.00] chat: [Mog Stocker]   Wepwawet: key item held
+[  90.00] chat: [Mog Stocker]   Gestalt: key item held
+[  90.00] chat: [Mog Stocker]   Vyala: needs a shared item
+[  90.00] chat: [Mog Stocker]   Ionos: ready to trade (trade by hand)
+[  90.00] chat: [Mog Stocker]   Fleetstalker: key item held
+[  90.00] chat: [Mog Stocker]   Pazuzu: key item held
+[  90.00] chat: [Mog Stocker] Lens: Radialens. Trades: on
+[1091.00] run false
+[1091.00] chat: [Mog Stocker] Requesting a Radialens from Affi. Hold still for a moment.
+[1091.00] out 0x01A Category=0 Param=0 Target=17957449 Target Index=585
+[1091.50] in  0x034 Menu ID=9701 NPC=17957449 Zone=288 params=2096138,15000,0
+[1091.50]     (the addon suppressed it)
+[1092.00] out 0x05B Automated Message=true Menu ID=9701 Option Index=14 Target=17957449 Target Index=585 Zone=288 _unknown1=0
+[1092.75] out 0x05B Automated Message=true Menu ID=9701 Option Index=8 Target=17957449 Target Index=585 Zone=288 _unknown1=0
+[1093.50] out 0x05B Automated Message=true Menu ID=9701 Option Index=9 Target=17957449 Target Index=585 Zone=288 _unknown1=0
+[1094.25] out 0x05B Automated Message=true Menu ID=9701 Option Index=3 Target=17957449 Target Index=585 Zone=288 _unknown1=0
+[1095.00] out 0x05B Automated Message=true Menu ID=9701 Option Index=2308 Target=17957449 Target Index=585 Zone=288 _unknown1=0
+[1095.75] out 0x05B Automated Message=false Menu ID=9701 Option Index=0 Target=17957449 Target Index=585 Zone=288 _unknown1=16384
+[1096.50] chat: [Mog Stocker] Radialens bought for 10000 silt (5000 left). It lasts one hour, or until you leave the zone.
+---- geas.lua
+return {[2895] = true, [2906] = true, [2900] = true, [2909] = true, [2917] = true, [2911] = true}
+---- toggles.lua
+return {_spending_off = true, geas_trade = true, radialens = true}
+==== geas_refused
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Trading 1 Ashweed + 1 Duskcrawler to Affi for Pazuzu. Hold still for a moment.
+[   1.00] out 0x036 Item Count 1=1 Item Count 2=1 Item Index 1=1 Item Index 2=2 Number of Items=2 Target=17957449 Target Index=585
+[   1.00] world: refused, items kept
+[   8.00] chat: [Mog Stocker] Affi did not give the key item for Pazuzu. Not trying it again for now. You may have to beat another monster first; if not, please send a //ms record of the trade.
+[   8.00] run false
+[   8.00] chat: [Mog Stocker] Requesting a Radialens from Affi. Hold still for a moment.
+[   8.00] out 0x01A Category=0 Param=0 Target=17957449 Target Index=585
+[   8.50] in  0x034 Menu ID=9701 NPC=17957449 Zone=288 params=2096138,9000,0
+[   8.50] chat: [Mog Stocker] Not enough silt for a Radialens (have 9000, need 10000).
+[   8.50]     (the addon suppressed it)
+[   9.00] out 0x05B Automated Message=false Menu ID=9701 Option Index=0 Target=17957449 Target Index=585 Zone=288 _unknown1=16384
+---- geas.lua
+return {[2909] = true}
+---- toggles.lua
+return {_spending_off = true, geas_trade = true, radialens = true}
 ==== geas_list
 [   0.00] command: //ms geas
 [   0.00] chat: [Mog Stocker] No Geas Fete monsters picked. //ms geas add <name, zone or all>, or the Geas Fete tab of //ms ui.
-[   0.00] chat: [Mog Stocker] Lens: none held (needed to pop a monster). Trading is not built yet: it needs a recording.
+[   0.00] chat: [Mog Stocker] Lens: none held (needed to pop a monster). Trades: off (//ms toggle geas_trade on)
 [   0.00] command: //ms geas add pazuzu
 [   0.00] chat: [Mog Stocker] Picked Pazuzu.
 [   0.00] command: //ms geas add fleetstalker
@@ -1598,13 +1698,13 @@ return {_spending_off = true, voucher_buy = true}
 [   0.00] chat: [Mog Stocker]   Wepwawet: needs a shared item
 [   0.00] chat: [Mog Stocker]   Fleetstalker: ready to trade
 [   0.00] chat: [Mog Stocker]   Pazuzu: needs 1 Duskcrawler
-[   0.00] chat: [Mog Stocker] Lens: none held (needed to pop a monster). Trading is not built yet: it needs a recording.
+[   0.00] chat: [Mog Stocker] Lens: none held (needed to pop a monster). Trades: off (//ms toggle geas_trade on)
 [   0.00] command: //ms geas
 [   0.00] chat: [Mog Stocker] Escha - Zi'Tah (Affi, F-10): 3 picked, 2 ready to trade, 1 key items held
 [   0.00] chat: [Mog Stocker]   Wepwawet: ready: 2 Darksteel Ingot
 [   0.00] chat: [Mog Stocker]   Fleetstalker: key item held
 [   0.00] chat: [Mog Stocker]   Pazuzu: ready to trade
-[   0.00] chat: [Mog Stocker] Lens: Radialens. Trading is not built yet: it needs a recording.
+[   0.00] chat: [Mog Stocker] Lens: Radialens. Trades: off (//ms toggle geas_trade on)
 [   0.00] command: //ms geas add nobody
 [   0.00] chat: [Mog Stocker] No Geas Fete monster matches "nobody".
 [   0.00] command: //ms geas add
@@ -1615,7 +1715,7 @@ return {_spending_off = true, voucher_buy = true}
 [   0.00] chat: [Mog Stocker] Dropped 84 monsters.
 [   0.00] command: //ms geas
 [   0.00] chat: [Mog Stocker] No Geas Fete monsters picked. //ms geas add <name, zone or all>, or the Geas Fete tab of //ms ui.
-[   0.00] chat: [Mog Stocker] Lens: Radialens. Trading is not built yet: it needs a recording.
+[   0.00] chat: [Mog Stocker] Lens: Radialens. Trades: off (//ms toggle geas_trade on)
 ---- geas.lua
 -- Geas Fete monsters picked: [key item id] = true
 return {
@@ -1965,6 +2065,8 @@ return {
 [  32.00] chat: [Mog Stocker]   canteen      on
 [  32.00] chat: [Mog Stocker]   sinister     on
 [  32.00] chat: [Mog Stocker]   wildskeeper  on
+[  32.00] chat: [Mog Stocker]   geas_trade   off
+[  32.00] chat: [Mog Stocker]   radialens    off
 [  32.00] chat: [Mog Stocker]   assault      on
 [  32.00] chat: [Mog Stocker]   nyzul        off
 [  32.00] chat: [Mog Stocker]   neo_nyzul    off
@@ -1990,6 +2092,8 @@ return {
 [  33.00] chat: [Mog Stocker]   canteen      on
 [  33.00] chat: [Mog Stocker]   sinister     on
 [  33.00] chat: [Mog Stocker]   wildskeeper  on
+[  33.00] chat: [Mog Stocker]   geas_trade   off
+[  33.00] chat: [Mog Stocker]   radialens    off
 [  33.00] chat: [Mog Stocker]   assault      on
 [  33.00] chat: [Mog Stocker]   nyzul        off
 [  33.00] chat: [Mog Stocker]   neo_nyzul    off
@@ -2015,6 +2119,8 @@ return {
 [  34.00] chat: [Mog Stocker]   canteen      on
 [  34.00] chat: [Mog Stocker]   sinister     on
 [  34.00] chat: [Mog Stocker]   wildskeeper  on
+[  34.00] chat: [Mog Stocker]   geas_trade   off
+[  34.00] chat: [Mog Stocker]   radialens    off
 [  34.00] chat: [Mog Stocker]   assault      on
 [  34.00] chat: [Mog Stocker]   nyzul        off
 [  34.00] chat: [Mog Stocker]   neo_nyzul    off
@@ -2089,11 +2195,13 @@ return {
 [  40.50] chat: [Mog Stocker]   [off] curio        gil, for the items on your list
 [  40.50] chat: [Mog Stocker]   [on ] delve        a Yggrete rock per planchette
 [  40.50] chat: [Mog Stocker]   [on ] deposit      stores every seal and crest you carry
+[  40.50] chat: [Mog Stocker]   [off] geas_trade   the items for each Geas Fete monster you picked
 [  40.50] chat: [Mog Stocker]   [on ] gems         merit points, for the gems you pick
 [  40.50] chat: [Mog Stocker]   [on ] moglophone2  3,000 Odyssey segments each, up to 3
 [  40.50] chat: [Mog Stocker]   [off] neo_nyzul    your Imperial Army I.D. tag
 [  40.50] chat: [Mog Stocker]   [off] nyzul        your Imperial Army I.D. tag
 [  40.50] chat: [Mog Stocker]   [on ] orbs         stored seals, for the orbs you pick
+[  40.50] chat: [Mog Stocker]   [off] radialens    10,000 silt each time you have none (it lasts an hour, or until you zone)
 [  40.50] chat: [Mog Stocker]   [on ] sinister     5,000 bayld
 [  40.50] chat: [Mog Stocker]   [off] spent_orbs   your spent Mars or Venus Orb, for a random item
 [  40.50] chat: [Mog Stocker]   [off] venus_orb    10 stored Silver Vouchers each time
@@ -2103,7 +2211,7 @@ return {
 [  40.50] chat: [Mog Stocker] Free, on from the start: assault, canteen, limbus, moglophone
 [  40.50] chat: [Mog Stocker] Switch any of them with //ms toggle <name> on|off, or click it in the window (//ms ui).
 [  41.00] command: //ms selftest
-[  41.00] chat: [Mog Stocker] Self-test: 256 checks, 0 problem(s).
+[  41.00] chat: [Mog Stocker] Self-test: 262 checks, 0 problem(s).
 ---- stock.lua
 return {
 }

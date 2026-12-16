@@ -2,19 +2,27 @@
 -- `ki` = the key item's id (the game's resources, category Geas Fete); items = {{item id, how many}, ...}, all of them in
 -- one trade. Tier I: any ONE entry of the zone's `shared` list, and the NPC then asks which monster.
 --
--- Sources, read 2026-12-15, none of them recorded by this project yet: BG Wiki (Vorseals page, the NPCs' tables) for
+-- Sources of the recipes, read 2026-12-15: BG Wiki (Vorseals page, the NPCs' tables) for
 -- everything; and the addons SirPopAlot, Trader, QuickTrade and Steward, compared recipe by recipe. They agree except:
 --   * Zi'Tah Tier II: SirPopAlot trades 1 item; BG Wiki, Trader and Steward say 5. 5 is used.
 --   * Schah: SirPopAlot lists Bztavian Stinger and "Leafslit" (not an item name in the game); BG Wiki and Trader say
 --     Leisure Table and Trump Card Case, used here.
 --   * Fish Mithkabob: Trader trades 2; BG Wiki, SirPopAlot and Steward say 6, used here.
 --   * Reisenjima Tier I: Steward also takes a Venom Knife; nobody else lists it, so it is left out.
+--
+-- Recorded with Affi on 2026-12-16 (the player's record.log):
+--   * asks = the NPC answers the trade with menu 9702 and the player chooses. Option 256 gave Wepwawet's tooth (2895), the
+--     first of the twelve, and option 3072 Vyala's prey (2906), the last: (key item id - 2894) * 256. `choose` = that
+--     2894; the ten between follow the same order but are not recorded, so the key item is checked after each trade.
+--     No `choose` = not recorded (Zi'Tah Tier II, and Tier I at Dremi and Shiftrix): not traded by the addon.
+--   * Without `asks` the key item comes at once, with no menu: seen for Pazuzu. The others are from the sources above.
+--   * The first trade offered a stack of 12 of one shared item, and 6 were left: that fits 6 Fish Mithkabob.
 -- Not here: Warder of Courage, popped with the ten nazars (key items), not with traded items.
 return {
     {zone = "Escha - Zi'Tah", npc = 'Affi', at = 'F-10',
      shared = {{654, 2}, {717, 3}, {829, 2}, {1629, 2}, {745, 2}, {13091, 1}, {16564, 1}, {16581, 1}, {4398, 6}},   -- 2 Darksteel Ingot, 3 Mahogany Lbr., 2 Silk Cloth, 2 Buffalo Leather, 2 Gold Ingot, 1 Carapace Gorget, 1 Flame Blade, 1 Holy Sword, 6 Fish Mithkabob
      tiers = {
-        {name = 'Tier I', shared = true, nms = {
+        {name = 'Tier I', shared = true, asks = true, choose = 2894, nms = {
             {ki = 2895, name = 'Wepwawet'},
             {ki = 2896, name = 'Lustful Lydia'},
             {ki = 2897, name = 'Aglaophotis'},
@@ -28,7 +36,7 @@ return {
             {ki = 2905, name = 'Gulltop'},
             {ki = 2906, name = 'Vyala'},
         }},
-        {name = 'Tier II', nms = {
+        {name = 'Tier II', asks = true, nms = {
             {ki = 2911, name = 'Ionos', items = {{9057, 5}}},   -- 5 Ayapec's Shell
             {ki = 2912, name = 'Sensual Sandy', items = {{9060, 5}}},   -- 5 Ethereal Incense
             {ki = 2913, name = 'Nosoi', items = {{9057, 5}}},   -- 5 Ayapec's Shell
@@ -51,7 +59,7 @@ return {
     {zone = "Escha - Ru'Aun", npc = 'Dremi', at = 'H-11',
      shared = {{652, 2}, {719, 2}, {2288, 2}, {2124, 2}, {746, 2}, {931, 2}, {13981, 1}, {4563, 1}, {4479, 1}},   -- 2 Steel Ingot, 2 Ebony Lumber, 2 Karakul Cloth, 2 Catobl. Leather, 2 Platinum Ingot, 2 Cermet Chunk, 1 Turtle Bangles, 1 Pamama Tart, 1 Bhefhel Marlin
      tiers = {
-        {name = 'Tier I', shared = true, nms = {
+        {name = 'Tier I', shared = true, asks = true, nms = {
             {ki = 2927, name = 'Bia'},
             {ki = 2928, name = 'Ruea'},
             {ki = 2929, name = 'Ma'},
@@ -96,7 +104,7 @@ return {
     {zone = 'Reisenjima', npc = 'Shiftrix', at = 'F-12',
      shared = {{12302, 1}, {720, 2}, {13206, 1}, {862, 1}, {13983, 1}, {17601, 1}, {4418, 1}, {4471, 1}},   -- 1 Darksteel Buckler, 2 Ancient Lumber, 1 Gold Obi, 1 Behem. Leather, 1 Gold Bangles, 1 Demon's Knife, 1 Turtle Soup, 1 Bladefish
      tiers = {
-        {name = 'Tier I', shared = true, nms = {
+        {name = 'Tier I', shared = true, asks = true, nms = {
             {ki = 2991, name = 'Crom Dubh'},
             {ki = 2992, name = 'Golden Kist'},
             {ki = 2993, name = 'Mauve-wristed Gomberry'},

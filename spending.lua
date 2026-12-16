@@ -17,6 +17,8 @@ return {
     voucher_buy = {cost = '100,000 gil each, up to 5 a month', short = '500,000 gil'},
     spent_orbs  = {cost = 'your spent Mars or Venus Orb, for a random item', short = 'gives a random item'},
     venus_orb   = {cost = '10 stored Silver Vouchers each time', short = '10 stored vouchers'},
+    geas_trade  = {cost = 'the items for each Geas Fete monster you picked', short = 'takes the items'},
+    radialens   = {cost = '10,000 silt each time you have none (it lasts an hour, or until you zone)', short = '10,000 silt each time'},
     nyzul       = {cost = 'your Imperial Army I.D. tag', short = 'takes an I.D. tag'},
     neo_nyzul   = {cost = 'your Imperial Army I.D. tag', short = 'takes an I.D. tag'},
     curio       = {cost = 'gil, for the items on your list'},
