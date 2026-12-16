@@ -1622,31 +1622,38 @@ return {
 [   4.00] out 0x05B Automated Message=false Menu ID=9702 Option Index=1536 Target=17957449 Target Index=585 Zone=288 _unknown1=0
 [   4.00] chat: [Mog Stocker] Got the key item for Gestalt.
 [   5.00] run false
-[   5.00] chat: [Mog Stocker] Trading 5 Riftborn Boulder to Affi for Fleetstalker. Hold still for a moment.
-[   5.00] out 0x036 Item Count 1=3 Item Count 2=2 Item Index 1=4 Item Index 2=5 Number of Items=2 Target=17957449 Target Index=585
-[   8.00] chat: [Mog Stocker] Got the key item for Fleetstalker.
-[   9.00] run false
-[   9.00] chat: [Mog Stocker] Trading 1 Ashweed + 1 Duskcrawler to Affi for Pazuzu. Hold still for a moment.
-[   9.00] out 0x036 Item Count 1=1 Item Count 2=1 Item Index 1=2 Item Index 2=3 Number of Items=2 Target=17957449 Target Index=585
-[  12.00] chat: [Mog Stocker] Got the key item for Pazuzu.
-[  13.00] run false
-[  13.00] chat: [Mog Stocker] Requesting a Radialens from Affi. Hold still for a moment.
-[  13.00] out 0x01A Category=0 Param=0 Target=17957449 Target Index=585
-[  13.50] in  0x034 Menu ID=9701 NPC=17957449 Zone=288 params=2096138,25000,0
-[  13.50]     (the addon suppressed it)
-[  14.00] out 0x05B Automated Message=true Menu ID=9701 Option Index=14 Target=17957449 Target Index=585 Zone=288 _unknown1=0
-[  14.75] out 0x05B Automated Message=true Menu ID=9701 Option Index=8 Target=17957449 Target Index=585 Zone=288 _unknown1=0
-[  15.50] out 0x05B Automated Message=true Menu ID=9701 Option Index=9 Target=17957449 Target Index=585 Zone=288 _unknown1=0
-[  16.25] out 0x05B Automated Message=true Menu ID=9701 Option Index=3 Target=17957449 Target Index=585 Zone=288 _unknown1=0
-[  17.00] out 0x05B Automated Message=true Menu ID=9701 Option Index=2308 Target=17957449 Target Index=585 Zone=288 _unknown1=0
-[  17.75] out 0x05B Automated Message=false Menu ID=9701 Option Index=0 Target=17957449 Target Index=585 Zone=288 _unknown1=16384
-[  18.50] chat: [Mog Stocker] Radialens bought for 10000 silt (15000 left). It lasts one hour, or until you leave the zone.
+[   5.00] chat: [Mog Stocker] Trading 5 Ayapec's Shell to Affi for Ionos. Hold still for a moment.
+[   5.00] out 0x036 Item Count 1=5 Item Index 1=6 Number of Items=1 Target=17957449 Target Index=585
+[   5.50] in  0x034 Menu ID=9703 NPC=17957449 Zone=288 params=2096138,25000,0
+[   5.50]     (the addon suppressed it)
+[   6.00] out 0x05B Automated Message=false Menu ID=9703 Option Index=256 Target=17957449 Target Index=585 Zone=288 _unknown1=0
+[   6.00] chat: [Mog Stocker] Got the key item for Ionos.
+[   7.00] run false
+[   7.00] chat: [Mog Stocker] Trading 5 Riftborn Boulder to Affi for Fleetstalker. Hold still for a moment.
+[   7.00] out 0x036 Item Count 1=3 Item Count 2=2 Item Index 1=4 Item Index 2=5 Number of Items=2 Target=17957449 Target Index=585
+[  10.00] chat: [Mog Stocker] Got the key item for Fleetstalker.
+[  11.00] run false
+[  11.00] chat: [Mog Stocker] Trading 1 Ashweed + 1 Duskcrawler to Affi for Pazuzu. Hold still for a moment.
+[  11.00] out 0x036 Item Count 1=1 Item Count 2=1 Item Index 1=2 Item Index 2=3 Number of Items=2 Target=17957449 Target Index=585
+[  14.00] chat: [Mog Stocker] Got the key item for Pazuzu.
+[  15.00] run false
+[  15.00] chat: [Mog Stocker] Requesting a Radialens from Affi. Hold still for a moment.
+[  15.00] out 0x01A Category=0 Param=0 Target=17957449 Target Index=585
+[  15.50] in  0x034 Menu ID=9701 NPC=17957449 Zone=288 params=2096138,25000,0
+[  15.50]     (the addon suppressed it)
+[  16.00] out 0x05B Automated Message=true Menu ID=9701 Option Index=14 Target=17957449 Target Index=585 Zone=288 _unknown1=0
+[  16.75] out 0x05B Automated Message=true Menu ID=9701 Option Index=8 Target=17957449 Target Index=585 Zone=288 _unknown1=0
+[  17.50] out 0x05B Automated Message=true Menu ID=9701 Option Index=9 Target=17957449 Target Index=585 Zone=288 _unknown1=0
+[  18.25] out 0x05B Automated Message=true Menu ID=9701 Option Index=3 Target=17957449 Target Index=585 Zone=288 _unknown1=0
+[  19.00] out 0x05B Automated Message=true Menu ID=9701 Option Index=2308 Target=17957449 Target Index=585 Zone=288 _unknown1=0
+[  19.75] out 0x05B Automated Message=false Menu ID=9701 Option Index=0 Target=17957449 Target Index=585 Zone=288 _unknown1=16384
+[  20.50] chat: [Mog Stocker] Radialens bought for 10000 silt (15000 left). It lasts one hour, or until you leave the zone.
 [  90.00] command: //ms geas
-[  90.00] chat: [Mog Stocker] Escha - Zi'Tah (Affi, F-10): 6 picked, 1 ready to trade, 4 key items held
+[  90.00] chat: [Mog Stocker] Escha - Zi'Tah (Affi, F-10): 6 picked, 0 ready to trade, 5 key items held
 [  90.00] chat: [Mog Stocker]   Wepwawet: key item held
 [  90.00] chat: [Mog Stocker]   Gestalt: key item held
 [  90.00] chat: [Mog Stocker]   Vyala: needs a shared item
-[  90.00] chat: [Mog Stocker]   Ionos: ready to trade (trade by hand)
+[  90.00] chat: [Mog Stocker]   Ionos: key item held
 [  90.00] chat: [Mog Stocker]   Fleetstalker: key item held
 [  90.00] chat: [Mog Stocker]   Pazuzu: key item held
 [  90.00] chat: [Mog Stocker] Lens: Radialens. Trades: on
@@ -1666,6 +1673,53 @@ return {
 return {[2895] = true, [2906] = true, [2900] = true, [2909] = true, [2917] = true, [2911] = true}
 ---- toggles.lua
 return {_spending_off = true, geas_trade = true, radialens = true}
+==== geas_tier2
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Trading 5 Ayapec's Shell to Affi for Ionos. Hold still for a moment.
+[   1.00] out 0x036 Item Count 1=5 Item Index 1=1 Number of Items=1 Target=17957449 Target Index=585
+[   1.50] in  0x034 Menu ID=9703 NPC=17957449 Zone=288 params=2096138,0,0
+[   1.50]     (the addon suppressed it)
+[   2.00] out 0x05B Automated Message=false Menu ID=9703 Option Index=256 Target=17957449 Target Index=585 Zone=288 _unknown1=0
+[   2.00] chat: [Mog Stocker] Got the key item for Ionos.
+[   3.00] run false
+[   3.00] chat: [Mog Stocker] Trading 5 Ethereal Incense to Affi for Sensual Sandy. Hold still for a moment.
+[   3.00] out 0x036 Item Count 1=5 Item Index 1=3 Number of Items=1 Target=17957449 Target Index=585
+[   3.50] in  0x034 Menu ID=9704 NPC=17957449 Zone=288 params=2096138,0,0
+[   3.50]     (the addon suppressed it)
+[   4.00] out 0x05B Automated Message=false Menu ID=9704 Option Index=256 Target=17957449 Target Index=585 Zone=288 _unknown1=0
+[   4.00] chat: [Mog Stocker] Got the key item for Sensual Sandy.
+[   5.00] run false
+[   5.00] chat: [Mog Stocker] Trading 5 Ayapec's Shell to Affi for Nosoi. Hold still for a moment.
+[   5.00] out 0x036 Item Count 1=5 Item Index 1=1 Number of Items=1 Target=17957449 Target Index=585
+[   5.50] in  0x034 Menu ID=9703 NPC=17957449 Zone=288 params=2096138,0,0
+[   5.50]     (the addon suppressed it)
+[   6.00] out 0x05B Automated Message=false Menu ID=9703 Option Index=512 Target=17957449 Target Index=585 Zone=288 _unknown1=0
+[   6.00] chat: [Mog Stocker] Got the key item for Nosoi.
+[   7.00] run false
+[   7.00] chat: [Mog Stocker] Trading 5 Ethereal Incense to Affi for Brittlis. Hold still for a moment.
+[   7.00] out 0x036 Item Count 1=5 Item Index 1=3 Number of Items=1 Target=17957449 Target Index=585
+[   7.50] in  0x034 Menu ID=9704 NPC=17957449 Zone=288 params=2096138,0,0
+[   7.50]     (the addon suppressed it)
+[   8.00] out 0x05B Automated Message=false Menu ID=9704 Option Index=512 Target=17957449 Target Index=585 Zone=288 _unknown1=0
+[   8.00] chat: [Mog Stocker] Got the key item for Brittlis.
+[   9.00] run false
+[   9.00] chat: [Mog Stocker] Trading 5 Ayapec's Shell to Affi for Kamohoalii. Hold still for a moment.
+[   9.00] out 0x036 Item Count 1=2 Item Count 2=3 Item Index 1=1 Item Index 2=2 Number of Items=2 Target=17957449 Target Index=585
+[   9.50] in  0x034 Menu ID=9703 NPC=17957449 Zone=288 params=2096138,0,0
+[   9.50]     (the addon suppressed it)
+[  10.00] out 0x05B Automated Message=false Menu ID=9703 Option Index=768 Target=17957449 Target Index=585 Zone=288 _unknown1=0
+[  10.00] chat: [Mog Stocker] Got the key item for Kamohoalii.
+[  11.00] run false
+[  11.00] chat: [Mog Stocker] Trading 5 Ethereal Incense to Affi for Umdhlebi. Hold still for a moment.
+[  11.00] out 0x036 Item Count 1=2 Item Count 2=3 Item Index 1=3 Item Index 2=4 Number of Items=2 Target=17957449 Target Index=585
+[  11.50] in  0x034 Menu ID=9704 NPC=17957449 Zone=288 params=2096138,0,0
+[  11.50]     (the addon suppressed it)
+[  12.00] out 0x05B Automated Message=false Menu ID=9704 Option Index=768 Target=17957449 Target Index=585 Zone=288 _unknown1=0
+[  12.00] chat: [Mog Stocker] Got the key item for Umdhlebi.
+---- geas.lua
+return {[2911] = true, [2912] = true, [2913] = true, [2914] = true, [2915] = true, [2916] = true}
+---- toggles.lua
+return {_spending_off = true, geas_trade = true}
 ==== geas_refused
 [   1.00] run false
 [   1.00] chat: [Mog Stocker] Trading 1 Ashweed + 1 Duskcrawler to Affi for Pazuzu. Hold still for a moment.

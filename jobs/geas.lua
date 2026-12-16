@@ -49,6 +49,12 @@ return function(ms)
             'needs ' .. table.concat(lacking, ', ')
     end
 
+    -- the menu a trade for this monster opens, and the option that picks it; nothing if it was never recorded
+    local function choice(tier, nm)
+        if nm.choice then return nm.menu, nm.choice * 256 end
+        if tier.choose then return 9702, (nm.ki - tier.choose) * 256 end
+    end
+
     -- everything the window and //ms geas show: the zones, their tiers and monsters, as they are now
     local function list()
         local items, kis = held()
@@ -59,7 +65,7 @@ return function(ms)
                 zone.shared[j] = {name = item_name(s[1]), need = s[2], have = items[s[1]] or 0}
             end
             for j, t in ipairs(z.tiers) do
-                local tier = {name = t.name, shared = t.shared, by_hand = t.asks and not t.choose, nms = {}, picked = 0}
+                local tier = {name = t.name, shared = t.shared, by_hand = t.asks and not choice(t, t.nms[1]), nms = {}, picked = 0}
                 for k, nm in ipairs(t.nms) do
                     local state, short, full = status(z, t, nm, items, kis)
                     local on = picked[nm.ki] == true
@@ -101,7 +107,7 @@ return function(ms)
     ------------------------------------------------------------------
     -- the trades
     ------------------------------------------------------------------
-    local CHOICE_MENU, RETRY = 9702, 900
+    local RETRY = 900
     local failed = {}                            -- [key item id] = when a trade for it did not work
     windower.register_event('zone change', function() failed = {} end)
 
@@ -140,7 +146,7 @@ return function(ms)
         for _, z in ipairs(geas_data) do
             if z.zone == zone_name then
                 for _, t in ipairs(z.tiers) do
-                    if t.choose or not t.asks then
+                    if not t.asks or choice(t, t.nms[1]) then
                         for _, nm in ipairs(t.nms) do
                             if picked[nm.ki] and not has(nm.ki) and os.time() - (failed[nm.ki] or 0) >= RETRY then
                                 local recipes = {nm.items}
@@ -192,9 +198,9 @@ return function(ms)
         menu = function(b)
             coroutine.schedule(function()
                 if state.busy ~= b then return end
-                local pop = b.pop
-                if pop.tier.choose and b.menu.id == CHOICE_MENU then
-                    send_choice((pop.nm.ki - pop.tier.choose) * 256)
+                local menu, option = choice(b.pop.tier, b.pop.nm)
+                if menu == b.menu.id then
+                    send_choice(option)
                 else                             -- not a menu we know: leave it without choosing
                     say(('%s opened a menu that was not expected (%d); closing it.'):format(b.npc.name, b.menu.id))
                     send_choice(0, 16384)

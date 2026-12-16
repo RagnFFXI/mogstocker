@@ -14,8 +14,11 @@
 --   * asks = the NPC answers the trade with menu 9702 and the player chooses. Option 256 gave Wepwawet's tooth (2895), the
 --     first of the twelve, and option 3072 Vyala's prey (2906), the last: (key item id - 2894) * 256. `choose` = that
 --     2894; the ten between follow the same order but are not recorded, so the key item is checked after each trade.
---     No `choose` = not recorded (Zi'Tah Tier II, and Tier I at Dremi and Shiftrix): not traded by the addon.
---   * Without `asks` the key item comes at once, with no menu: seen for Pazuzu. The others are from the sources above.
+--   * Zi'Tah Tier II asks with its own menus, three monsters each: 9703 for Ayapec's Shell (option 256 = Ionos) and 9704
+--     for Ethereal Incense (256 = Sensual Sandy, 768 = Umdhlebi). `choice` * 256 = the option. Brittlis (2, between the
+--     two recorded) and Nosoi and Kamohoalii (2 and 3) follow the same order but are not recorded.
+--   * A tier that asks and has neither is not recorded (Tier I at Dremi and Shiftrix): not traded by the addon.
+--   * Without `asks` the key item comes at once, with no menu: seen for Pazuzu and Shockmaw. The others are from the sources above.
 --   * The first trade offered a stack of 12 of one shared item, and 6 were left: that fits 6 Fish Mithkabob.
 -- Not here: Warder of Courage, popped with the ten nazars (key items), not with traded items.
 return {
@@ -37,12 +40,12 @@ return {
             {ki = 2906, name = 'Vyala'},
         }},
         {name = 'Tier II', asks = true, nms = {
-            {ki = 2911, name = 'Ionos', items = {{9057, 5}}},   -- 5 Ayapec's Shell
-            {ki = 2912, name = 'Sensual Sandy', items = {{9060, 5}}},   -- 5 Ethereal Incense
-            {ki = 2913, name = 'Nosoi', items = {{9057, 5}}},   -- 5 Ayapec's Shell
-            {ki = 2914, name = 'Brittlis', items = {{9060, 5}}},   -- 5 Ethereal Incense
-            {ki = 2915, name = 'Kamohoalii', items = {{9057, 5}}},   -- 5 Ayapec's Shell
-            {ki = 2916, name = 'Umdhlebi', items = {{9060, 5}}},   -- 5 Ethereal Incense
+            {ki = 2911, name = 'Ionos', menu = 9703, choice = 1, items = {{9057, 5}}},   -- 5 Ayapec's Shell
+            {ki = 2912, name = 'Sensual Sandy', menu = 9704, choice = 1, items = {{9060, 5}}},   -- 5 Ethereal Incense
+            {ki = 2913, name = 'Nosoi', menu = 9703, choice = 2, items = {{9057, 5}}},   -- 5 Ayapec's Shell
+            {ki = 2914, name = 'Brittlis', menu = 9704, choice = 2, items = {{9060, 5}}},   -- 5 Ethereal Incense
+            {ki = 2915, name = 'Kamohoalii', menu = 9703, choice = 3, items = {{9057, 5}}},   -- 5 Ayapec's Shell
+            {ki = 2916, name = 'Umdhlebi', menu = 9704, choice = 3, items = {{9060, 5}}},   -- 5 Ethereal Incense
         }},
         {name = 'Tier III', nms = {
             {ki = 2917, name = 'Fleetstalker', items = {{4061, 5}}},   -- 5 Riftborn Boulder

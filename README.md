@@ -28,7 +28,7 @@ Walk up to an NPC and the addon quietly does the shopping for you: Curio Moogle 
 | Ambuscade primers | Records of Eminence (no NPC) | Keeps the primer objectives set while you hold no primer (you defeat the targets it names); both off until you switch them on | 🧪 built, untested |
 | Seals and orbs | Shami, Port Jeuno | Deposits your seals and crests; buys the orbs **you pick** | ✅ tested |
 | Silver Vouchers | Greyson, Lower Jeuno | Stores your Silver Vouchers, buys the 5 a month, trades in a spent Mars or Venus Orb, gets a new Venus Orb (all off until you switch them on) | ✅ spent orbs · 🧪 storing, buying vouchers and the Venus Orb not yet seen working |
-| Geas Fete | Affi, Dremi, Shiftrix | Trades for the key items of the monsters you ticked; buys a Radialens from Affi (6.13) | 🧪 built from a recording, untested |
+| Geas Fete | Affi, Dremi, Shiftrix | Trades for the key items of the monsters you ticked; buys a Radialens from Affi (6.13) | ✅ first trade and Radialens worked in the game · 🧪 the rest |
 | Limbus `???` | Apollyon and Temenos | Clicks the `???` once a week for the Apollyon / Temenos Code | 🧪 built, untested |
 | Unity NM objectives | Records of Eminence (no NPC) | Objectives for the Unity NMs in your zone (all 56 ids built in) | ✅ tested |
 | Peculiar Foes | Records of Eminence (no NPC) | The monthly objective of whichever of its 15 zones you enter (all ids built in) | 🧪 built, untested |
@@ -511,9 +511,9 @@ checks that the key item arrived. If it did not, that monster is left alone for 
 | | Affi | Dremi | Shiftrix |
 |---|---|---|---|
 | Tier I (you choose the monster) | ✅ recorded for the first and last of twelve; the others follow the same order | by hand | by hand |
-| Zi'Tah Tier II (shared between three) | by hand | | |
-| Everything else (key item at once) | recorded for Pazuzu | not recorded; same kind of trade | not recorded; same kind of trade |
-| Radialens | ✅ recorded | by hand | by hand |
+| Zi'Tah Tier II (shared between three) | ✅ recorded for Ionos, Sensual Sandy and Umdhlebi; the others follow the same order | | |
+| Everything else (key item at once) | ✅ seen for Pazuzu and Shockmaw | not recorded; same kind of trade | not recorded; same kind of trade |
+| Radialens | ✅ bought by the addon in the game | by hand | by hand |
 | Tribulens | by hand | by hand | by hand |
 
 "By hand" means the NPC's menu has not been recorded; the window marks those tiers. The recipes come from BG Wiki and four
