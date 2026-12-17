@@ -51,6 +51,18 @@ zones, 124 different items; every item name exists in the game's resources, and 
 `EmpyPopTracker` (official) covers 55 of the same items by id. Positions are not verified in game.
 Unlike the Delve rocks, these trades **spawn a monster**, so this should run on a command, not on walking past.
 
+**Scope, set by the player (2026-12-17):** only the pops that take items from the inventory. Pops that use key items are one
+click at the `???` already, so they stay by hand.
+
+**How the spawns divide** (BG Wiki, and `EmpyPopTracker` for names and squares): items traded to a `???`; key items at a `???`;
+timed; and resting with a demilune abyssite. Only the first kind is ours. Items drop from ordinary monsters, from other
+monsters popped this way, or come from gold Sturdy Pyxides. Beating a popped monster can give the key item for the next one.
+
+Checked 2026-12-17: of the 102 spots, 84 take one item and 18 take two or three different ones, one of each. BG Wiki's Tahrongi
+page lists the same 12 trades, item for item. The other eight zones are not compared with the wiki yet.
+`SirPopAlot` refuses to pop when the key item the monster gives is already held; for us a warning would do, since people also
+pop for other drops. Its x positions are not verified, and whether a `???` refuses wrong items without taking them is not recorded.
+
 ## Approach: what we could adopt
 
 | Practice | Who | Mog Stocker today |
