@@ -4,8 +4,8 @@
 -- Pops that use key items are left out on purpose: the player wants those to stay a click by hand.
 --
 -- Sources, read 2026-12-17: BG Wiki's zone pages (FFXIclopedia for Uleguerand and the Misareaux squares), and SirPopAlot
--- (230140c). The items agree for all 102 pops SirPopAlot has; it lacks Toppling Tuber. The names in brackets in Misareaux
--- are the kind of monster: no source read here gave the real name. EmpyPopTracker puts Sirrush at I-11, FFXIclopedia at J-11.
+-- (230140c). The items agree for all 102 pops SirPopAlot has; it lacks Toppling Tuber. Karkatakam, Nonno and
+-- Nehebkau (Misareaux) are named by the player (2026-12-17; Nehebkau "I believe"): the wikis read gave only the kind. EmpyPopTracker puts Sirrush at I-11, FFXIclopedia at J-11.
 -- None of these has been traded by the addon or recorded yet.
 return {
     {id = 15, zone = 'Abyssea - Konschtat', nms = {
@@ -70,11 +70,11 @@ return {
         {name = 'Cep-Kamuy', at = 'F-4', items = {3089}, x = -162, gives = 1504},   -- Orbn. Cheekmeat
         {name = 'Funereal Apkallu', at = 'H-7', items = {3087}, x = 180, gives = 1501},   -- Apkallu Down
         {name = 'Ironclad Observer', at = 'F-8', items = {3090}, x = -199, gives = 1506},   -- Spheroid Plate
-        {name = '(a crab)', at = 'I-5', items = {3093, 3094}, x = 201},   -- H.Q. Crab Meat + H.Q. Rock Salt
+        {name = 'Karkatakam', at = 'I-5', items = {3093, 3094}, x = 201},   -- H.Q. Crab Meat + H.Q. Rock Salt
         {name = 'Manohra', at = 'H-9', items = {3088}, x = 120, gives = 1502},   -- Avian Remex
         {name = 'Minax Bugard', at = 'K-10', items = {3085}, x = 521, gives = 1498},   -- Bewitching Tusk
-        {name = '(a raptor)', at = 'I-11', items = {3091}, x = 321},   -- Hd. Raptor Skin
-        {name = '(a mandragora)', at = 'L-11', items = {3095}, x = 718},   -- Worm-Eaten Bud
+        {name = 'Nehebkau', at = 'I-11', items = {3091}, x = 321},   -- Hd. Raptor Skin
+        {name = 'Nonno', at = 'L-11', items = {3095}, x = 718},   -- Worm-Eaten Bud
         {name = 'Npfundlwa', at = 'J-8', items = {3097}, x = 411},   -- Blk. Rabbit Tail
         {name = 'Sirrush', at = 'J-11', items = {3086}, x = 346, gives = 1499},   -- Molt Scraps
         {name = 'Tuskertrap', at = 'G-4', items = {3096}, x = -123},   -- Spotted Flyfrond
