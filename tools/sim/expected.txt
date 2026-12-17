@@ -1788,12 +1788,26 @@ return {_spending_off = true, geas_trade = true, radialens = true}
 return {[2991] = true, [2998] = true, [3002] = true}
 ---- toggles.lua
 return {_spending_off = true, geas_trade = true}
+==== geas_trade_lost
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Trading 1 Ashweed + 1 Duskcrawler to Affi for Pazuzu. Hold still for a moment.
+[   1.00] out 0x036 Item Count 1=1 Item Count 2=1 Item Index 1=1 Item Index 2=2 Number of Items=2 Target=17957449 Target Index=585
+[   1.00] world: trade lost
+[   8.00] chat: [Mog Stocker] No answer from Affi about Pazuzu. Trying once more in a few seconds.
+[  18.00] run false
+[  18.00] chat: [Mog Stocker] Trading 1 Ashweed + 1 Duskcrawler to Affi for Pazuzu. Hold still for a moment.
+[  18.00] out 0x036 Item Count 1=1 Item Count 2=1 Item Index 1=1 Item Index 2=2 Number of Items=2 Target=17957449 Target Index=585
+[  21.00] chat: [Mog Stocker] Got the key item for Pazuzu.
+---- geas.lua
+return {[2909] = true}
+---- toggles.lua
+return {_spending_off = true, geas_trade = true}
 ==== geas_refused
 [   1.00] run false
 [   1.00] chat: [Mog Stocker] Trading 1 Ashweed + 1 Duskcrawler to Affi for Pazuzu. Hold still for a moment.
 [   1.00] out 0x036 Item Count 1=1 Item Count 2=1 Item Index 1=1 Item Index 2=2 Number of Items=2 Target=17957449 Target Index=585
 [   1.00] world: refused, items kept
-[   8.00] chat: [Mog Stocker] Affi did not give the key item for Pazuzu. Not trying it again for now. You may have to beat another monster first; if not, please send a //ms record of the trade.
+[   8.00] chat: [Mog Stocker] No answer from Affi about Pazuzu. Trying once more in a few seconds.
 [   8.00] run false
 [   8.00] chat: [Mog Stocker] Requesting a Radialens from Affi. Hold still for a moment.
 [   8.00] out 0x01A Category=0 Param=0 Target=17957449 Target Index=585
@@ -1801,6 +1815,11 @@ return {_spending_off = true, geas_trade = true}
 [   8.50] chat: [Mog Stocker] Not enough silt for a Radialens (have 9000, need 10000).
 [   8.50]     (the addon suppressed it)
 [   9.00] out 0x05B Automated Message=false Menu ID=9701 Option Index=0 Target=17957449 Target Index=585 Zone=288 _unknown1=16384
+[  18.00] run false
+[  18.00] chat: [Mog Stocker] Trading 1 Ashweed + 1 Duskcrawler to Affi for Pazuzu. Hold still for a moment.
+[  18.00] out 0x036 Item Count 1=1 Item Count 2=1 Item Index 1=1 Item Index 2=2 Number of Items=2 Target=17957449 Target Index=585
+[  18.00] world: refused, items kept
+[  25.00] chat: [Mog Stocker] Affi did not give the key item for Pazuzu. Not trying it again for now. You may have to beat another monster first; if not, please send a //ms record of the trade.
 ---- geas.lua
 return {[2909] = true}
 ---- toggles.lua

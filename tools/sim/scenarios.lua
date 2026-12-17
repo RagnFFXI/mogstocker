@@ -888,6 +888,7 @@ local function affi(sim, w)
             elseif first == 9057 then w.trade = f; menu = 9703
             elseif first == 9060 then w.trade = f; menu = 9704
             elseif w.refuse then sim.note('world: refused, items kept')
+            elseif (w.lose or 0) > 0 then w.lose = w.lose - 1; sim.note('world: trade lost')
             else take(f); table.insert(sim.world.kis, first == 4061 and 2917 or 2909) end
         elseif id == 0x01A then menu = 9701
         elseif id == 0x05B and f['Menu ID'] == 9702 and f['_unknown1'] == 0 then
@@ -980,6 +981,13 @@ add('geas_shiftrix', function(sim)
     sim.start()
     sim.run(30)                                                   -- Crom Dubh, Selkit, Oryx
 end)
+add('geas_trade_lost', function(sim)
+    affi(sim, {silt = 0, lose = 1})
+    sim.files({['geas.lua'] = 'return {[2909] = true}', ['toggles.lua'] = 'return {_spending_off = true, geas_trade = true}'})
+    sim.put_item('Ashweed', 2); sim.put_item('Duskcrawler', 2)
+    sim.start()
+    sim.run(60)                                                   -- the first is lost, the second works
+end)
 add('geas_refused', function(sim)
     local w = {silt = 9000, refuse = true}
     affi(sim, w)
@@ -987,7 +995,7 @@ add('geas_refused', function(sim)
                ['toggles.lua'] = 'return {_spending_off = true, geas_trade = true, radialens = true}'})
     sim.put_item('Ashweed', 1); sim.put_item('Duskcrawler', 1)
     sim.start()
-    sim.run(120)                                                  -- refused once, then left alone; too little silt, said once
+    sim.run(120)                                                  -- refused twice, then left alone; too little silt, said once
 end)
 
 add('geas_list', function(sim)

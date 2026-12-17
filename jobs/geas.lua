@@ -109,7 +109,8 @@ return function(ms)
     ------------------------------------------------------------------
     local RETRY = 900
     local failed = {}                            -- [key item id] = when a trade for it did not work
-    windower.register_event('zone change', function() failed = {} end)
+    local unanswered = {}                        -- [key item id] = true: one trade for it got no answer
+    windower.register_event('zone change', function() failed, unanswered = {}, {} end)
 
     local function has(ki)
         for _, id in pairs(windower.ffxi.get_key_items() or {}) do if id == ki then return true end end
@@ -169,11 +170,21 @@ return function(ms)
     local function result(b)
         local nm = b.pop.nm
         if wait_for(nm.ki, 4) then
+            unanswered[nm.ki] = nil
             say(('Got the key item for %s.'):format(nm.name))
             last_try[b.key] = 0                  -- the next one right away
             coroutine.sleep(1)
+        elseif not b.menu and not unanswered[nm.ki] then
+            -- Neither a menu nor the key item: the trade may just have been lost (seen once, 2026-12-16 14:41, and the same
+            -- trade worked the next day). One more try is safe even if the first was only slow: the NPC refuses a trade
+            -- for a key item already held (seen by the player with Dremi), and so does next_pop.
+            unanswered[nm.ki] = true
+            failed[nm.ki] = os.time() - RETRY + 10
+            last_try[b.key] = 0
+            say(('No answer from %s about %s. Trying once more in a few seconds.'):format(b.npc.name, nm.name))
         else
             failed[nm.ki] = os.time()
+            unanswered[nm.ki] = nil
             last_try[b.key] = 0
             say(('%s did not give the key item for %s. Not trying it again for now. You may have to beat another '
                 .. 'monster first; if not, please send a //ms record of the trade.'):format(b.npc.name, nm.name))
