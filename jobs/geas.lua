@@ -246,5 +246,5 @@ return function(ms)
         end,
     }
 
-    return {list = list, pick = pick, find = find}
+    return {list = list, pick = pick, find = find, held = held}
 end

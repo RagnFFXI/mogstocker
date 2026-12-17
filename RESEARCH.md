@@ -59,7 +59,8 @@ timed; and resting with a demilune abyssite. Only the first kind is ours. Items 
 monsters popped this way, or come from gold Sturdy Pyxides. Beating a popped monster can give the key item for the next one.
 
 Checked 2026-12-17: of the 102 spots, 84 take one item and 18 take two or three different ones, one of each. BG Wiki's Tahrongi
-page lists the same 12 trades, item for item. The other eight zones are not compared with the wiki yet.
+page lists the same 12 trades, item for item. Later that day the other eight zones were compared too: all 102 agree, and the
+wikis add one more, Toppling Tuber (Giant Agaricus, La Theine).
 `SirPopAlot` refuses to pop when the key item the monster gives is already held; for us a warning would do, since people also
 pop for other drops. Its x positions are not verified, and whether a `???` refuses wrong items without taking them is not recorded.
 

@@ -118,18 +118,24 @@ end
 
 local function header_rows()
     local tabs = rows_mod.line({
-        {model.tab == 'auto' and '[*Automation*]' or '[ Automation ]',
+        {model.tab == 'auto' and '[*Main*]' or '[ Main ]',
             function() model.tab = 'auto'; S.scroll = 0; S.dirty = true end},
-        {'  '},
+        {' '},
         {model.tab == 'curio' and '[*Curio*]' or '[ Curio ]',
             function() model.tab = 'curio'; S.scroll = 0; S.dirty = true end},
         {' '},
         {model.tab == 'geas' and '[*Geas Fete*]' or '[ Geas Fete ]',
             function() model.tab = 'geas'; S.scroll = 0; S.dirty = true end},
+        {' '},
+        {model.tab == 'abyssea' and '[*Abyssea*]' or '[ Abyssea ]',
+            function() model.tab = 'abyssea'; S.scroll = 0; S.dirty = true end},
         {'  '},
         {'[Close]', function() M.hide() end},
     }, C.head)
-    local hint = rows_mod.line({{'Click a row to switch it on or off. The wheel scrolls.'}}, C.dim)
+    local function page(n)
+        return function() S.scroll = S.scroll + n * (geo().body_h - ROW_H) end
+    end
+    local hint = rows_mod.line({{'[Page up]', page(-1)}, {' '}, {'[Page down]', page(1)}, {'  or use the wheel. Click a row to switch it.'}}, C.dim)
     return {tabs, hint}
 end
 
@@ -309,7 +315,7 @@ windower.register_event('mouse', function(kind, mx, my, delta, blocked)
             api.settings:save()                                    -- remember position and size
         end
         if S.swallow_up then S.swallow_up = false; return true end
-    elseif kind == 7 then                                          -- wheel
+    elseif kind == 10 then                                         -- wheel
         if in_window(g, lx, ly) then
             S.scroll = clamp(S.scroll - (delta > 0 and 3 or -3) * ROW_H, 0, max_scroll(g))
             build_overlay(g)

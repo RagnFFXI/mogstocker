@@ -147,10 +147,10 @@ function M.new(api, st)
     ------------------------------------------------------------------
     -- Geas Fete tab: zones, their tiers, and a tick per monster with what its key item still needs
     ------------------------------------------------------------------
-    local function all_none(parts, nms)
-        parts[#parts + 1] = {'[all]', function() api.geas_pick(nms, true) end}
+    local function all_none(parts, nms, pick)
+        parts[#parts + 1] = {'[all]', function() pick(nms, true) end}
         parts[#parts + 1] = {' '}
-        parts[#parts + 1] = {'[none]', function() api.geas_pick(nms, false) end}
+        parts[#parts + 1] = {'[none]', function() pick(nms, false) end}
         return parts
     end
     local function opener(key, default)
@@ -171,7 +171,7 @@ function M.new(api, st)
             for _, t in ipairs(z.tiers) do for _, nm in ipairs(t.nms) do every[#every + 1] = nm end end
             local open, button = opener('geas' .. i, false)
             rows[#rows + 1] = line(all_none({button, {z.zone, button[2]},
-                {('  %s (%s)  %d of %d  '):format(z.npc, z.at, z.picked, z.n)}}, every), C.head)
+                {('  %s (%s)  %d of %d  '):format(z.npc, z.at, z.picked, z.n)}}, every, api.geas_pick), C.head)
             if open then
                 local show, shared_button = opener('geas_shared' .. i, false)
                 rows[#rows + 1] = line({{'  '}, shared_button, {'shared items: any one set gives any Tier I', shared_button[2]}}, C.dim)
@@ -182,7 +182,7 @@ function M.new(api, st)
                     end
                 end
                 for _, t in ipairs(z.tiers) do
-                    rows[#rows + 1] = line(all_none({{('  %s  (%d of %d)%s  '):format(t.name, t.picked, #t.nms, t.by_hand and '  trade by hand' or '')}}, t.nms), C.head)
+                    rows[#rows + 1] = line(all_none({{('  %s  (%d of %d)%s  '):format(t.name, t.picked, #t.nms, t.by_hand and '  trade by hand' or '')}}, t.nms, api.geas_pick), C.head)
                     for _, nm in ipairs(t.nms) do
                         local f = function() api.geas_pick({nm}, not nm.picked) end
                         rows[#rows + 1] = line({{'  '}, {check(nm.picked), f},
@@ -192,6 +192,31 @@ function M.new(api, st)
                 end
             end
         end
+        return rows
+    end
+
+    ------------------------------------------------------------------
+    -- Abyssea tab: zones, and a tick per monster that is popped with items, with what is still missing
+    ------------------------------------------------------------------
+    function R.abyssea()
+        local rows = {}
+        rows[#rows + 1] = line({{'ABYSSEA: pops that take items  '}, {'[Refresh]', function() end}}, C.head)
+        rows[#rows + 1] = line({{'Shows what you can pop. Popping is not built yet.'}}, C.dim)
+        for i, z in ipairs(api.abyssea_list()) do
+            local open, button = opener('abyssea' .. i, false)
+            rows[#rows + 1] = line(all_none({button, {('%-11s'):format((z.zone:gsub('^Abyssea %- ', ''))), button[2]},
+                {('  %2d ready  %2d of %2d picked  '):format(z.ready, z.picked, z.n)}}, z.nms, api.abyssea_pick),
+                z.ready > 0 and C.on or C.head)
+            if open then
+                for _, nm in ipairs(z.nms) do
+                    local f = function() api.abyssea_pick({nm}, not nm.picked) end
+                    rows[#rows + 1] = line({{'  '}, {check(nm.picked), f},
+                        {('%-22s %-5s %s%s'):format(nm.name, nm.at, nm.text, nm.ki_held and ' *' or ''), f}},
+                        nm.state == 'ready' and C.on or nm.picked and C.warn or C.off)
+                end
+            end
+        end
+        rows[#rows + 1] = line({{'* = you already hold the key item it gives'}}, C.dim)
         return rows
     end
 

@@ -1824,6 +1824,49 @@ return {_spending_off = true, geas_trade = true}
 return {[2909] = true}
 ---- toggles.lua
 return {_spending_off = true, geas_trade = true, radialens = true}
+==== abyssea_list
+[   0.00] command: //ms abyssea
+[   0.00] chat: [Mog Stocker] No pop items held, and no Abyssea monsters picked. //ms abyssea add <name, zone or all>, or the Abyssea tab of //ms ui.
+[   0.00] chat: [Mog Stocker] Popping is not built yet: it needs a recording of one trade.
+[   0.00] command: //ms abyssea add alectryon
+[   0.00] chat: [Mog Stocker] Picked Alectryon.
+[   0.00] command: //ms abyssea
+[   0.00] chat: [Mog Stocker] Abyssea - Konschtat: 1 ready, 0 picked
+[   0.00] chat: [Mog Stocker]   [ ] Hexenpilz (G-8): ready: Oblivispore
+[   0.00] chat: [Mog Stocker] Abyssea - Tahrongi: 0 ready, 1 picked
+[   0.00] chat: [Mog Stocker]   [x] Alectryon (H-8): needs Ctrice. Tailmeat
+[   0.00] chat: [Mog Stocker] Popping is not built yet: it needs a recording of one trade.
+[   0.00] command: //ms abyssea
+[   0.00] chat: [Mog Stocker] Abyssea - Konschtat: 1 ready, 0 picked
+[   0.00] chat: [Mog Stocker]   [ ] Hexenpilz (G-8): ready: Oblivispore
+[   0.00] chat: [Mog Stocker] Abyssea - Tahrongi: 1 ready, 1 picked
+[   0.00] chat: [Mog Stocker]   [x] Alectryon (H-8): ready: Ctrice. Tailmeat + Quiv. Eft Egg (its key item is held)
+[   0.00] chat: [Mog Stocker] Popping is not built yet: it needs a recording of one trade.
+[   0.00] command: //ms abyssea add grauberg
+[   0.00] chat: [Mog Stocker] Picked 10 monsters.
+[   0.00] command: //ms abyssea add nobody
+[   0.00] chat: [Mog Stocker] No Abyssea monster popped with items matches "nobody".
+[   0.00] command: //ms abyssea remove all
+[   0.00] chat: [Mog Stocker] Dropped 103 monsters.
+[   0.00] command: //ms abyssea
+[   0.00] chat: [Mog Stocker] Abyssea - Konschtat: 1 ready, 0 picked
+[   0.00] chat: [Mog Stocker]   [ ] Hexenpilz (G-8): ready: Oblivispore
+[   0.00] chat: [Mog Stocker] Abyssea - Tahrongi: 1 ready, 0 picked
+[   0.00] chat: [Mog Stocker]   [ ] Alectryon (H-8): ready: Ctrice. Tailmeat + Quiv. Eft Egg (its key item is held)
+[   0.00] chat: [Mog Stocker] Popping is not built yet: it needs a recording of one trade.
+---- abyssea.lua
+-- Abyssea monsters picked (pops that take items): [name] = true
+return {
+}
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== geas_list
 [   0.00] command: //ms geas
 [   0.00] chat: [Mog Stocker] No Geas Fete monsters picked. //ms geas add <name, zone or all>, or the Geas Fete tab of //ms ui.
@@ -2004,7 +2047,7 @@ return {
 ==== commands_all
 [   0.00] in  0x111 RoE Quest ID 1=817 RoE Quest ID 2=4001
 [   2.00] command: //ms bogus
-[   2.00] chat: [Mog Stocker] //ms setup|on|off|resume|reset|now|status|why|check|ki <name>|record [off]|chatlog on|off|stock add|remove|list|gem add|remove|list|known|verify|delve add|remove|list|verify|orb add|remove|list|known|seals|verify|click on|off|toggle|ui|selftest|timer|unm here|find|check|foes|geas
+[   2.00] chat: [Mog Stocker] //ms setup|on|off|resume|reset|now|status|why|check|ki <name>|record [off]|chatlog on|off|stock add|remove|list|gem add|remove|list|known|verify|delve add|remove|list|verify|orb add|remove|list|known|seals|verify|click on|off|toggle|ui|selftest|timer|unm here|find|check|foes|geas|abyssea
 [   2.50] command: //ms off
 [   2.50] settings saved
 [   2.50] chat: [Mog Stocker] Auto-restock off

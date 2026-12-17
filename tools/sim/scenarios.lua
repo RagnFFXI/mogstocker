@@ -998,6 +998,18 @@ add('geas_refused', function(sim)
     sim.run(120)                                                  -- refused twice, then left alone; too little silt, said once
 end)
 
+add('abyssea_list', function(sim)
+    for id, name in pairs({[2923] = 'Ctrice. Tailmeat', [2949] = 'Quiv. Eft Egg', [2908] = 'Oblivispore'}) do sim.add_item(id, name, 1) end
+    sim.world.zone = 'Sim nowhere'
+    sim.start()
+    sim.command('abyssea')
+    sim.put_item('Quiv. Eft Egg', 1); sim.put_item('Oblivispore', 1)
+    sim.command('abyssea add alectryon')
+    sim.command('abyssea')                                        -- Alectryon lacks one, Hexenpilz is ready
+    sim.put_item('Ctrice. Tailmeat', 1); table.insert(sim.world.kis, 1472)
+    sim.command('abyssea')
+    sim.command('abyssea add grauberg'); sim.command('abyssea add nobody'); sim.command('abyssea remove all'); sim.command('abyssea')
+end)
 add('geas_list', function(sim)
     for id, name in pairs({[9078] = 'Ashweed', [9077] = 'Duskcrawler', [654] = 'Darksteel Ingot', [4061] = 'Riftborn Boulder'}) do
         sim.add_item(id, name, 12)

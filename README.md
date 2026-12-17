@@ -427,6 +427,8 @@ A clickable window with two tabs. Everything in it edits the same lists and swit
 - **Unity NM objectives:** choose `junction`, `zone` or `off`, and whether to cancel them after you zone.
 - **Peculiar Foes:** one switch, on by default, and `[+] list` shows which are still to do.
 
+**Geas Fete and Abyssea tabs:** see 6.13 and 6.14.
+
 **Curio shop tab**
 - The master switch at the top is **off by default**: turn it on when you want shopping.
 - Pick one of the four menu categories, then **scroll** through its items with the mouse wheel or the bar on the right. Click an item to start keeping it stocked, and use `[-]` and `[+]` to set how many **stacks** to hold (each stack is the item's full stack size). Taking an item down to 0 removes it.
@@ -435,8 +437,8 @@ A clickable window with two tabs. Everything in it edits the same lists and swit
 **Moving, scrolling and resizing**
 
 ```
- drag here to MOVE the window ─►  MOG STOCKER  [Automation] [Curio shop]  [Close]
-                                  Rows 1-18 of 41. Wheel or bar scrolls.
+ drag here to MOVE the window ─►  MOG STOCKER [Main] [Curio] [Geas Fete] [Abyssea]  [Close]
+                                  Rows 1-18 of 41  [Page up] [Page down]  or use the wheel
                                   [x] Moglophone ...                                ^   click: up
                                   [x] Mystical canteen ...                          #   drag the # to scroll
                                   ...                                               :   click the track to page
@@ -445,9 +447,9 @@ A clickable window with two tabs. Everything in it edits the same lists and swit
 ```
 
 - **Move:** drag the title bar (the top row, away from the buttons). The position is saved.
-- **Scroll:** the mouse wheel, or the bar down the right edge: arrows step, the track pages, and the `#` thumb can be dragged.
-- **Resize:** drag the `[<=>]` grip in the bottom-right corner. It changes how many rows and characters the window shows (6 to 40 rows, 44 to 130 characters) and is saved too.
-- **Tabs:** Automation, Curio (the shop list) and Geas Fete (6.13).
+- **Scroll:** the mouse wheel over the window, `[Page up]` and `[Page down]` under the tabs, or the bar down the right edge: arrows step, the track pages, and the `#` thumb can be dragged.
+- **Resize:** drag the `[<=>]` grip in the bottom-right corner. It changes how many rows and characters the window shows (6 to 40 rows, 66 to 130 characters) and is saved too.
+- **Tabs:** Main (the switches), Curio (the shop list), Geas Fete (6.13) and Abyssea (6.14).
 - `//ms ui` opens or closes it, and `//ms ui pos 300 200` sets the position by number.
 - Clicks on the window do not reach the game.
 - The window is optional: if it fails to load, the automation still runs, and `//ms ui` says why.
@@ -465,6 +467,7 @@ The window and the commands change the same switches and lists, and the window r
 | Phantom gems | `//ms gem add <name>`, `//ms gem remove <name>` |
 | Shami orbs | `//ms orb add <name>`, `//ms orb remove <name>` |
 | Unity NM `junction` / `zone` / `off`, and the cleanup tick | `//ms unm mode <mode>`, `//ms unm cleanup on\|all\|off` |
+| Abyssea: a monster's tick, `[all]`, `[none]` | `//ms abyssea add <name, zone or all>`, `//ms abyssea remove …` |
 | Geas Fete: a monster's tick, `[all]`, `[none]` | `//ms geas add <name, zone or all>`, `//ms geas remove …` |
 | Curio shop: item rows with `[-]` `[+]` | `//ms add <item> <stacks>`, `//ms remove <item>` |
 | The Curio shop's own switch (off by default) | `//ms toggle curio on` |
@@ -519,6 +522,16 @@ checks that the key item arrived. If the NPC does not answer, it tries once more
 "By hand" means the NPC's menu has not been recorded; the window marks those tiers. The recipes come from BG Wiki and four
 other addons that were compared with each other (see `geas_data.lua`).
 
+### 6.14 Abyssea pops
+
+103 monsters in the nine Abyssea zones are popped by trading one to three items to a `???`. The Abyssea tab lists them by
+zone with their map square, shows which you can pop with the items in your inventory, and lets you tick the ones you want.
+A `*` means you already hold the key item that monster gives.
+
+- **Popping is not built yet:** it needs a recording of one trade. The ticks are saved and will decide what is popped when
+  you reach a `???`, behind a switch that starts off.
+- Monsters popped with key items are left out on purpose: that is already one click at the `???`.
+
 ---
 
 ## 7. Every command
@@ -550,6 +563,8 @@ other addons that were compared with each other (see `geas_data.lua`).
 | `//ms unm mode off\|junction\|zone` | When objectives are set |
 | `//ms unm cleanup on\|all\|off` | After you zone: cancel what it set · any Unity NM objective outside the zone · nothing |
 | `//ms foes` | Peculiar Foes still to do this version update: zone, map square, set or not |
+| `//ms abyssea` | Abyssea: what you can pop with the items you carry, and the monsters you picked |
+| `//ms abyssea add / remove <name>` | Pick or drop monsters: part of a name, a zone, or `all` |
 | `//ms geas` | Geas Fete: the monsters you picked, and what each key item still needs |
 | `//ms geas add / remove <name>` | Pick or drop monsters: part of a name, a zone, or `all` |
 | `//ms foes done / todo <number>` | Correct that list by hand (`all` works too) |
@@ -617,6 +632,7 @@ Saved in `addons/mogstocker/data/settings.xml` (change a few with the commands a
  ├─ spending.lua         what each switch can cost; those start switched off
  ├─ LICENSE              BSD 3-Clause
  ├─ roe_data.lua         Records of Eminence objectives kept set (the Ambuscade primers)
+ ├─ abyssea_data.lua     the 103 Abyssea monsters popped with items: zone, map square and items
  ├─ geas_data.lua        the 84 Geas Fete monsters: key item and what is traded for it
  ├─ foes_data.lua        the 15 Peculiar Foes: objective id, zone, map square
  │
@@ -630,6 +646,7 @@ Saved in `addons/mogstocker/data/settings.xml` (change a few with the commands a
  ├─ foes_done.lua        Peculiar Foes done this version update, per character (created automatically)
  ├─ foes.log             wins, refusals and the game's completion flags (to learn what the flags mean)
  ├─ vouchers.lua         Silver Vouchers bought this month and stored, per character (created automatically)
+ ├─ abyssea.lua          YOUR Abyssea monsters (created by the window or //ms abyssea add)
  ├─ geas.lua             YOUR Geas Fete monsters (created by the window or //ms geas add)
  ├─ orbs.lua             YOUR Shami orb list    (created by //ms orb add)
  ├─ limbus.lua           weekly Limbus code clicks, per character (created automatically)

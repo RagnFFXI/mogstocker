@@ -28,7 +28,7 @@ local view = {}               -- per displayed row: its clickable segments and l
 local bar_info
 
 local HEADER, ROW_H, PAD = 2, 18, 3
-local MIN_COLS, MAX_COLS, MIN_ROWS, MAX_ROWS = 44, 130, 6, 40
+local MIN_COLS, MAX_COLS, MIN_ROWS, MAX_ROWS = 66, 130, 6, 40
 
 local function clamp(v, lo, hi) return math.max(lo, math.min(hi, v)) end
 local function body_rows() return clamp(api.settings.ui_rows or 18, MIN_ROWS, MAX_ROWS) end
@@ -106,8 +106,8 @@ end
 local function header_rows()
     local rows = {}
     rows[1] = rows_mod.line({
-        {'MOG STOCKER  '},
-        {model.tab == 'auto' and '[*Automation*]' or '[ Automation ]',
+        {'MOG STOCKER '},
+        {model.tab == 'auto' and '[*Main*]' or '[ Main ]',
             function() model.tab = 'auto'; state.scroll = 0; state.dirty = true end},
         {' '},
         {model.tab == 'curio' and '[*Curio*]' or '[ Curio ]',
@@ -115,6 +115,9 @@ local function header_rows()
         {' '},
         {model.tab == 'geas' and '[*Geas Fete*]' or '[ Geas Fete ]',
             function() model.tab = 'geas'; state.scroll = 0; state.dirty = true end},
+        {' '},
+        {model.tab == 'abyssea' and '[*Abyssea*]' or '[ Abyssea ]',
+            function() model.tab = 'abyssea'; state.scroll = 0; state.dirty = true end},
         {'  '},
         {'[Close]', function() ui.hide() end},
     }, C.head)
@@ -129,12 +132,13 @@ local function layout()
     state.scroll = clamp(state.scroll, 0, max_scroll)
 
     local rows = header_rows()
-    local hint = 'Click a row to switch it. Drag the title bar to move.'
+    local hint = {{'Click a row to switch it. Drag the title bar to move.'}}
     if max_scroll > 0 then
-        hint = ('Rows %d-%d of %d. Wheel or bar scrolls. '):format(
-            state.scroll + 1, math.min(#body, state.scroll + nbody), #body) .. 'Drag the title bar to move.'
+        hint = {{('Rows %d-%d of %d  '):format(state.scroll + 1, math.min(#body, state.scroll + nbody), #body)},
+            {'[Page up]', function() state.scroll = state.scroll - nbody + 1 end}, {' '},
+            {'[Page down]', function() state.scroll = state.scroll + nbody - 1 end}, {'  or use the wheel'}}
     end
-    rows[2] = rows_mod.line({{hint}}, C.dim)
+    rows[2] = rows_mod.line(hint, C.dim)
     for i = 1, nbody do
         rows[HEADER + i] = body[state.scroll + i] or rows_mod.line({{''}}, C.dim)
     end
@@ -204,7 +208,7 @@ local function click_row(i, mx, my)
         state.drag = {kind = 'resize'}
         return
     end
-    if i > HEADER and i <= HEADER + nbody and col >= cols() - 1 and bar_info then   -- the scroll bar
+    if i > HEADER and i <= HEADER + nbody and col >= cols() - 4 and bar_info then   -- the scroll bar, with some room to the left
         local r = i - HEADER
         if r == 1 then
             state.scroll = state.scroll - 3
@@ -282,7 +286,7 @@ windower.register_event('mouse', function(kind, mx, my, delta, blocked)
             state.swallow_up = false
             return true
         end
-    elseif kind == 7 then                                       -- wheel
+    elseif kind == 10 then                                      -- wheel (7 until 0.7.0, so it never scrolled)
         if row_at(mx, my) then
             state.scroll = state.scroll - (delta > 0 and 3 or -3)
             layout()

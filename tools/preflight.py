@@ -238,6 +238,8 @@ def check_data():
 
     geas = read('geas_data.lua')
     pops = re.findall(r'\{ki = (\d+), name = ', geas)
+    aby = re.findall(r"\{name = (?:'|\")(.*?)(?:'|\"), at = ", read('abyssea_data.lua'))
+    if len(aby) != 103 or len(set(aby)) != 103: fail(f'abyssea_data.lua: expected 103 different monsters, found {len(set(aby))} in {len(aby)} rows')
     if len(pops) != 84 or len(set(pops)) != 84: fail(f'geas_data.lua: expected 84 different key items, found {len(set(pops))} in {len(pops)} rows')
 
     spend = set(re.findall(r"^    (\w+)\s*= \{cost = ", read('spending.lua'), re.M))
@@ -342,6 +344,16 @@ def check_store():
     return True
 
 
+def check_ui():
+    """Run tools/ui_test.lua: the plain window with a stand-in for Windower's text library and mouse."""
+    path = shutil.which('luajit')
+    if not path: return
+    r = subprocess.run([path, os.path.join(ROOT, 'tools', 'ui_test.lua'), ROOT], capture_output=True, text=True)
+    if r.returncode != 0:
+        for line in (r.stdout + r.stderr).strip().splitlines() or ['(no output)']:
+            fail(f'ui_test.lua: {line}')
+
+
 def check_sim(update):
     """Run the addon through tools/sim/ and compare the transcript with tools/sim/expected.txt."""
     path = shutil.which('luajit')
@@ -441,6 +453,7 @@ def main():
     check_not_ignored(files)
     compiler = check_syntax(files)
     store_ran = check_store()
+    check_ui()
     sim_ran = check_sim('--update-sim' in sys.argv)
     replay_ran = check_replay('--update-replay' in sys.argv)
 
