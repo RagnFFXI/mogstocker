@@ -6,7 +6,7 @@
 -- Sources, read 2026-12-17: BG Wiki's zone pages (FFXIclopedia for Uleguerand and the Misareaux squares), and SirPopAlot
 -- (230140c). The items agree for all 102 pops SirPopAlot has; it lacks Toppling Tuber. Karkatakam, Nonno and
 -- Nehebkau (Misareaux) are named by the player (2026-12-17; Nehebkau "I believe"): the wikis read gave only the kind. EmpyPopTracker puts Sirrush at I-11, FFXIclopedia at J-11.
--- Popped in the game by the addon: Avalerion (2026-12-17; its ??? was at x=41.5). None of the others yet.
+-- Popped in the game by the addon (2026-12-17): Avalerion (??? at x=41.5) and Karkatakam (x=201.3). None of the others yet.
 return {
     {id = 15, zone = 'Abyssea - Konschtat', nms = {
         {name = 'Alkonost', at = 'H-6', items = {2912}, x = 54, gives = 1464},   -- Gt. Bugard Tusk

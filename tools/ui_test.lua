@@ -35,7 +35,13 @@ local function none() return {}, {} end
 ui.init({settings = settings, norm = string.lower, say = function(s) check('said: ' .. s, false) end,
     toggle_get = function() return false end, toggle_set = none, spending = require('spending'),
     is_paused = function() return false end, delve_colors = {'A'}, delves = {}, gem_names = none, gems = {}, orb_list = {},
-    orbs = {}, primer_label = function(i) return 'Ambuscade Primer Vol. ' .. i end, foes_list = none, geas_list = none,
+    orbs = {}, primer_label = function(i) return 'Ambuscade Primer Vol. ' .. i end, foes_list = none, geas_pick = none,
+    geas_list = function()
+        local each = {{name = 'First shell', need = 3, have = 3}, {name = 'Second shell', need = 2, have = 1}}
+        local function nm(name, on) return {ki = 1, name = name, picked = on, state = 'missing', text = 'needs 1 Second shell +1 more', items = each} end
+        return {{zone = 'Test zone', npc = 'Nobody', at = 'A-1', n = 2, picked = 1, shared = {},
+                 tiers = {{name = 'Tier I', picked = 1, nms = {nm('Ticked', true), nm('Unticked', false)}}}}}
+    end,
     abyssea_list = function() return {{zone = 'Abyssea - Test', id = 1, n = 60, picked = 0, ready = 0, nms = nms}} end,
     abyssea_pick = function(list, on) for _, nm in ipairs(list) do nm.picked = on end end})
 
@@ -54,6 +60,14 @@ if not ok then                                   -- the first tab needs more of 
 end
 for _, tab in ipairs({'Main', 'Curio', 'Geas Fete', 'Abyssea'}) do check('tab ' .. tab, row(1):find(tab, 1, true)) end
 check('the close button fits', row(1):find('[Close]', 1, true))
+press('Geas Fete'); press('[+]')
+local _, short = find('Unticked'); check('an unticked monster keeps the short text', short and find('+1 more'))
+check('a ticked monster lists every item', find('First shell') and find('3 of 3') and find('1 of 2'))
+do
+    local n = 0
+    for _, t in ipairs(drawn) do if t.shown and t.s:find('Second shell  ', 1, true) then n = n + 1 end end
+    check('only the ticked monster lists its items', n == 1)
+end
 press('Abyssea')
 press('[+]')
 check('every item of a pop that takes several is shown', find('have First item') and find('need Second item'))

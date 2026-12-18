@@ -3,9 +3,9 @@
 -- Part of Mog Stocker: mogstocker.lua loads it with a table of the names below (see "the jobs" there).
 --
 -- Recorded 2026-12-17 in Abyssea - Misareaux: one item traded to a ??? (an ordinary 0x036 trade), no menu and no event, and
--- the player was fighting 4 seconds later. //ms pop then popped the same monster (Avalerion, Mocking Beak), its ??? at the x
--- of the table. Not seen: a trade of several items, and a wrong item. Every ??? has the same
--- name; which one it is comes from its x position (abyssea_data.lua), as SirPopAlot does it.
+-- the player was fighting 4 seconds later. Done by the addon the same day: Avalerion (//ms pop, then
+-- walking up) and Karkatakam (two items in one trade, walking up), each ??? at the x of the table. Not seen: three items,
+-- and a wrong item. Every ??? has the same name; which one it is comes from its x position (abyssea_data.lua), as SirPopAlot does it.
 return function(ms)
     local abyssea_data, geas, norm, res = ms.abyssea_data, ms.geas, ms.norm, ms.res
     local saved_path, store = ms.saved_path, ms.store
@@ -124,9 +124,8 @@ return function(ms)
         f:close()
     end
 
-    -- Did it work? The first pop made by the addon (2026-12-17, Avalerion) did, but its item was still in the bag 5 seconds
-    -- later and gone within about a minute. The player also had a connection drop around then, so how long it normally takes
-    -- is not known; pops.log writes it down. So: wait for the monster or for the items to go, whichever is first.
+    -- Did it work? Normally the items leave the bag within a second (two pops, 2026-12-17). On the first pop the item was
+    -- still there after 5 seconds and gone within about a minute; the connection had dropped around then. So: wait for the monster or for the items to go, whichever is first.
     local FREE, GIVE_UP = 5, 60                  -- seconds: let other visits go on; stop watching
     local watching                               -- the pop being watched; a newer one replaces it
     local function is_up(name)

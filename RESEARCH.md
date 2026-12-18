@@ -44,7 +44,7 @@ afterwards), and bit 9 of parameter 3 set by the purchase. Bit 0 was set with a 
 
 Both addons skip a trade when the key item it gives is already held.
 
-## Abyssea pops (to-do)
+## Abyssea pops (built in 0.8.0, see `jobs/abyssea.lua`)
 
 `SirPopAlot` finds the right `???` by zone and rounded-down x position, since every one is named "???". 102 spots in nine
 zones, 124 different items; every item name exists in the game's resources, and 36 spots name the key item to check first.

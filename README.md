@@ -29,7 +29,7 @@ Walk up to an NPC and the addon quietly does the shopping for you: Curio Moogle 
 | Seals and orbs | Shami, Port Jeuno | Deposits your seals and crests; buys the orbs **you pick** | ✅ tested |
 | Silver Vouchers | Greyson, Lower Jeuno | Stores your Silver Vouchers, buys the 5 a month, trades in a spent Mars or Venus Orb, gets a new Venus Orb (all off until you switch them on) | ✅ spent orbs · 🧪 storing, buying vouchers and the Venus Orb not yet seen working |
 | Geas Fete | Affi, Dremi, Shiftrix | Trades for the key items of the monsters you ticked; buys a Radialens (6.13) | ✅ works in the game at Affi and Shiftrix · 🧪 most single recipes not tried yet |
-| Abyssea pops | `???` in the nine Abyssea zones | Trades the pop items for the monsters you ticked, or with `//ms pop` (6.14) | 🧪 one monster popped with `//ms pop`; walking up and pops of several items untested |
+| Abyssea pops | `???` in the nine Abyssea zones | Trades the pop items for the monsters you ticked, or with `//ms pop` (6.14) | ✅ done by the addon in Misareaux, both ways, with one and with two items; the other zones and three items untested |
 | Limbus `???` | Apollyon and Temenos | Clicks the `???` once a week for the Apollyon / Temenos Code | 🧪 built, untested |
 | Unity NM objectives | Records of Eminence (no NPC) | Objectives for the Unity NMs in your zone (all 56 ids built in) | ✅ tested |
 | Peculiar Foes | Records of Eminence (no NPC) | The monthly objective of whichever of its 15 zones you enter (all ids built in) | 🧪 built, untested |
@@ -495,7 +495,8 @@ The window and the commands change the same switches and lists, and the window r
 84 monsters in Escha - Zi'Tah, Escha - Ru'Aun and Reisenjima are popped with a key item that Affi, Dremi or Shiftrix gives
 for traded items. Tick the ones you farm in the Geas Fete tab (one by one, a tier, or a whole zone) and it shows, for each:
 
-- **key item held**, **ready to trade** (the items are in your inventory), or what is still missing;
+- **key item held**, **ready to trade** (the items are in your inventory), or what is still missing. A monster you ticked lists
+  every item with how many you have; the others name the first missing one and how many more;
 - for Tier I, the zone's shared items: any one set gives any of its twelve monsters, and you choose which;
 - whether you hold a lens. Everyone in the party needs one to pop a monster.
 

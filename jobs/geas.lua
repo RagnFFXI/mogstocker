@@ -69,7 +69,12 @@ return function(ms)
                 for k, nm in ipairs(t.nms) do
                     local state, short, full = status(z, t, nm, items, kis)
                     local on = picked[nm.ki] == true
-                    tier.nms[k] = {ki = nm.ki, name = nm.name, picked = on, state = state, text = short, full = full or short}
+                    local each                   -- still to gather, and several items: the window lists them once ticked
+                    if state == 'missing' and nm.items and #nm.items > 1 and not t.shared then
+                        each = {}
+                        for m, s in ipairs(nm.items) do each[m] = {name = item_name(s[1]), need = s[2], have = items[s[1]] or 0} end
+                    end
+                    tier.nms[k] = {ki = nm.ki, name = nm.name, picked = on, state = state, text = short, full = full or short, items = each}
                     zone.n = zone.n + 1
                     if on then
                         tier.picked, zone.picked = tier.picked + 1, zone.picked + 1
