@@ -26,14 +26,16 @@ return function(ms)
         for i, z in ipairs(abyssea_data) do
             local zone = {zone = z.zone, id = z.id, n = #z.nms, picked = 0, ready = 0, nms = {}}
             for j, nm in ipairs(z.nms) do
-                local lacking, names = {}, {}
+                local lacking, names, each = {}, {}, {}
                 for k, id in ipairs(nm.items) do
                     names[k] = item_name(id)
-                    if (items[id] or 0) < 1 then lacking[#lacking + 1] = names[k] end
+                    each[k] = {name = names[k], held = (items[id] or 0) >= 1}
+                    if not each[k].held then lacking[#lacking + 1] = names[k] end
                 end
                 local ready, on = #lacking == 0, picked[nm.name] == true
-                local short = ready and 'ready' or 'needs ' .. lacking[1] .. (#lacking > 1 and (' +%d'):format(#lacking - 1) or '')
-                zone.nms[j] = {name = nm.name, at = nm.at, picked = on, state = ready and 'ready' or 'missing', text = short,
+                local short = ready and 'ready' or #names == 1 and 'needs ' .. names[1]
+                    or ('have %d of %d items:'):format(#names - #lacking, #names)      -- the window lists them below
+                zone.nms[j] = {name = nm.name, at = nm.at, picked = on, state = ready and 'ready' or 'missing', text = short, items = each,
                                full = ready and 'ready: ' .. table.concat(names, ' + ') or 'needs ' .. table.concat(lacking, ', '),
                                ki_held = nm.gives ~= nil and kis[nm.gives] == true}
                 if on then zone.picked = zone.picked + 1 end

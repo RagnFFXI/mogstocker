@@ -214,6 +214,9 @@ function M.new(api, st)
                     rows[#rows + 1] = line({{'  '}, {check(nm.picked), f},
                         {('%-22s %-5s %s%s'):format(nm.name, nm.at, nm.text, nm.ki_held and ' *' or ''), f}},
                         nm.state == 'ready' and C.on or nm.picked and C.warn or C.off)
+                    for _, it in ipairs(#nm.items > 1 and nm.items or {}) do       -- one item: the row itself names it
+                        rows[#rows + 1] = line({{('          %-4s %s'):format(it.held and 'have' or 'need', it.name)}}, it.held and C.on or C.dim)
+                    end
                 end
             end
         end

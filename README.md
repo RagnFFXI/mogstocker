@@ -528,6 +528,7 @@ other addons that were compared with each other (see `geas_data.lua`).
 
 103 monsters in the nine Abyssea zones are popped by trading one to three items to a `???`. The Abyssea tab lists them by
 zone with their map square, shows which you can pop with the items in your inventory, and lets you tick the ones you want.
+Under a monster that takes several items, each item has its own line: `have` or `need`.
 A `*` means you already hold the key item that monster gives.
 
 - **By hand:** stand at the `???` and type `//ms pop` (or put it on a macro). It works out which monster the `???` belongs to
