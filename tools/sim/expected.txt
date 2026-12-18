@@ -1836,40 +1836,43 @@ return {_spending_off = true, geas_trade = true, radialens = true}
 [  31.00] chat: [Mog Stocker] Trading Ctrice. Tailmeat + Quiv. Eft Egg to the ??? for Alectryon.
 [  31.00] out 0x036 Item Count 1=1 Item Count 2=1 Item Index 1=1 Item Index 2=2 Number of Items=2 Target=16961001 Target Index=601
 [  31.00] world: a monster appears
-[  36.00] chat: [Mog Stocker] Popped Alectryon.
+[  43.00] world: the items leave the bag
+[  43.00] chat: [Mog Stocker] Popped Alectryon.
 [ 106.00] run false
 [ 106.00] chat: [Mog Stocker] Trading Ctrice. Tailmeat + Quiv. Eft Egg to the ??? for Alectryon.
-[ 106.00] out 0x036 Item Count 1=1 Item Count 2=1 Item Index 1=1 Item Index 2=2 Number of Items=2 Target=16961001 Target Index=601
+[ 106.00] out 0x036 Item Count 1=1 Item Count 2=1 Item Index 1=3 Item Index 2=4 Number of Items=2 Target=16961001 Target Index=601
 [ 106.00] world: not taken
-[ 111.00] chat: [Mog Stocker] The ??? did not take the items for Alectryon. You still have them.
-[ 165.00] command: //ms pop gancanagh
-[ 165.00] chat: [Mog Stocker] This is the ??? for Alectryon, not Gancanagh.
-[ 165.00] command: //ms pop
-[ 165.00] run false
-[ 165.00] chat: [Mog Stocker] Trading Ctrice. Tailmeat + Quiv. Eft Egg to the ??? for Alectryon.
-[ 165.00] out 0x036 Item Count 1=1 Item Count 2=1 Item Index 1=1 Item Index 2=2 Number of Items=2 Target=16961001 Target Index=601
-[ 165.00] world: a monster appears
-[ 170.00] chat: [Mog Stocker] Popped Alectryon.
-[ 175.00] command: //ms pop
-[ 175.00] chat: [Mog Stocker] No ??? within reach.
-[ 175.00] command: //ms pop
-[ 175.00] chat: [Mog Stocker] Alectryon takes Ctrice. Tailmeat + Quiv. Eft Egg, and you do not have all of it in your inventory.
-[ 175.00] command: //ms pop
-[ 175.00] chat: [Mog Stocker] This ??? is not one I know. If it is a pop that takes items: //ms pop <monster>.
-[ 175.00] command: //ms pop abas
-[ 175.00] run false
-[ 175.00] chat: [Mog Stocker] Trading Eft Egg to the ??? for Abas.
-[ 175.00] out 0x036 Item Count 1=1 Item Index 1=1 Number of Items=1 Target=16961001 Target Index=601
-[ 175.00] world: a monster appears
-[ 180.00] chat: [Mog Stocker] Popped Abas.
-[ 185.00] zone change: Sim nowhere
-[ 185.00] command: //ms pop
-[ 185.00] chat: [Mog Stocker] //ms pop works in the nine Abyssea zones.
+[ 166.00] chat: [Mog Stocker] Could not confirm the pop of Alectryon: no monster seen, and its items are still in your inventory.
+[ 195.00] command: //ms pop gancanagh
+[ 195.00] chat: [Mog Stocker] This is the ??? for Alectryon, not Gancanagh.
+[ 195.00] command: //ms pop
+[ 195.00] run false
+[ 195.00] chat: [Mog Stocker] Trading Ctrice. Tailmeat + Quiv. Eft Egg to the ??? for Alectryon.
+[ 195.00] out 0x036 Item Count 1=1 Item Count 2=1 Item Index 1=3 Item Index 2=4 Number of Items=2 Target=16961001 Target Index=601
+[ 195.00] world: a monster appears
+[ 196.00] chat: [Mog Stocker] Popped Alectryon.
+[ 207.00] world: the items leave the bag
+[ 225.00] command: //ms pop
+[ 225.00] chat: [Mog Stocker] No ??? within reach.
+[ 225.00] command: //ms pop
+[ 225.00] chat: [Mog Stocker] Alectryon takes Ctrice. Tailmeat + Quiv. Eft Egg, and you do not have all of it in your inventory.
+[ 225.00] command: //ms pop
+[ 225.00] chat: [Mog Stocker] This ??? is not one I know. If it is a pop that takes items: //ms pop <monster>.
+[ 225.00] command: //ms pop abas
+[ 225.00] run false
+[ 225.00] chat: [Mog Stocker] Trading Eft Egg to the ??? for Abas.
+[ 225.00] out 0x036 Item Count 1=1 Item Index 1=1 Number of Items=1 Target=16961001 Target Index=601
+[ 225.00] world: a monster appears
+[ 237.00] world: the items leave the bag
+[ 237.00] chat: [Mog Stocker] Popped Abas.
+[ 255.00] zone change: Sim nowhere
+[ 255.00] command: //ms pop
+[ 255.00] chat: [Mog Stocker] //ms pop works in the nine Abyssea zones.
 ---- pops.log
-2025-12-10 20:53:56 popped Abyssea - Tahrongi Alectryon table x=-41 ???: index=601 x=-40.6 y=10.0 z=0.0
-2025-12-10 20:55:11 not taken Abyssea - Tahrongi Alectryon table x=-41 ???: index=601 x=-40.6 y=10.0 z=0.0
-2025-12-10 20:56:10 popped Abyssea - Tahrongi Alectryon table x=-41 ???: index=601 x=-40.6 y=10.0 z=0.0
-2025-12-10 20:56:20 popped Abyssea - Tahrongi Abas table x=403 ???: index=601 x=9999.0 y=10.0 z=0.0
+2025-12-10 20:54:03 popped Abyssea - Tahrongi Alectryon table x=-41 ???: index=601 x=-40.6 y=10.0 z=0.0 (items gone after 12 s)
+2025-12-10 20:56:06 not confirmed Abyssea - Tahrongi Alectryon table x=-41 ???: index=601 x=-40.6 y=10.0 z=0.0 (no monster seen, items still held)
+2025-12-10 20:56:36 popped Abyssea - Tahrongi Alectryon table x=-41 ???: index=601 x=-40.6 y=10.0 z=0.0 (monster seen after 1 s)
+2025-12-10 20:57:17 popped Abyssea - Tahrongi Abas table x=403 ???: index=601 x=9999.0 y=10.0 z=0.0 (items gone after 12 s)
 ---- abyssea.lua
 return {["Alectryon"] = true}
 ---- toggles.lua

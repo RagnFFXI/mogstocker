@@ -1005,12 +1005,18 @@ add('abyssea_pop', function(sim)
     local x = {}
     for _, z in ipairs(data) do for _, nm in ipairs(z.nms) do x[nm.name] = nm.x end end
     local spot = sim.add_mob({id = 16961001, index = 601, name = '???', dist = 3, x = x.Alectryon + 0.4, y = 10, z = 0})
-    local takes = true
+    local takes, monster = true, false
     sim.on_outgoing = function(id, f)
         if id ~= 0x036 then return end
         if not takes then sim.note('world: not taken'); return end
-        for i = 1, f['Number of Items'] do sim.take_slot(f['Item Index ' .. i], f['Item Count ' .. i]) end
+        -- as in the game on 2026-12-17: the monster is there at once, the items leave the bag only later
+        coroutine.schedule(function()
+            for i = 1, f['Number of Items'] do sim.take_slot(f['Item Index ' .. i], f['Item Count ' .. i]) end
+            sim.note('world: the items leave the bag')
+        end, 12)
         spot.valid_target = false
+        if monster then sim.add_mob({id = 16961002, index = 602, name = 'Alectryon', dist = 4, is_npc = true, hpp = 100}) end
+        monster = false
         sim.note('world: a monster appears')
     end
     sim.files({['abyssea.lua'] = 'return {["Alectryon"] = true}'})
@@ -1028,17 +1034,17 @@ add('abyssea_pop', function(sim)
     sim.world.me = {x = 40, y = 0}; spot.valid_target = false
     sim.run(5)
     sim.world.me = {x = 0, y = 0}; spot.valid_target = true; takes = false
-    sim.run(60)                                                   -- walked up again; not taken: said once
-    takes = true
+    sim.run(90)                                                   -- walked up again; not taken: said once
+    takes, monster = true, true
     sim.command('pop gancanagh')                                  -- wrong spot
     sim.command('pop')                                            -- by hand
-    sim.run(10)
+    sim.run(30)
     sim.command('pop')                                            -- no ??? now
     spot.valid_target = true
     sim.command('pop')                                            -- no items now
     spot.x = 9999
     sim.command('pop'); sim.put_item('Eft Egg', 1); sim.command('pop abas')
-    sim.run(10)
+    sim.run(30)
     sim.zone_to('Sim nowhere'); sim.command('pop')
 end)
 add('abyssea_list', function(sim)

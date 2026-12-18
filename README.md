@@ -29,7 +29,7 @@ Walk up to an NPC and the addon quietly does the shopping for you: Curio Moogle 
 | Seals and orbs | Shami, Port Jeuno | Deposits your seals and crests; buys the orbs **you pick** | ✅ tested |
 | Silver Vouchers | Greyson, Lower Jeuno | Stores your Silver Vouchers, buys the 5 a month, trades in a spent Mars or Venus Orb, gets a new Venus Orb (all off until you switch them on) | ✅ spent orbs · 🧪 storing, buying vouchers and the Venus Orb not yet seen working |
 | Geas Fete | Affi, Dremi, Shiftrix | Trades for the key items of the monsters you ticked; buys a Radialens (6.13) | ✅ works in the game at Affi and Shiftrix · 🧪 most single recipes not tried yet |
-| Abyssea pops | `???` in the nine Abyssea zones | Trades the pop items for the monsters you ticked, or with `//ms pop` (6.14) | 🧪 built from a recording, untested |
+| Abyssea pops | `???` in the nine Abyssea zones | Trades the pop items for the monsters you ticked, or with `//ms pop` (6.14) | 🧪 one monster popped with `//ms pop`; walking up and pops of several items untested |
 | Limbus `???` | Apollyon and Temenos | Clicks the `???` once a week for the Apollyon / Temenos Code | 🧪 built, untested |
 | Unity NM objectives | Records of Eminence (no NPC) | Objectives for the Unity NMs in your zone (all 56 ids built in) | ✅ tested |
 | Peculiar Foes | Records of Eminence (no NPC) | The monthly objective of whichever of its 15 zones you enter (all ids built in) | 🧪 built, untested |
@@ -536,7 +536,8 @@ A `*` means you already hold the key item that monster gives.
   with the items. Once per visit: it does not pop there again until you have walked 20 yalms away. It waits while you
   are weakened, fighting, in a menu or typing.
 - **The monster appears at once**, so be ready before you walk up.
-- Every pop is written to `pops.log`.
+- It says "Popped" once the monster is there or the items have left your inventory. If neither happens within a minute it
+  says it could not confirm the pop. Every pop is written to `pops.log`.
 - Monsters popped with key items are left out on purpose: that is already one click at the `???`.
 
 ---

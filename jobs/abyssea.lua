@@ -3,7 +3,8 @@
 -- Part of Mog Stocker: mogstocker.lua loads it with a table of the names below (see "the jobs" there).
 --
 -- Recorded 2026-12-17 in Abyssea - Misareaux: one item traded to a ??? (an ordinary 0x036 trade), no menu and no event, and
--- the player was fighting 4 seconds later. Not recorded: a trade of several items, and a wrong item. Every ??? has the same
+-- the player was fighting 4 seconds later. //ms pop then popped the same monster (Avalerion, Mocking Beak), its ??? at the x
+-- of the table. Not seen: a trade of several items, and a wrong item. Every ??? has the same
 -- name; which one it is comes from its x position (abyssea_data.lua), as SirPopAlot does it.
 return function(ms)
     local abyssea_data, geas, norm, res = ms.abyssea_data, ms.geas, ms.norm, ms.res
@@ -112,13 +113,50 @@ return function(ms)
     local last_pop                               -- where the player stood at the last pop: {x, y}
     windower.register_event('zone change', function() last_pop = nil end)
 
-    local function note(nm, npc, ok)             -- pops.log: to check the positions and the items against the table
+    local function note(nm, npc, how)           -- pops.log: to check the positions and the items against the table
         local f = io.open(windower.addon_path .. 'pops.log', 'a')
         if not f then return end
-        f:write(('%s %s %s %s table x=%s ???: index=%s x=%.1f y=%.1f z=%.1f\n'):format(os.date('%Y-%m-%d %H:%M:%S'),
-            ok and 'popped' or 'not taken', tostring(zone_name()), nm.name, tostring(nm.x), tostring(npc.index),
-            npc.x or 0, npc.y or 0, npc.z or 0))
+        f:write(('%s %s %s %s table x=%s ???: index=%s x=%.1f y=%.1f z=%.1f (%s)\n'):format(os.date('%Y-%m-%d %H:%M:%S'),
+            how and 'popped' or 'not confirmed', tostring(zone_name()), nm.name, tostring(nm.x), tostring(npc.index),
+            npc.x or 0, npc.y or 0, npc.z or 0, how or 'no monster seen, items still held'))
         f:close()
+    end
+
+    -- Did it work? The first pop made by the addon (2026-12-17, Avalerion) did, but its item was still in the bag 5 seconds
+    -- later and gone within about a minute. The player also had a connection drop around then, so how long it normally takes
+    -- is not known; pops.log writes it down. So: wait for the monster or for the items to go, whichever is first.
+    local FREE, GIVE_UP = 5, 60                  -- seconds: let other visits go on; stop watching
+    local watching                               -- the pop being watched; a newer one replaces it
+    local function is_up(name)
+        for _, m in pairs(windower.ffxi.get_mob_array()) do
+            if m.valid_target and (m.hpp or 0) > 0 and norm(m.name or '') == norm(name) then return true end
+        end
+    end
+    local function watch(b, nm, npc, before)
+        local start, zone, left = os.time(), zone_name(), {}
+        watching = b
+        local function look()
+            if watching ~= b or b.menu then return end
+            local waited = os.time() - start
+            if state.busy == b and waited >= FREE then state.busy = nil end
+            if zone_name() ~= zone then watching = nil; return end
+            local gone = true
+            for i, id in ipairs(nm.items) do
+                local n = count(id)                              -- against the last look: a new one may be picked up meanwhile
+                if n < before[i] then left[i] = true end
+                before[i] = n
+                if not left[i] then gone = false end
+            end
+            local how = gone and 'items gone' or is_up(nm.name) and 'monster seen'
+            if not how and waited < GIVE_UP then coroutine.schedule(look, 1); return end
+            watching = nil
+            if state.busy == b then state.busy = nil end
+            say(how and ('Popped %s.'):format(nm.name)
+                or ('Could not confirm the pop of %s: no monster seen, and its items are still in your inventory.'):format(nm.name))
+            note(nm, npc, how and ('%s after %d s'):format(how, waited))
+            if state.refresh then state.refresh() end
+        end
+        coroutine.schedule(look, 1)
     end
 
     local function pop(nm, npc, stacks)
@@ -130,16 +168,7 @@ return function(ms)
         windower.ffxi.run(false)
         say(('Trading %s to the ??? for %s.'):format(table.concat(names, ' + '), nm.name))
         send_trade_multi(npc, stacks)
-        coroutine.schedule(function()
-            if state.busy ~= b or b.menu then return end
-            state.busy = nil
-            local taken = true
-            for i, id in ipairs(nm.items) do if count(id) >= before[i] then taken = false end end
-            say(taken and ('Popped %s.'):format(nm.name)
-                or ('The ??? did not take the items for %s. You still have them.'):format(nm.name))
-            note(nm, npc, taken)
-            if state.refresh then state.refresh() end
-        end, 5)
+        watch(b, nm, npc, before)
     end
     job_kinds.abyssea_pop = {
         recorded = function() return true end,
