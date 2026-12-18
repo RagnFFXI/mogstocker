@@ -257,6 +257,33 @@ function sim.outgoing(id, fields)
     dispatch('outgoing chunk', id, data, data, false, false)
 end
 
+-- another addon puts an inventory slot away (as Steward does: an injected 0x029); false if our addon blocked it
+function sim.other_addon_puts(slot, to_bag)
+    local s = bag(0)[slot]
+    if not s then return end
+    local id, count = s.id, s.count
+    packet_n = packet_n + 1
+    local data = ('other-%d'):format(packet_n)
+    parsed[data] = {['Count'] = count, ['Bag'] = 0, ['Target Bag'] = to_bag, ['Current Index'] = slot, ['Target Index'] = 0x52}
+    local blocked = dispatch('outgoing chunk', 0x029, data, data, true, false) == true
+    note('other addon: puts %d %s in bag %d%s', count, res.items[id].en, to_bag, blocked and ': BLOCKED' or '')
+    if blocked then return false end
+    coroutine.schedule(function()
+        if bag(0)[slot] and bag(0)[slot].id == id then sim.take_slot(slot, count); sim.put_item(res.items[id].en, count, to_bag) end
+    end, 0.2)
+    return true
+end
+-- one that sorts everything out of the inventory, a slot every `every` seconds, until sim.world.sorting is off
+function sim.other_addon_sorts(every, to_bag)
+    sim.world.sorting = true
+    local function step()
+        if not sim.world.sorting then return end
+        for i = 1, 80 do if bag(0)[i] then sim.other_addon_puts(i, to_bag); break end end
+        coroutine.schedule(step, every)
+    end
+    coroutine.schedule(step, every)
+end
+
 -- the player logs in (again): the addon gets its login event
 function sim.login()
     note('login')

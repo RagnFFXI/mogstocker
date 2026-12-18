@@ -208,7 +208,8 @@ return function(ms)
         end
     end)
 
-    windower.register_event('outgoing chunk', function(id, data, modified, injected)
+    windower.register_event('outgoing chunk', function(id, data, modified, injected, blocked)
+        if id == 0x029 and not blocked and ms.bag_move(packets.parse('outgoing', data), injected) then return true end
         if id == 0x10C and state.learning and not injected then
             unm.learned(packets.parse('outgoing', data)['RoE Quest'])
         end

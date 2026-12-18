@@ -1865,6 +1865,50 @@ return {_spending_off = true, geas_trade = true, other_bags = true}
 return {[2917] = true}
 ---- toggles.lua
 return {_spending_off = true, geas_trade = true, other_bags = true}
+==== bags_sorter_geas
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Moving 5 Ayapec's Shell from your sack.
+[   1.00] move: 5 from bag 6 slot 1
+[   1.75] other addon: puts 12 Ashweed in bag 5
+[   2.00] chat: [Mog Stocker] Trading 5 Ayapec's Shell to Affi for Ionos. Hold still for a moment.
+[   2.00] out 0x036 Item Count 1=5 Item Index 1=1 Number of Items=1 Target=17957449 Target Index=585
+[   2.50] chat: [Mog Stocker] Kept Ayapec's Shell in your inventory: another addon wanted to put it away during the trade.
+[   2.50] other addon: puts 5 Ayapec's Shell in bag 5: BLOCKED
+[   2.50] in  0x034 Menu ID=9703 NPC=17957449 Zone=288 params=2096138,0,0
+[   2.50]     (the addon suppressed it)
+[   3.00] out 0x05B Automated Message=false Menu ID=9703 Option Index=256 Target=17957449 Target Index=585 Zone=288 _unknown1=0
+[   3.00] chat: [Mog Stocker] Got the key item for Ionos.
+[   3.25] other addon: puts 12 Ashweed in bag 5
+[   4.00] other addon: puts 12 Ashweed in bag 5
+[   4.00] chat: [Mog Stocker] Something else is moving items between your bags; the trade waits until it is done.
+[   4.75] other addon: puts 12 Ashweed in bag 5
+[   8.00] run false
+[   8.00] chat: [Mog Stocker] Moving 5 Riftborn Boulder from your sack.
+[   8.00] move: 5 from bag 6 slot 2
+[  10.00] chat: [Mog Stocker] Trading 5 Riftborn Boulder to Affi for Fleetstalker. Hold still for a moment.
+[  10.00] out 0x036 Item Count 1=5 Item Index 1=1 Number of Items=1 Target=17957449 Target Index=585
+[  13.00] chat: [Mog Stocker] Got the key item for Fleetstalker.
+[  41.50] other addon: puts 12 Ashweed in bag 5
+---- geas.lua
+return {[2911] = true, [2917] = true}
+---- toggles.lua
+return {_spending_off = true, geas_trade = true, other_bags = true}
+==== bags_sorter_abyssea
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Trading Ctrice. Tailmeat + Quiv. Eft Egg to the ??? for Alectryon.
+[   1.00] out 0x036 Item Count 1=1 Item Count 2=1 Item Index 1=1 Item Index 2=2 Number of Items=2 Target=16961001 Target Index=601
+[   4.00] chat: [Mog Stocker] Kept Ctrice. Tailmeat in your inventory: another addon wanted to put it away during the trade.
+[   4.00] other addon: puts 1 Ctrice. Tailmeat in bag 6: BLOCKED
+[   5.00] other addon: puts 1 Ctrice. Tailmeat in bag 6: BLOCKED
+[   6.00] other addon: puts 1 Ctrice. Tailmeat in bag 6
+[   7.00] other addon: puts 1 Quiv. Eft Egg in bag 6
+[  61.00] chat: [Mog Stocker] Could not confirm the pop of Alectryon: no monster seen, and you still have its items.
+---- pops.log
+2025-12-10 20:54:21 not confirmed Abyssea - Tahrongi Alectryon table x=-41 ???: index=601 x=-40.6 y=10.0 z=0.0 (no monster seen, items still held)
+---- abyssea.lua
+return {["Alectryon"] = true}
+---- toggles.lua
+return {_spending_off = true, abyssea_pop = true}
 ==== bags_abyssea
 [  10.00] command: //ms pop
 [  10.00] chat: [Mog Stocker] Alectryon takes Ctrice. Tailmeat + Quiv. Eft Egg (in your sack), and you do not have all of it in your inventory. To use your other bags too: //ms toggle other_bags on
@@ -1974,7 +2018,7 @@ return {
 [ 106.00] chat: [Mog Stocker] Trading Ctrice. Tailmeat + Quiv. Eft Egg to the ??? for Alectryon.
 [ 106.00] out 0x036 Item Count 1=1 Item Count 2=1 Item Index 1=3 Item Index 2=4 Number of Items=2 Target=16961001 Target Index=601
 [ 106.00] world: not taken
-[ 166.00] chat: [Mog Stocker] Could not confirm the pop of Alectryon: no monster seen, and its items are still in your inventory.
+[ 166.00] chat: [Mog Stocker] Could not confirm the pop of Alectryon: no monster seen, and you still have its items.
 [ 195.00] command: //ms pop gancanagh
 [ 195.00] chat: [Mog Stocker] This is the ??? for Alectryon, not Gancanagh.
 [ 195.00] command: //ms pop

@@ -4,11 +4,17 @@
 -- Part of Mog Stocker: mogstocker.lua loads it with a table of the names below (see "the jobs" there).
 --
 -- The move is Windower's own windower.ffxi.get_item(bag, slot, count), as its craft addon uses it (there with whole stacks).
+-- Other addons move items too (Steward sorts the bags whenever the player stands idle), so:
+--   * settled(): no trade starts until nobody else has moved an item for QUIET seconds;
+--   * protect(): while a trade is under way, another addon's move of one of its items out of the inventory is blocked.
+--     Only moves marked as injected: what the player moves by hand always goes through.
+--
 -- A recipe here is a list of {item id, how many}. Safe, storage and locker only open in a Mog House; wardrobes hold gear.
 return function(ms)
     local res, say, state, toggle_on, tradable = ms.res, ms.say, ms.state, ms.toggle_on, ms.tradable
 
     local BAGS = {{id = 6, name = 'sack'}, {id = 5, name = 'satchel'}, {id = 7, name = 'case'}}
+    local QUIET = 3                              -- Steward's moves are 0.6 to 3 seconds apart
     local PATIENCE = 6                           -- seconds to wait for moved items to arrive (a visit times out after 15)
 
     local function on() return toggle_on('other_bags') == true end
@@ -86,6 +92,44 @@ return function(ms)
         return moves ~= nil
     end
 
+    local ours = {}                              -- ['bag:slot'] = when we asked for a move out of it
+    local other_move, told = -QUIET, -60         -- os.clock() of the last move that was not ours; when the player was told
+    local guarded                                -- {visit, ids = {[item id] = true}}
+
+    local function protect(visit, recipe)
+        local ids = {}
+        for _, r in ipairs(recipe) do ids[r[1]] = true end
+        guarded = {visit = visit, ids = ids}
+    end
+
+    -- true when the bags have been left alone long enough; if not, the player is told why the trade waits (once a minute)
+    local function settled(what)
+        local now = os.clock()
+        if now - other_move >= QUIET then return true end
+        if now - told >= 60 then
+            told = now
+            say(('Something else is moving items between your bags; %s waits until it is done.'):format(what))
+        end
+        return false
+    end
+
+    -- every move the game is asked for (0x029), whoever asked. Returns true to block it.
+    local function moving(p, injected)
+        local bag, slot = p['Bag'], p['Current Index']
+        local key = tostring(bag) .. ':' .. tostring(slot)
+        if ours[key] and os.clock() - ours[key] < 2 then ours[key] = nil; return false end
+        other_move = os.clock()
+        if not injected or bag ~= 0 or not guarded or state.busy ~= guarded.visit then return false end
+        local it = (windower.ffxi.get_items(0) or {})[slot]
+        if not it or not guarded.ids[it.id] then return false end
+        if not guarded.said then
+            guarded.said = true
+            local item = res.items[it.id]
+            say(('Kept %s in your inventory: another addon wanted to put it away during the trade.'):format(item and item.en or 'an item'))
+        end
+        return true
+    end
+
     -- move what is missing, then call done(true) once it has arrived, or done(false) after PATIENCE seconds
     local function fetch(recipe, done)
         coroutine.schedule(function()
@@ -97,6 +141,7 @@ return function(ms)
                 local item, there = res.items[m.id], (windower.ffxi.get_items(m.bag.id) or {})[m.slot]
                 if there and there.id == m.id then       -- the player may have sorted that bag since
                     say(('Moving %d %s from your %s.'):format(m.count, item and item.en or 'item ' .. m.id, m.bag.name))
+                    ours[m.bag.id .. ':' .. m.slot] = os.clock()
                     windower.ffxi.get_item(m.bag.id, m.slot, m.count)
                     coroutine.sleep(0.5)
                 end
@@ -111,5 +156,5 @@ return function(ms)
         end, 0)
     end
 
-    return {on = on, others = others, can_supply = can_supply, fetch = fetch}
+    return {on = on, others = others, can_supply = can_supply, fetch = fetch, protect = protect, settled = settled, moving = moving}
 end

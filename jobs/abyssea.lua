@@ -117,6 +117,11 @@ return function(ms)
         return recipe
     end
     local function count(id) return (geas.held())[id] or 0 end
+    -- in any bag that opens here: an item that was only put away (by Steward, say) was not taken by the ???
+    local function anywhere(id)
+        local o = bags.others()[id]
+        return count(id) + (o and o.n or 0)
+    end
 
     local function my_place()
         local me = windower.ffxi.get_mob_by_target and windower.ffxi.get_mob_by_target('me')
@@ -153,7 +158,7 @@ return function(ms)
             if zone_name() ~= zone then watching = nil; return end
             local gone = true
             for i, id in ipairs(nm.items) do
-                local n = count(id)                              -- against the last look: a new one may be picked up meanwhile
+                local n = anywhere(id)                           -- against the last look: a new one may be picked up meanwhile
                 if n < before[i] then left[i] = true end
                 before[i] = n
                 if not left[i] then gone = false end
@@ -163,7 +168,7 @@ return function(ms)
             watching = nil
             if state.busy == b then state.busy = nil end
             say(how and ('Popped %s.'):format(nm.name)
-                or ('Could not confirm the pop of %s: no monster seen, and its items are still in your inventory.'):format(nm.name))
+                or ('Could not confirm the pop of %s: no monster seen, and you still have its items.'):format(nm.name))
             note(nm, npc, how and ('%s after %d s'):format(how, waited))
             if state.refresh then state.refresh() end
         end
@@ -172,9 +177,10 @@ return function(ms)
 
     local function pop(nm, npc, stacks)
         local names, before = {}, {}
-        for i, id in ipairs(nm.items) do names[i] = item_name(id); before[i] = count(id) end
+        for i, id in ipairs(nm.items) do names[i] = item_name(id); before[i] = anywhere(id) end
         local b = {npc = npc, job = {kind = 'abyssea_pop', label = nm.name}, key = 'abyssea', alive = os.time()}
         state.busy = b
+        bags.protect(b, recipe_for(nm))
         last_pop = my_place() or {}
         windower.ffxi.run(false)
         say(('Trading %s to the ??? for %s.'):format(table.concat(names, ' + '), nm.name))
@@ -197,11 +203,13 @@ return function(ms)
     -- pop it with what the inventory holds, or move the rest there first (switch other_bags); false if the items are not there
     local function start(nm, npc)
         local stacks = stacks_for(nm)
+        if not stacks and not bags.can_supply(recipe_for(nm), nm.name) then return false end
+        if not bags.settled('the pop') then return true end
         if stacks then pop(nm, npc, stacks); return true end
-        if not bags.can_supply(recipe_for(nm), nm.name) then return false end
         local b = {npc = npc, job = {kind = 'abyssea_pop', label = nm.name}, key = 'abyssea', alive = os.time()}
         state.busy = b
         last_pop = my_place() or {}              -- whatever happens, not again by itself before the player walks away
+        bags.protect(b, recipe_for(nm))
         bags.fetch(recipe_for(nm), function(ok)
             if state.busy ~= b then return end
             state.busy = nil

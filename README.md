@@ -556,6 +556,9 @@ or case**, and only that much: 4 shells in your inventory and 12 in your sack me
 - It needs a free inventory slot for each stack it moves. Without room it says so and moves nothing.
 - If the items have not arrived after a few seconds, nothing is traded.
 - Safe, storage and locker only open in a Mog House, and wardrobes hold gear: none of them is used.
+- **With addons that sort your bags (Steward and the like):** for Geas Fete and Abyssea, whether the switch is on or off, no trade
+  starts until nothing else has moved an item for 3 seconds, and during a trade another addon cannot put that trade's items
+  away (it can again as soon as the trade is over). What you move by hand is never blocked.
 - It is for Geas Fete and Abyssea only. Everything else still trades from your inventory.
 
 ---

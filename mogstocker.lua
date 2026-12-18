@@ -1,7 +1,7 @@
 -- Mog Stocker. Copyright (c) 2026, RagnAsura. BSD 3-Clause License: see LICENSE.
 _addon.name     = 'mogstocker'
 _addon.author   = 'RagnAsura'
-_addon.version  = '0.10.0'
+_addon.version  = '0.10.1'
 _addon.commands = {'mogstocker', 'ms', 'restock', 'rs'}
 
 require('luau')
@@ -585,7 +585,7 @@ require('mogstocker_events')({
     observe_timer_kis = observe_timer_kis, run_steps = run_steps, say = say, send_choice = send_choice,
     send_poke = send_poke, shop_buy = shop_buy, shop_choose = shop_choose, state = state, tick = tick,
     timer_reminders = timer_reminders, timer_reported = timer_reported, u32 = u32, unm = unm, unm_tick = unm.tick,
-    roe_tick = primers.tick, foes = foes, abyssea_tick = abyssea.tick, res = res, zone_name = zone_name})
+    roe_tick = primers.tick, foes = foes, abyssea_tick = abyssea.tick, bag_move = bags.moving, res = res, zone_name = zone_name})
 
 ----------------------------------------------------------------------
 -- commands

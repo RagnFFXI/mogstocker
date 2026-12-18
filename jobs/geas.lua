@@ -233,9 +233,10 @@ return function(ms)
 
     job_kinds.geas_pop = {
         recorded = function() return true end,
-        needed = function(entry) return next_pop(entry.zones[1]) ~= nil end,
+        needed = function(entry) return next_pop(entry.zones[1]) ~= nil and bags.settled('the trade') end,
         open = function(b)
             b.pop = next_pop(b.entry.zones[1])
+            bags.protect(b, b.pop.recipe)
             if b.pop.stacks then return trade(b) end
             bags.fetch(b.pop.recipe, function(ok)
                 if state.busy ~= b then return end

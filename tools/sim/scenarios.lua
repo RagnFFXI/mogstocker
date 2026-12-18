@@ -1011,6 +1011,32 @@ add('bags_move_lost', function(sim)
     sim.start()
     sim.run(100)                                                  -- the items never come: no trade, said once
 end)
+add('bags_sorter_geas', function(sim)                             -- another addon sorts while the trades want to run
+    affi(sim, {silt = 0})
+    sim.files({['geas.lua'] = 'return {[2911] = true, [2917] = true}', ['toggles.lua'] = 'return {_spending_off = true, geas_trade = true, other_bags = true}'})
+    sim.put_item("Ayapec's Shell", 12, 6); sim.put_item('Riftborn Boulder', 12, 6)
+    for _ = 1, 4 do sim.put_item('Ashweed', 12) end
+    sim.start()
+    sim.run(0.9)
+    sim.world.move_delay = 2
+    sim.other_addon_sorts(0.7, 5)                                 -- starts just as the first trade does
+    sim.run(40)
+    sim.put_item('Ashweed', 12); sim.run(1); sim.world.sorting = false
+    sim.run(60)
+end)
+add('bags_sorter_abyssea', function(sim)                          -- the ??? does not take the item, and a sorter puts it away
+    sim.add_item(2923, 'Ctrice. Tailmeat', 1); sim.add_item(2949, 'Quiv. Eft Egg', 1)
+    sim.world.zone = 'Abyssea - Tahrongi'
+    local x
+    for _, z in ipairs(dofile(arg[1] .. '/abyssea_data.lua')) do for _, nm in ipairs(z.nms) do if nm.name == 'Alectryon' then x = nm.x end end end
+    sim.add_mob({id = 16961001, index = 601, name = '???', dist = 3, x = x + 0.4, y = 10, z = 0})
+    sim.files({['abyssea.lua'] = 'return {["Alectryon"] = true}', ['toggles.lua'] = 'return {_spending_off = true, abyssea_pop = true}'})
+    sim.put_item('Ctrice. Tailmeat', 1); sim.put_item('Quiv. Eft Egg', 1)
+    sim.start()
+    sim.run(3)
+    sim.other_addon_sorts(1, 6)
+    sim.run(90)                                                   -- put away is not popped
+end)
 add('bags_abyssea', function(sim)
     sim.add_item(2923, 'Ctrice. Tailmeat', 1); sim.add_item(2949, 'Quiv. Eft Egg', 1)
     sim.world.zone = 'Abyssea - Tahrongi'
