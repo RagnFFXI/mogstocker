@@ -166,6 +166,7 @@ function M.new(api, st)
         rows[#rows + 1] = line({{'GEAS FETE: tick the monsters you farm  '}, {'[Refresh]', function() end}}, C.head)
         rows[#rows + 1] = line({{'Lens: ' .. (lens or 'none held (needed to pop a monster)')}}, lens and C.on or C.warn)
         rows[#rows + 1] = toggle_row('geas_trade', 'Trade for the monsters ticked below', true)
+        rows[#rows + 1] = toggle_row('other_bags', 'Use items from my other bags', true)
         rows[#rows + 1] = toggle_row('radialens', 'Keep a Radialens', true)
         for i, z in ipairs(zones) do
             local every = {}
@@ -178,7 +179,7 @@ function M.new(api, st)
                 rows[#rows + 1] = line({{'  '}, shared_button, {'shared items: any one set gives any Tier I', shared_button[2]}}, C.dim)
                 if show then
                     for _, s in ipairs(z.shared) do
-                        rows[#rows + 1] = line({{('        %d %-18s have %d'):format(s.need, s.name, s.have)}},
+                        rows[#rows + 1] = line({{('        %d %-18s have %d %s'):format(s.need, s.name, s.have, s.more or '')}},
                             s.have >= s.need and C.on or C.off)
                     end
                 end
@@ -188,10 +189,10 @@ function M.new(api, st)
                         local f = function() api.geas_pick({nm}, not nm.picked) end
                         local each = nm.picked and nm.items or nil           -- ticked: every item; otherwise 'X 1 of 5 +1 more'
                         rows[#rows + 1] = line({{'  '}, {check(nm.picked), f},
-                            {('%-24s %s'):format(nm.name, each and 'needs:' or nm.text), f}},
+                            {('%-24s %s'):format(nm.name, each and nm.state == 'missing' and 'needs:' or nm.text), f}},
                             nm.state ~= 'missing' and C.on or nm.picked and C.warn or C.off)
                         for _, it in ipairs(each or {}) do
-                            rows[#rows + 1] = line({{('          %-24s %d of %d'):format(it.name, it.have, it.need)}}, it.have >= it.need and C.on or C.dim)
+                            rows[#rows + 1] = line({{('          %-22s %d of %d %s'):format(it.name, it.have, it.need, it.more or '')}}, it.have >= it.need and C.on or C.dim)
                         end
                     end
                 end
@@ -208,6 +209,7 @@ function M.new(api, st)
         rows[#rows + 1] = line({{'ABYSSEA: pops that take items  '}, {'[Refresh]', function() end}}, C.head)
         rows[#rows + 1] = toggle_row('abyssea_pop', 'Pop the monsters ticked below', true)
         rows[#rows + 1] = line({{'      when you walk up to their ???. By hand: //ms pop'}}, C.dim)
+        rows[#rows + 1] = toggle_row('other_bags', 'Use items from my other bags', true)
         for i, z in ipairs(api.abyssea_list()) do
             local open, button = opener('abyssea' .. i, false)
             rows[#rows + 1] = line(all_none({button, {('%-11s'):format((z.zone:gsub('^Abyssea %- ', ''))), button[2]},
@@ -219,8 +221,9 @@ function M.new(api, st)
                     rows[#rows + 1] = line({{'  '}, {check(nm.picked), f},
                         {('%-22s %-5s %s%s'):format(nm.name, nm.at, nm.text, nm.ki_held and ' *' or ''), f}},
                         nm.state == 'ready' and C.on or nm.picked and C.warn or C.off)
-                    for _, it in ipairs(#nm.items > 1 and nm.items or {}) do       -- one item: the row itself names it
-                        rows[#rows + 1] = line({{('          %-4s %s'):format(it.held and 'have' or 'need', it.name)}}, it.held and C.on or C.dim)
+                    -- one item: the row itself names it, unless it is in another bag
+                    for _, it in ipairs((#nm.items > 1 or nm.items[1].where) and nm.items or {}) do
+                        rows[#rows + 1] = line({{('          %-4s %s%s'):format(it.held and 'have' or 'need', it.name, it.where and (' (in %s)'):format(it.where) or '')}}, it.held and C.on or C.dim)
                     end
                 end
             end

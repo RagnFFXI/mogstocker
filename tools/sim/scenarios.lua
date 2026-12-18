@@ -981,6 +981,58 @@ add('geas_shiftrix', function(sim)
     sim.start()
     sim.run(30)                                                   -- Crom Dubh, Selkit, Oryx
 end)
+add('bags_geas', function(sim)                                    -- items for the trades in the sack and the case
+    affi(sim, {silt = 0})
+    sim.files({['geas.lua'] = 'return {[2911] = true, [2917] = true}', ['toggles.lua'] = 'return {_spending_off = true, geas_trade = true}'})
+    sim.put_item("Ayapec's Shell", 4); sim.put_item("Ayapec's Shell", 12, 6)
+    sim.put_item('Riftborn Boulder', 3, 6); sim.put_item('Riftborn Boulder', 4, 7)
+    sim.put_item("Ayapec's Shell", 99, 1)                         -- the Mog Safe: never counted
+    sim.start()
+    sim.run(20); sim.command('geas')                              -- the switch is off: says where they are, moves nothing
+    sim.command('toggle other_bags on'); sim.command('geas')
+    sim.run(60)                                                   -- 1 shell moved and 5 traded; 4 + 1 boulders from two bags
+    for b = 0, 7 do for i, s in pairs(sim.world.bags[b] or {}) do sim.note('world: bag %d slot %d: %d of %s', b, i, s.count, sim.res.items[s.id].en) end end
+end)
+add('bags_full', function(sim)
+    affi(sim, {silt = 0})
+    sim.files({['geas.lua'] = 'return {[2917] = true}', ['toggles.lua'] = 'return {_spending_off = true, geas_trade = true, other_bags = true}'})
+    for _ = 1, 80 do sim.put_item('Ashweed', 12) end
+    sim.put_item('Riftborn Boulder', 12, 6)
+    sim.start()
+    sim.run(100)                                                  -- no room: said once, nothing moved
+    sim.world.bags[0][80] = nil
+    sim.run(30)                                                   -- one free slot is enough
+end)
+add('bags_move_lost', function(sim)
+    affi(sim, {silt = 0})
+    sim.files({['geas.lua'] = 'return {[2917] = true}', ['toggles.lua'] = 'return {_spending_off = true, geas_trade = true, other_bags = true}'})
+    sim.put_item('Riftborn Boulder', 12, 6)
+    sim.world.moves_lost = true
+    sim.start()
+    sim.run(100)                                                  -- the items never come: no trade, said once
+end)
+add('bags_abyssea', function(sim)
+    sim.add_item(2923, 'Ctrice. Tailmeat', 1); sim.add_item(2949, 'Quiv. Eft Egg', 1)
+    sim.world.zone = 'Abyssea - Tahrongi'
+    local x
+    for _, z in ipairs(dofile(arg[1] .. '/abyssea_data.lua')) do for _, nm in ipairs(z.nms) do if nm.name == 'Alectryon' then x = nm.x end end end
+    local spot = sim.add_mob({id = 16961001, index = 601, name = '???', dist = 3, x = x + 0.4, y = 10, z = 0})
+    sim.on_outgoing = function(id, f)
+        if id ~= 0x036 then return end
+        for i = 1, f['Number of Items'] do sim.take_slot(f['Item Index ' .. i], f['Item Count ' .. i]) end
+        spot.valid_target = false
+        sim.note('world: a monster appears')
+    end
+    sim.files({['abyssea.lua'] = 'return {["Alectryon"] = true}', ['toggles.lua'] = 'return {_spending_off = true, abyssea_pop = true}'})
+    sim.put_item('Ctrice. Tailmeat', 1); sim.put_item('Quiv. Eft Egg', 1, 6)
+    sim.start()
+    sim.run(10); sim.command('pop'); sim.command('abyssea')       -- off: says where the egg is
+    sim.command('toggle other_bags on')
+    sim.run(20)                                                   -- walks up: moved, then popped
+    sim.put_item('Ctrice. Tailmeat', 1, 5); sim.put_item('Quiv. Eft Egg', 1, 6); spot.valid_target = true; sim.world.move_delay = 3
+    sim.command('pop'); sim.run(1.5); sim.move(spot, 30)
+    sim.run(20)                                                   -- left before the items came: not traded
+end)
 add('geas_trade_lost', function(sim)
     affi(sim, {silt = 0, lose = 1})
     sim.files({['geas.lua'] = 'return {[2909] = true}', ['toggles.lua'] = 'return {_spending_off = true, geas_trade = true}'})

@@ -18,6 +18,7 @@ return function(ms)
             end
             for _, r in ipairs(roe_data) do note(r.toggle) end
             note('foes')                                    -- Peculiar Foes (jobs/foes.lua)
+            note('other_bags')                              -- items from the satchel, sack and case (jobs/bags.lua)
             note('abyssea_pop')                             -- Abyssea pops (jobs/abyssea.lua)
             local which, state = norm(args[1]), norm(args[2])
             if known[which] and (state == 'on' or state == 'off') then

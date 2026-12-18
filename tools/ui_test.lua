@@ -28,7 +28,7 @@ windower = {register_event = function(name, fn) if name == 'mouse' then mouse = 
 local ui = require('mogstocker_ui')
 local nms = {}
 for i = 1, 60 do nms[i] = {name = 'Monster ' .. i, at = 'A-1', picked = false, state = 'missing', text = 'needs an item', items = {{name = 'An item', held = false}}} end
-nms[3].items = {{name = 'First item', held = true}, {name = 'Second item', held = false}}
+nms[3].items = {{name = 'First item', held = true}, {name = 'Second item', held = false, where = 'sack'}}
 local settings = {ui_x = 100, ui_y = 50, ui_rows = 18, ui_cols = 66, save = function() end, enabled = true,
                   unm_mode = 'junction', unm_cleanup = true}
 local function none() return {}, {} end
@@ -70,6 +70,7 @@ do
 end
 press('Abyssea')
 press('[+]')
+check('an item in another bag says where', find('(in sack)'))
 check('every item of a pop that takes several is shown', find('have First item') and find('need Second item'))
 check('the list is longer than the window', first() == 1)
 mouse(10, 130, 120, -120, false); check('wheel down scrolls', first() == 4)

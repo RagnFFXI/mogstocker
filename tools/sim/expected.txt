@@ -263,6 +263,7 @@ return {
 [  95.00] chat: [Mog Stocker]   primer1      off
 [  95.00] chat: [Mog Stocker]   primer2      off
 [  95.00] chat: [Mog Stocker]   foes         on
+[  95.00] chat: [Mog Stocker]   other_bags   off
 [  95.00] chat: [Mog Stocker]   abyssea_pop  off
 [  95.00] chat: [Mog Stocker] //ms toggle <name> on|off
 ---- toggles.lua
@@ -685,6 +686,7 @@ return {
 [   2.00] chat: [Mog Stocker]   primer1      off
 [   2.00] chat: [Mog Stocker]   primer2      off
 [   2.00] chat: [Mog Stocker]   foes         on
+[   2.00] chat: [Mog Stocker]   other_bags   off
 [   2.00] chat: [Mog Stocker]   abyssea_pop  off
 [   2.00] chat: [Mog Stocker] //ms toggle <name> on|off
 [   2.00] command: //ms list
@@ -1061,6 +1063,7 @@ return {
 [   5.00] chat: [Mog Stocker]   [off] neo_nyzul    your Imperial Army I.D. tag
 [   5.00] chat: [Mog Stocker]   [off] nyzul        your Imperial Army I.D. tag
 [   5.00] chat: [Mog Stocker]   [ - ] orbs         stored seals, for the orbs you pick (none picked)
+[   5.00] chat: [Mog Stocker]   [off] other_bags   nothing by itself: moves items from your satchel, sack and case for the Geas Fete and Abyssea trades you switched on
 [   5.00] chat: [Mog Stocker]   [off] radialens    10,000 silt each time you have none (it lasts an hour, or until you zone)
 [   5.00] chat: [Mog Stocker]   [off] sinister     5,000 bayld
 [   5.00] chat: [Mog Stocker]   [off] spent_orbs   your spent Mars or Venus Orb, for a random item
@@ -1116,6 +1119,7 @@ return {
 [   5.00] chat: [Mog Stocker]   [off] neo_nyzul    your Imperial Army I.D. tag
 [   5.00] chat: [Mog Stocker]   [off] nyzul        your Imperial Army I.D. tag
 [   5.00] chat: [Mog Stocker]   [ - ] orbs         stored seals, for the orbs you pick (none picked)
+[   5.00] chat: [Mog Stocker]   [off] other_bags   nothing by itself: moves items from your satchel, sack and case for the Geas Fete and Abyssea trades you switched on
 [   5.00] chat: [Mog Stocker]   [off] radialens    10,000 silt each time you have none (it lasts an hour, or until you zone)
 [   5.00] chat: [Mog Stocker]   [off] sinister     5,000 bayld
 [   5.00] chat: [Mog Stocker]   [off] spent_orbs   your spent Mars or Venus Orb, for a random item
@@ -1153,6 +1157,7 @@ return {
 [   5.00] chat: [Mog Stocker]   [off] neo_nyzul    your Imperial Army I.D. tag
 [   5.00] chat: [Mog Stocker]   [off] nyzul        your Imperial Army I.D. tag
 [   5.00] chat: [Mog Stocker]   [ - ] orbs         stored seals, for the orbs you pick (none picked)
+[   5.00] chat: [Mog Stocker]   [off] other_bags   nothing by itself: moves items from your satchel, sack and case for the Geas Fete and Abyssea trades you switched on
 [   5.00] chat: [Mog Stocker]   [off] radialens    10,000 silt each time you have none (it lasts an hour, or until you zone)
 [   5.00] chat: [Mog Stocker]   [off] sinister     5,000 bayld
 [   5.00] chat: [Mog Stocker]   [off] spent_orbs   your spent Mars or Venus Orb, for a random item
@@ -1798,6 +1803,101 @@ return {_spending_off = true, geas_trade = true, radialens = true}
 return {[2991] = true, [2998] = true, [3002] = true}
 ---- toggles.lua
 return {_spending_off = true, geas_trade = true}
+==== bags_geas
+[  20.00] command: //ms geas
+[  20.00] chat: [Mog Stocker] Escha - Zi'Tah (Affi, F-10): 2 picked, 0 ready to trade, 0 key items held
+[  20.00] chat: [Mog Stocker]   Ionos: Ayapec's Shell 4 of 5 (+12)
+[  20.00] chat: [Mog Stocker]   Fleetstalker: Riftborn Boulder 0 of 5 (+7)
+[  20.00] chat: [Mog Stocker] Lens: none held (needed to pop a monster). Trades: on
+[  20.00] command: //ms toggle other_bags on
+[  20.00] chat: [Mog Stocker] other_bags: on (costs: nothing by itself: moves items from your satchel, sack and case for the Geas Fete and Abyssea trades you switched on)
+[  20.00] command: //ms geas
+[  20.00] chat: [Mog Stocker] Escha - Zi'Tah (Affi, F-10): 2 picked, 2 ready to trade, 0 key items held
+[  20.00] chat: [Mog Stocker]   Ionos: ready (other bags)
+[  20.00] chat: [Mog Stocker]   Fleetstalker: ready (other bags)
+[  20.00] chat: [Mog Stocker] Lens: none held (needed to pop a monster). Trades: on
+[  21.00] run false
+[  21.00] chat: [Mog Stocker] Moving 1 Ayapec's Shell from your sack.
+[  21.00] move: 1 from bag 6 slot 1
+[  22.00] chat: [Mog Stocker] Trading 5 Ayapec's Shell to Affi for Ionos. Hold still for a moment.
+[  22.00] out 0x036 Item Count 1=4 Item Count 2=1 Item Index 1=1 Item Index 2=2 Number of Items=2 Target=17957449 Target Index=585
+[  22.50] in  0x034 Menu ID=9703 NPC=17957449 Zone=288 params=2096138,0,0
+[  22.50]     (the addon suppressed it)
+[  23.00] out 0x05B Automated Message=false Menu ID=9703 Option Index=256 Target=17957449 Target Index=585 Zone=288 _unknown1=0
+[  23.00] chat: [Mog Stocker] Got the key item for Ionos.
+[  24.00] run false
+[  24.00] chat: [Mog Stocker] Moving 4 Riftborn Boulder from your case.
+[  24.00] move: 4 from bag 7 slot 1
+[  24.50] chat: [Mog Stocker] Moving 1 Riftborn Boulder from your sack.
+[  24.50] move: 1 from bag 6 slot 2
+[  25.50] chat: [Mog Stocker] Trading 5 Riftborn Boulder to Affi for Fleetstalker. Hold still for a moment.
+[  25.50] out 0x036 Item Count 1=4 Item Count 2=1 Item Index 1=1 Item Index 2=2 Number of Items=2 Target=17957449 Target Index=585
+[  28.50] chat: [Mog Stocker] Got the key item for Fleetstalker.
+[  80.00] world: bag 1 slot 1: 99 of Ayapec's Shell
+[  80.00] world: bag 6 slot 1: 11 of Ayapec's Shell
+[  80.00] world: bag 6 slot 2: 2 of Riftborn Boulder
+---- geas.lua
+return {[2911] = true, [2917] = true}
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["geas_trade"] = true,
+    ["other_bags"] = true,
+}
+==== bags_full
+[   1.00] chat: [Mog Stocker] The items for Fleetstalker are in your other bags, but your inventory has no room for them.
+[ 101.00] run false
+[ 101.00] chat: [Mog Stocker] Moving 5 Riftborn Boulder from your sack.
+[ 101.00] move: 5 from bag 6 slot 1
+[ 102.00] chat: [Mog Stocker] Trading 5 Riftborn Boulder to Affi for Fleetstalker. Hold still for a moment.
+[ 102.00] out 0x036 Item Count 1=5 Item Index 1=80 Number of Items=1 Target=17957449 Target Index=585
+[ 105.00] chat: [Mog Stocker] Got the key item for Fleetstalker.
+---- geas.lua
+return {[2917] = true}
+---- toggles.lua
+return {_spending_off = true, geas_trade = true, other_bags = true}
+==== bags_move_lost
+[   1.00] run false
+[   1.00] chat: [Mog Stocker] Moving 5 Riftborn Boulder from your sack.
+[   1.00] move: 5 from bag 6 slot 1
+[   7.50] chat: [Mog Stocker] The items for Fleetstalker did not all reach your inventory, so nothing was traded.
+---- geas.lua
+return {[2917] = true}
+---- toggles.lua
+return {_spending_off = true, geas_trade = true, other_bags = true}
+==== bags_abyssea
+[  10.00] command: //ms pop
+[  10.00] chat: [Mog Stocker] Alectryon takes Ctrice. Tailmeat + Quiv. Eft Egg (in your sack), and you do not have all of it in your inventory. To use your other bags too: //ms toggle other_bags on
+[  10.00] command: //ms abyssea
+[  10.00] chat: [Mog Stocker] Abyssea - Tahrongi: 0 ready, 1 picked
+[  10.00] chat: [Mog Stocker]   [x] Alectryon (H-8): needs Quiv. Eft Egg (in sack)
+[  10.00] chat: [Mog Stocker] At a ???: //ms pop. Popping the picked ones by walking up to them: on
+[  10.00] command: //ms toggle other_bags on
+[  10.00] chat: [Mog Stocker] other_bags: on (costs: nothing by itself: moves items from your satchel, sack and case for the Geas Fete and Abyssea trades you switched on)
+[  11.00] chat: [Mog Stocker] Moving 1 Quiv. Eft Egg from your sack.
+[  11.00] move: 1 from bag 6 slot 1
+[  12.00] run false
+[  12.00] chat: [Mog Stocker] Trading Ctrice. Tailmeat + Quiv. Eft Egg to the ??? for Alectryon.
+[  12.00] out 0x036 Item Count 1=1 Item Count 2=1 Item Index 1=1 Item Index 2=2 Number of Items=2 Target=16961001 Target Index=601
+[  12.00] world: a monster appears
+[  13.00] chat: [Mog Stocker] Popped Alectryon.
+[  30.00] command: //ms pop
+[  30.00] chat: [Mog Stocker] Moving 1 Ctrice. Tailmeat from your satchel.
+[  30.00] move: 1 from bag 5 slot 1
+[  30.50] chat: [Mog Stocker] Moving 1 Quiv. Eft Egg from your sack.
+[  30.50] move: 1 from bag 6 slot 1
+[  31.50] world: ??? now 30 yalms away
+[  33.50] chat: [Mog Stocker] The items for Alectryon are in your inventory now, but its ??? is out of reach.
+---- pops.log
+2025-12-10 20:53:33 popped Abyssea - Tahrongi Alectryon table x=-41 ???: index=601 x=-40.6 y=10.0 z=0.0 (items gone after 1 s)
+---- abyssea.lua
+return {["Alectryon"] = true}
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["abyssea_pop"] = true,
+    ["other_bags"] = true,
+}
 ==== geas_trade_lost
 [   1.00] run false
 [   1.00] chat: [Mog Stocker] Trading 1 Ashweed + 1 Duskcrawler to Affi for Pazuzu. Hold still for a moment.
@@ -1887,7 +1987,7 @@ return {
 [ 225.00] command: //ms pop
 [ 225.00] chat: [Mog Stocker] No ??? within reach.
 [ 225.00] command: //ms pop
-[ 225.00] chat: [Mog Stocker] Alectryon takes Ctrice. Tailmeat + Quiv. Eft Egg, and you do not have all of it in your inventory.
+[ 225.00] chat: [Mog Stocker] Alectryon takes Ctrice. Tailmeat + Quiv. Eft Egg, and you do not have all of it in your inventory. To use your other bags too: //ms toggle other_bags on
 [ 225.00] command: //ms pop
 [ 225.00] chat: [Mog Stocker] This ??? is not one I know. If it is a pop that takes items: //ms pop <monster>.
 [ 225.00] command: //ms pop abas
@@ -2360,6 +2460,7 @@ return {
 [  32.00] chat: [Mog Stocker]   primer1      off
 [  32.00] chat: [Mog Stocker]   primer2      off
 [  32.00] chat: [Mog Stocker]   foes         on
+[  32.00] chat: [Mog Stocker]   other_bags   off
 [  32.00] chat: [Mog Stocker]   abyssea_pop  off
 [  32.00] chat: [Mog Stocker] //ms toggle <name> on|off
 [  32.50] command: //ms toggle gems off
@@ -2389,6 +2490,7 @@ return {
 [  33.00] chat: [Mog Stocker]   primer1      off
 [  33.00] chat: [Mog Stocker]   primer2      off
 [  33.00] chat: [Mog Stocker]   foes         on
+[  33.00] chat: [Mog Stocker]   other_bags   off
 [  33.00] chat: [Mog Stocker]   abyssea_pop  off
 [  33.00] chat: [Mog Stocker] //ms toggle <name> on|off
 [  33.50] command: //ms toggle gems on
@@ -2418,6 +2520,7 @@ return {
 [  34.00] chat: [Mog Stocker]   primer1      off
 [  34.00] chat: [Mog Stocker]   primer2      off
 [  34.00] chat: [Mog Stocker]   foes         on
+[  34.00] chat: [Mog Stocker]   other_bags   off
 [  34.00] chat: [Mog Stocker]   abyssea_pop  off
 [  34.00] chat: [Mog Stocker] //ms toggle <name> on|off
 [  34.50] command: //ms ui
@@ -2485,6 +2588,7 @@ return {
 [  40.50] chat: [Mog Stocker]   [off] neo_nyzul    your Imperial Army I.D. tag
 [  40.50] chat: [Mog Stocker]   [off] nyzul        your Imperial Army I.D. tag
 [  40.50] chat: [Mog Stocker]   [on ] orbs         stored seals, for the orbs you pick
+[  40.50] chat: [Mog Stocker]   [off] other_bags   nothing by itself: moves items from your satchel, sack and case for the Geas Fete and Abyssea trades you switched on
 [  40.50] chat: [Mog Stocker]   [off] radialens    10,000 silt each time you have none (it lasts an hour, or until you zone)
 [  40.50] chat: [Mog Stocker]   [on ] sinister     5,000 bayld
 [  40.50] chat: [Mog Stocker]   [off] spent_orbs   your spent Mars or Venus Orb, for a random item

@@ -8,7 +8,7 @@
 -- and a wrong item. Every ??? has the same name; which one it is comes from its x position (abyssea_data.lua), as SirPopAlot does it.
 return function(ms)
     local abyssea_data, geas, norm, res = ms.abyssea_data, ms.geas, ms.norm, ms.res
-    local saved_path, store = ms.saved_path, ms.store
+    local bags, saved_path, store = ms.bags, ms.saved_path, ms.store
     local finish, job_kinds, say, send_choice = ms.finish, ms.job_kinds, ms.say, ms.send_choice
     local send_trade_multi, settings, state = ms.send_trade_multi, ms.settings, ms.state
     local toggle_on, tradable, zone_name = ms.toggle_on, ms.tradable, ms.zone_name
@@ -22,18 +22,23 @@ return function(ms)
     -- everything the window and //ms abyssea show. state = 'ready' (every item in the inventory) or 'missing'
     local function list()
         local items, kis = geas.held()
+        local others, use = bags.others(), bags.on()
         local zones = {}
         for i, z in ipairs(abyssea_data) do
             local zone = {zone = z.zone, id = z.id, n = #z.nms, picked = 0, ready = 0, nms = {}}
             for j, nm in ipairs(z.nms) do
-                local lacking, names, each = {}, {}, {}
+                local lacking, names, each, reachable = {}, {}, {}, use
                 for k, id in ipairs(nm.items) do
                     names[k] = item_name(id)
                     each[k] = {name = names[k], held = (items[id] or 0) >= 1}
-                    if not each[k].held then lacking[#lacking + 1] = names[k] end
+                    if not each[k].held then
+                        each[k].where = others[id] and others[id].where
+                        lacking[#lacking + 1] = names[k] .. (each[k].where and (' (in %s)'):format(each[k].where) or '')
+                        if not others[id] then reachable = false end
+                    end
                 end
-                local ready, on = #lacking == 0, picked[nm.name] == true
-                local short = ready and 'ready' or #names == 1 and 'needs ' .. names[1]
+                local ready, on = #lacking == 0 or reachable, picked[nm.name] == true
+                local short = #lacking == 0 and 'ready' or ready and 'ready (other bags)' or #names == 1 and 'needs ' .. names[1]
                     or ('have %d of %d items:'):format(#names - #lacking, #names)      -- the window lists them below
                 zone.nms[j] = {name = nm.name, at = nm.at, picked = on, state = ready and 'ready' or 'missing', text = short, items = each,
                                full = ready and 'ready: ' .. table.concat(names, ' + ') or 'needs ' .. table.concat(lacking, ', '),
@@ -105,6 +110,11 @@ return function(ms)
             stacks[#stacks + 1] = {slot = slot, count = 1}
         end
         return stacks
+    end
+    local function recipe_for(nm)
+        local recipe = {}
+        for i, id in ipairs(nm.items) do recipe[i] = {id, 1} end
+        return recipe
     end
     local function count(id) return (geas.held())[id] or 0 end
 
@@ -184,6 +194,25 @@ return function(ms)
         end,
     }
 
+    -- pop it with what the inventory holds, or move the rest there first (switch other_bags); false if the items are not there
+    local function start(nm, npc)
+        local stacks = stacks_for(nm)
+        if stacks then pop(nm, npc, stacks); return true end
+        if not bags.can_supply(recipe_for(nm), nm.name) then return false end
+        local b = {npc = npc, job = {kind = 'abyssea_pop', label = nm.name}, key = 'abyssea', alive = os.time()}
+        state.busy = b
+        last_pop = my_place() or {}              -- whatever happens, not again by itself before the player walks away
+        bags.fetch(recipe_for(nm), function(ok)
+            if state.busy ~= b then return end
+            state.busy = nil
+            local now, got = nearest(), ok and stacks_for(nm)
+            if not got then return say(('The items for %s did not all reach your inventory, so nothing was traded.'):format(nm.name)) end
+            if not now or now.id ~= npc.id then return say(('The items for %s are in your inventory now, but its ??? is out of reach.'):format(nm.name)) end
+            pop(nm, now, got)
+        end)
+        return true
+    end
+
     -- once a second: the ??? of a picked monster, walked up to with its items in the bag
     local function tick()
         if os.time() < state.hold or state.busy or state.recording or state.paused or not settings.enabled then return end
@@ -201,8 +230,7 @@ return function(ms)
         local npc = nearest()
         local nm = npc and monster_at(zone, npc)
         if not nm or not picked[nm.name] then return end
-        local stacks = stacks_for(nm)
-        if stacks then pop(nm, npc, stacks) end
+        start(nm, npc)
     end
 
     -- //ms pop [name]: picked or not, and whatever the switch says
@@ -226,13 +254,13 @@ return function(ms)
         if not nm then
             return say('This ??? is not one I know. If it is a pop that takes items: //ms pop <monster>.')
         end
-        local stacks = stacks_for(nm)
-        if not stacks then
-            local names = {}
-            for i, id in ipairs(nm.items) do names[i] = item_name(id) end
-            return say(('%s takes %s, and you do not have all of it in your inventory.'):format(nm.name, table.concat(names, ' + ')))
+        if start(nm, npc) then return end
+        local names, others = {}, bags.others()
+        for i, id in ipairs(nm.items) do
+            names[i] = item_name(id) .. (count(id) < 1 and others[id] and (' (in your %s)'):format(others[id].where) or '')
         end
-        pop(nm, npc, stacks)
+        say(('%s takes %s, and you do not have all of it in your inventory.%s'):format(nm.name, table.concat(names, ' + '),
+            bags.on() and '' or ' To use your other bags too: //ms toggle other_bags on'))
     end
 
     return {list = list, pick = pick, find = find, tick = tick, pop_now = pop_now}

@@ -92,6 +92,7 @@ list in chat and opens the window. `//ms setup` shows it again at any time.
 | `voucher_buy` | 100,000 gil each, up to 5 a month (500,000 gil) | off |
 | `vouchers` | stores every Silver Voucher you carry with Greyson | off |
 | `venus_orb` | 10 stored Silver Vouchers each time you have no Venus Orb | off |
+| `other_bags` | nothing by itself: it moves items from your satchel, sack and case into your inventory for the Geas Fete and Abyssea trades you switched on | off |
 | `abyssea_pop` | the pop items of each Abyssea monster you ticked; it appears at once | off |
 | `geas_trade` | the items for each Geas Fete monster you ticked | off |
 | `radialens` | 10,000 silt each time you have none | off |
@@ -543,6 +544,19 @@ A `*` means you already hold the key item that monster gives.
 - It says "Popped" once the monster is there or the items have left your inventory. If neither happens within a minute it
   says it could not confirm the pop. Every pop is written to `pops.log`.
 - Monsters popped with key items are left out on purpose: that is already one click at the `???`.
+
+### 6.15 Items in your other bags
+
+The game only trades from your main inventory. With **Use items from my other bags** on (`//ms toggle other_bags on`, off by
+default; also in the Geas Fete and Abyssea tabs) the addon first moves what a trade is short of out of your **sack, satchel
+or case**, and only that much: 4 shells in your inventory and 12 in your sack means 1 is moved.
+
+- The two tabs always show where items are, also with the switch off: `Riftborn Boulder 0 of 5 (+258)` means 258 in those bags,
+  and a ticked monster names the bag. With the switch on such a monster counts as ready.
+- It needs a free inventory slot for each stack it moves. Without room it says so and moves nothing.
+- If the items have not arrived after a few seconds, nothing is traded.
+- Safe, storage and locker only open in a Mog House, and wardrobes hold gear: none of them is used.
+- It is for Geas Fete and Abyssea only. Everything else still trades from your inventory.
 
 ---
 

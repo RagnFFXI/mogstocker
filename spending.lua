@@ -21,6 +21,7 @@ return {
     radialens   = {cost = '10,000 silt each time you have none (it lasts an hour, or until you zone)', short = '10,000 silt each time'},
     abyssea_pop = {cost = 'the pop items of each Abyssea monster you picked; the monster appears at once', short = 'takes the items'},
     vagary_pearl = {cost = 'a Befouled Water, when you hold no prototype sigil pearl', short = 'takes a Befouled Water'},
+    other_bags  = {cost = 'nothing by itself: moves items from your satchel, sack and case for the Geas Fete and Abyssea trades you switched on', short = 'satchel, sack, case'},
     nyzul       = {cost = 'your Imperial Army I.D. tag', short = 'takes an I.D. tag'},
     neo_nyzul   = {cost = 'your Imperial Army I.D. tag', short = 'takes an I.D. tag'},
     curio       = {cost = 'gil, for the items on your list'},

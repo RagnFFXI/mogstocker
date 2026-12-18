@@ -1,7 +1,7 @@
 -- Mog Stocker. Copyright (c) 2026, RagnAsura. BSD 3-Clause License: see LICENSE.
 _addon.name     = 'mogstocker'
 _addon.author   = 'RagnAsura'
-_addon.version  = '0.9.0'
+_addon.version  = '0.10.0'
 _addon.commands = {'mogstocker', 'ms', 'restock', 'rs'}
 
 require('luau')
@@ -560,12 +560,13 @@ local primers = require('jobs.roe')({
     state = state, toggle_on = toggle_on})
 
 -- Geas Fete: the monsters picked and what each key item needs (jobs/geas.lua, geas_data.lua)
-local geas = require('jobs.geas')({geas_data = require('geas_data'), norm = norm, res = res, saved_path = saved_path,
+local bags = require('jobs.bags')({res = res, say = say, state = state, toggle_on = toggle_on, tradable = tradable})
+local geas = require('jobs.geas')({bags = bags, geas_data = require('geas_data'), norm = norm, res = res, saved_path = saved_path,
     store = store, tradable = tradable, finish = visit.finish, job_kinds = job_kinds, last_try = last_try, say = say,
     send_choice = send_choice, send_trade_multi = shami.send_trade_multi, state = state})
 
 -- Abyssea: pops that take items (jobs/abyssea.lua, abyssea_data.lua)
-local abyssea = require('jobs.abyssea')({abyssea_data = require('abyssea_data'), geas = geas, norm = norm, res = res,
+local abyssea = require('jobs.abyssea')({bags = bags, abyssea_data = require('abyssea_data'), geas = geas, norm = norm, res = res,
     saved_path = saved_path, store = store, finish = visit.finish, job_kinds = job_kinds, say = say, send_choice = send_choice,
     send_trade_multi = shami.send_trade_multi, settings = settings, state = state, toggle_on = toggle_on, tradable = tradable,
     zone_name = zone_name})

@@ -349,6 +349,17 @@ function sim.install(addon_dir)
                 t.count = n
                 return t
             end,
+            -- a move out of a bag: into a free slot, after world.move_delay seconds; lost when world.moves_lost
+            get_item = function(b, slot, count)
+                note('move: %d from bag %d slot %d', count, b, slot)
+                if world.moves_lost then return end
+                coroutine.schedule(function()
+                    local s, inv = bag(b)[slot], bag(0)
+                    for i = 1, 80 do
+                        if s and not inv[i] then inv[i] = {id = s.id, count = count}; sim.take_slot(slot, count, b); return end
+                    end
+                end, world.move_delay or 1)
+            end,
             get_mob_by_target = function(t) if t == 'me' then return world.me or {x = 0, y = 0} end end,
             get_mob_array = function()
                 local t = {}

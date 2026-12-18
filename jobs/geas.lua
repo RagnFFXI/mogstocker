@@ -7,7 +7,7 @@
 -- 10372369 after). Not recorded: the Tribulens (two other addons use option 4), so it is not bought.
 return function(ms)
     local geas_data, norm, res, saved_path = ms.geas_data, ms.norm, ms.res, ms.saved_path
-    local store, tradable = ms.store, ms.tradable
+    local bags, store, tradable = ms.bags, ms.store, ms.tradable
     local finish, job_kinds, last_try, say = ms.finish, ms.job_kinds, ms.last_try, ms.say
     local send_choice, send_trade_multi, state = ms.send_choice, ms.send_trade_multi, ms.state
 
@@ -31,21 +31,35 @@ return function(ms)
     end
 
     -- 'held' (the key item), 'ready' (the items for it) or 'missing', and a text saying what
-    local function status(zone, tier, nm, items, kis)
+    -- `others` = what the other bags hold (jobs/bags.lua); it counts as held only while its switch is on
+    local function status(zone, tier, nm, items, kis, others)
+        local use = bags.on()
+        local function extra(id) return others[id] and others[id].n or 0 end
         if kis[nm.ki] then return 'held', 'key item held' end
         if tier.shared then
             for _, s in ipairs(zone.shared) do
                 if (items[s[1]] or 0) >= s[2] then return 'ready', ('ready: %d %s'):format(s[2], item_name(s[1])) end
             end
+            for _, s in ipairs(use and zone.shared or {}) do
+                if (items[s[1]] or 0) + extra(s[1]) >= s[2] then
+                    return 'ready', ('ready: %d %s (%s)'):format(s[2], item_name(s[1]), others[s[1]].where)
+                end
+            end
             return 'missing', 'needs a shared item'
         end
-        local lacking = {}
+        local lacking, first, reachable = {}, nil, use
         for _, s in ipairs(nm.items) do
             local have = items[s[1]] or 0        -- held and wanted, not the difference: 'needs 1' read as a recipe of one
-            if have < s[2] then lacking[#lacking + 1] = ('%s %d of %d'):format(item_name(s[1]), have, s[2]) end
+            if have < s[2] then
+                local more = extra(s[1])         -- (+258) = in the other bags
+                first = first or ('%s %d of %d'):format(item_name(s[1]), have, s[2])
+                lacking[#lacking + 1] = ('%s %d of %d%s'):format(item_name(s[1]), have, s[2], more > 0 and (' (+%d)'):format(more) or '')
+                if have + more < s[2] then reachable = false end
+            end
         end
         if #lacking == 0 then return 'ready', 'ready to trade' end
-        return 'missing', lacking[1] .. (#lacking > 1 and (' +%d more'):format(#lacking - 1) or ''),
+        if reachable then return 'ready', 'ready (other bags)' end
+        return 'missing', #lacking > 1 and ('%s +%d more'):format(first, #lacking - 1) or lacking[1],
             table.concat(lacking, ', ')
     end
 
@@ -58,21 +72,27 @@ return function(ms)
     -- everything the window and //ms geas show: the zones, their tiers and monsters, as they are now
     local function list()
         local items, kis = held()
+        local others = bags.others()
+        local function where(id) return others[id] and ('+%d %s'):format(others[id].n, others[id].where) end
         local zones = {}
         for i, z in ipairs(geas_data) do
             local zone = {zone = z.zone, npc = z.npc, at = z.at, n = 0, picked = 0, ready = 0, held = 0, shared = {}, tiers = {}}
             for j, s in ipairs(z.shared) do
-                zone.shared[j] = {name = item_name(s[1]), need = s[2], have = items[s[1]] or 0}
+                zone.shared[j] = {name = item_name(s[1]), need = s[2], have = items[s[1]] or 0, more = where(s[1])}
             end
             for j, t in ipairs(z.tiers) do
                 local tier = {name = t.name, shared = t.shared, by_hand = t.asks and not choice(t, t.nms[1]), nms = {}, picked = 0}
                 for k, nm in ipairs(t.nms) do
-                    local state, short, full = status(z, t, nm, items, kis)
+                    local state, short, full = status(z, t, nm, items, kis, others)
                     local on = picked[nm.ki] == true
                     local each                   -- still to gather, and several items: the window lists them once ticked
-                    if state == 'missing' and nm.items and #nm.items > 1 and not t.shared then
+                    local away = false           -- some of what is short is in another bag: say where, even for one item
+                    for _, s in ipairs(not t.shared and nm.items or {}) do
+                        if (items[s[1]] or 0) < s[2] and others[s[1]] then away = true end
+                    end
+                    if state ~= 'held' and not t.shared and (away or state == 'missing' and #nm.items > 1) then
                         each = {}
-                        for m, s in ipairs(nm.items) do each[m] = {name = item_name(s[1]), need = s[2], have = items[s[1]] or 0} end
+                        for m, s in ipairs(nm.items) do each[m] = {name = item_name(s[1]), need = s[2], have = items[s[1]] or 0, more = where(s[1])} end
                     end
                     tier.nms[k] = {ki = nm.ki, name = nm.name, picked = on, state = state, text = short, full = full or short, items = each}
                     zone.n = zone.n + 1
@@ -164,6 +184,9 @@ return function(ms)
                                     local stacks = stacks_for(recipe)
                                     if stacks then return {nm = nm, tier = t, recipe = recipe, stacks = stacks} end
                                 end
+                                for _, recipe in ipairs(recipes) do      -- or with what the other bags hold
+                                    if bags.can_supply(recipe, nm.name) then return {nm = nm, tier = t, recipe = recipe} end
+                                end
                             end
                         end
                     end
@@ -198,18 +221,30 @@ return function(ms)
         finish(b)
     end
 
+    local function trade(b)
+        local words = {}
+        for i, r in ipairs(b.pop.recipe) do words[i] = ('%d %s'):format(r[2], item_name(r[1])) end
+        say(('Trading %s to %s for %s. Hold still for a moment.'):format(table.concat(words, ' + '), b.npc.name, b.pop.nm.name))
+        send_trade_multi(b.npc, b.pop.stacks)
+        coroutine.schedule(function()        -- no menu: the key item came at once, or he refused
+            if state.busy == b and not b.menu then result(b) end
+        end, 3)
+    end
+
     job_kinds.geas_pop = {
         recorded = function() return true end,
         needed = function(entry) return next_pop(entry.zones[1]) ~= nil end,
         open = function(b)
             b.pop = next_pop(b.entry.zones[1])
-            local words = {}
-            for i, r in ipairs(b.pop.recipe) do words[i] = ('%d %s'):format(r[2], item_name(r[1])) end
-            say(('Trading %s to %s for %s. Hold still for a moment.'):format(table.concat(words, ' + '), b.npc.name, b.pop.nm.name))
-            send_trade_multi(b.npc, b.pop.stacks)
-            coroutine.schedule(function()        -- no menu: the key item came at once, or he refused
-                if state.busy == b and not b.menu then result(b) end
-            end, 3)
+            if b.pop.stacks then return trade(b) end
+            bags.fetch(b.pop.recipe, function(ok)
+                if state.busy ~= b then return end
+                b.pop.stacks = ok and stacks_for(b.pop.recipe) or nil
+                if b.pop.stacks then return trade(b) end
+                failed[b.pop.nm.ki] = os.time()
+                say(('The items for %s did not all reach your inventory, so nothing was traded.'):format(b.pop.nm.name))
+                finish(b)
+            end)
         end,
         menu = function(b)
             coroutine.schedule(function()
