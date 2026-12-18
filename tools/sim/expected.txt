@@ -262,6 +262,7 @@ return {
 [  95.00] chat: [Mog Stocker]   primer1      off
 [  95.00] chat: [Mog Stocker]   primer2      off
 [  95.00] chat: [Mog Stocker]   foes         on
+[  95.00] chat: [Mog Stocker]   abyssea_pop  off
 [  95.00] chat: [Mog Stocker] //ms toggle <name> on|off
 ---- toggles.lua
 return {
@@ -682,6 +683,7 @@ return {
 [   2.00] chat: [Mog Stocker]   primer1      off
 [   2.00] chat: [Mog Stocker]   primer2      off
 [   2.00] chat: [Mog Stocker]   foes         on
+[   2.00] chat: [Mog Stocker]   abyssea_pop  off
 [   2.00] chat: [Mog Stocker] //ms toggle <name> on|off
 [   2.00] command: //ms list
 [   2.00] chat: [Mog Stocker] Stock list is empty.
@@ -1047,6 +1049,7 @@ return {
 ==== new_player_spends_nothing
 [   5.00] chat: [Mog Stocker] Welcome to Mog Stocker. Nothing is spent or traded until you switch it on.
 [   5.00] chat: [Mog Stocker] These cost something, so they run only while switched on:
+[   5.00] chat: [Mog Stocker]   [off] abyssea_pop  the pop items of each Abyssea monster you picked; the monster appears at once
 [   5.00] chat: [Mog Stocker]   [off] curio        gil, for the items on your list
 [   5.00] chat: [Mog Stocker]   [off] delve        a Yggrete rock per planchette
 [   5.00] chat: [Mog Stocker]   [off] deposit      stores every seal and crest you carry
@@ -1100,6 +1103,7 @@ return {
 [   4.00] chat: [Mog Stocker] Noted: Moglophone collected. That charge is back in 21 hours.
 [   5.00] chat: [Mog Stocker] Welcome to Mog Stocker. Nothing is spent or traded until you switch it on.
 [   5.00] chat: [Mog Stocker] These cost something, so they run only while switched on:
+[   5.00] chat: [Mog Stocker]   [off] abyssea_pop  the pop items of each Abyssea monster you picked; the monster appears at once
 [   5.00] chat: [Mog Stocker]   [off] curio        gil, for the items on your list
 [   5.00] chat: [Mog Stocker]   [off] delve        a Yggrete rock per planchette
 [   5.00] chat: [Mog Stocker]   [off] deposit      stores every seal and crest you carry
@@ -1135,6 +1139,7 @@ return {
 ==== unreadable_switches_spend_nothing
 [   5.00] chat: [Mog Stocker] Your saved switches (toggles.lua) could not be read, so everything that costs something is off.
 [   5.00] chat: [Mog Stocker] These cost something, so they run only while switched on:
+[   5.00] chat: [Mog Stocker]   [off] abyssea_pop  the pop items of each Abyssea monster you picked; the monster appears at once
 [   5.00] chat: [Mog Stocker]   [off] curio        gil, for the items on your list
 [   5.00] chat: [Mog Stocker]   [off] delve        a Yggrete rock per planchette
 [   5.00] chat: [Mog Stocker]   [off] deposit      stores every seal and crest you carry
@@ -1824,10 +1829,63 @@ return {_spending_off = true, geas_trade = true}
 return {[2909] = true}
 ---- toggles.lua
 return {_spending_off = true, geas_trade = true, radialens = true}
+==== abyssea_pop
+[  20.00] command: //ms toggle abyssea_pop on
+[  20.00] chat: [Mog Stocker] abyssea_pop: on (costs: the pop items of each Abyssea monster you picked; the monster appears at once)
+[  31.00] run false
+[  31.00] chat: [Mog Stocker] Trading Ctrice. Tailmeat + Quiv. Eft Egg to the ??? for Alectryon.
+[  31.00] out 0x036 Item Count 1=1 Item Count 2=1 Item Index 1=1 Item Index 2=2 Number of Items=2 Target=16961001 Target Index=601
+[  31.00] world: a monster appears
+[  36.00] chat: [Mog Stocker] Popped Alectryon.
+[ 106.00] run false
+[ 106.00] chat: [Mog Stocker] Trading Ctrice. Tailmeat + Quiv. Eft Egg to the ??? for Alectryon.
+[ 106.00] out 0x036 Item Count 1=1 Item Count 2=1 Item Index 1=1 Item Index 2=2 Number of Items=2 Target=16961001 Target Index=601
+[ 106.00] world: not taken
+[ 111.00] chat: [Mog Stocker] The ??? did not take the items for Alectryon. You still have them.
+[ 165.00] command: //ms pop gancanagh
+[ 165.00] chat: [Mog Stocker] This is the ??? for Alectryon, not Gancanagh.
+[ 165.00] command: //ms pop
+[ 165.00] run false
+[ 165.00] chat: [Mog Stocker] Trading Ctrice. Tailmeat + Quiv. Eft Egg to the ??? for Alectryon.
+[ 165.00] out 0x036 Item Count 1=1 Item Count 2=1 Item Index 1=1 Item Index 2=2 Number of Items=2 Target=16961001 Target Index=601
+[ 165.00] world: a monster appears
+[ 170.00] chat: [Mog Stocker] Popped Alectryon.
+[ 175.00] command: //ms pop
+[ 175.00] chat: [Mog Stocker] No ??? within reach.
+[ 175.00] command: //ms pop
+[ 175.00] chat: [Mog Stocker] Alectryon takes Ctrice. Tailmeat + Quiv. Eft Egg, and you do not have all of it in your inventory.
+[ 175.00] command: //ms pop
+[ 175.00] chat: [Mog Stocker] This ??? is not one I know. If it is a pop that takes items: //ms pop <monster>.
+[ 175.00] command: //ms pop abas
+[ 175.00] run false
+[ 175.00] chat: [Mog Stocker] Trading Eft Egg to the ??? for Abas.
+[ 175.00] out 0x036 Item Count 1=1 Item Index 1=1 Number of Items=1 Target=16961001 Target Index=601
+[ 175.00] world: a monster appears
+[ 180.00] chat: [Mog Stocker] Popped Abas.
+[ 185.00] zone change: Sim nowhere
+[ 185.00] command: //ms pop
+[ 185.00] chat: [Mog Stocker] //ms pop works in the nine Abyssea zones.
+---- pops.log
+2025-12-10 20:53:56 popped Abyssea - Tahrongi Alectryon table x=-41 ???: index=601 x=-40.6 y=10.0 z=0.0
+2025-12-10 20:55:11 not taken Abyssea - Tahrongi Alectryon table x=-41 ???: index=601 x=-40.6 y=10.0 z=0.0
+2025-12-10 20:56:10 popped Abyssea - Tahrongi Alectryon table x=-41 ???: index=601 x=-40.6 y=10.0 z=0.0
+2025-12-10 20:56:20 popped Abyssea - Tahrongi Abas table x=403 ???: index=601 x=9999.0 y=10.0 z=0.0
+---- abyssea.lua
+return {["Alectryon"] = true}
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["abyssea_pop"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["wildskeeper"] = true,
+}
 ==== abyssea_list
 [   0.00] command: //ms abyssea
 [   0.00] chat: [Mog Stocker] No pop items held, and no Abyssea monsters picked. //ms abyssea add <name, zone or all>, or the Abyssea tab of //ms ui.
-[   0.00] chat: [Mog Stocker] Popping is not built yet: it needs a recording of one trade.
+[   0.00] chat: [Mog Stocker] At a ???: //ms pop. Popping the picked ones by walking up to them: off (//ms toggle abyssea_pop on)
 [   0.00] command: //ms abyssea add alectryon
 [   0.00] chat: [Mog Stocker] Picked Alectryon.
 [   0.00] command: //ms abyssea
@@ -1835,13 +1893,13 @@ return {_spending_off = true, geas_trade = true, radialens = true}
 [   0.00] chat: [Mog Stocker]   [ ] Hexenpilz (G-8): ready: Oblivispore
 [   0.00] chat: [Mog Stocker] Abyssea - Tahrongi: 0 ready, 1 picked
 [   0.00] chat: [Mog Stocker]   [x] Alectryon (H-8): needs Ctrice. Tailmeat
-[   0.00] chat: [Mog Stocker] Popping is not built yet: it needs a recording of one trade.
+[   0.00] chat: [Mog Stocker] At a ???: //ms pop. Popping the picked ones by walking up to them: off (//ms toggle abyssea_pop on)
 [   0.00] command: //ms abyssea
 [   0.00] chat: [Mog Stocker] Abyssea - Konschtat: 1 ready, 0 picked
 [   0.00] chat: [Mog Stocker]   [ ] Hexenpilz (G-8): ready: Oblivispore
 [   0.00] chat: [Mog Stocker] Abyssea - Tahrongi: 1 ready, 1 picked
 [   0.00] chat: [Mog Stocker]   [x] Alectryon (H-8): ready: Ctrice. Tailmeat + Quiv. Eft Egg (its key item is held)
-[   0.00] chat: [Mog Stocker] Popping is not built yet: it needs a recording of one trade.
+[   0.00] chat: [Mog Stocker] At a ???: //ms pop. Popping the picked ones by walking up to them: off (//ms toggle abyssea_pop on)
 [   0.00] command: //ms abyssea add grauberg
 [   0.00] chat: [Mog Stocker] Picked 10 monsters.
 [   0.00] command: //ms abyssea add nobody
@@ -1853,7 +1911,7 @@ return {_spending_off = true, geas_trade = true, radialens = true}
 [   0.00] chat: [Mog Stocker]   [ ] Hexenpilz (G-8): ready: Oblivispore
 [   0.00] chat: [Mog Stocker] Abyssea - Tahrongi: 1 ready, 0 picked
 [   0.00] chat: [Mog Stocker]   [ ] Alectryon (H-8): ready: Ctrice. Tailmeat + Quiv. Eft Egg (its key item is held)
-[   0.00] chat: [Mog Stocker] Popping is not built yet: it needs a recording of one trade.
+[   0.00] chat: [Mog Stocker] At a ???: //ms pop. Popping the picked ones by walking up to them: off (//ms toggle abyssea_pop on)
 ---- abyssea.lua
 -- Abyssea monsters picked (pops that take items): [name] = true
 return {
@@ -2047,7 +2105,7 @@ return {
 ==== commands_all
 [   0.00] in  0x111 RoE Quest ID 1=817 RoE Quest ID 2=4001
 [   2.00] command: //ms bogus
-[   2.00] chat: [Mog Stocker] //ms setup|on|off|resume|reset|now|status|why|check|ki <name>|record [off]|chatlog on|off|stock add|remove|list|gem add|remove|list|known|verify|delve add|remove|list|verify|orb add|remove|list|known|seals|verify|click on|off|toggle|ui|selftest|timer|unm here|find|check|foes|geas|abyssea
+[   2.00] chat: [Mog Stocker] //ms setup|on|off|resume|reset|now|status|why|check|ki <name>|record [off]|chatlog on|off|stock add|remove|list|gem add|remove|list|known|verify|delve add|remove|list|verify|orb add|remove|list|known|seals|verify|click on|off|toggle|ui|selftest|timer|unm here|find|check|foes|geas|abyssea|pop
 [   2.50] command: //ms off
 [   2.50] settings saved
 [   2.50] chat: [Mog Stocker] Auto-restock off
@@ -2266,6 +2324,7 @@ return {
 [  32.00] chat: [Mog Stocker]   primer1      off
 [  32.00] chat: [Mog Stocker]   primer2      off
 [  32.00] chat: [Mog Stocker]   foes         on
+[  32.00] chat: [Mog Stocker]   abyssea_pop  off
 [  32.00] chat: [Mog Stocker] //ms toggle <name> on|off
 [  32.50] command: //ms toggle gems off
 [  32.50] chat: [Mog Stocker] gems: off
@@ -2293,6 +2352,7 @@ return {
 [  33.00] chat: [Mog Stocker]   primer1      off
 [  33.00] chat: [Mog Stocker]   primer2      off
 [  33.00] chat: [Mog Stocker]   foes         on
+[  33.00] chat: [Mog Stocker]   abyssea_pop  off
 [  33.00] chat: [Mog Stocker] //ms toggle <name> on|off
 [  33.50] command: //ms toggle gems on
 [  33.50] chat: [Mog Stocker] gems: on (costs: merit points, for the gems you pick)
@@ -2320,6 +2380,7 @@ return {
 [  34.00] chat: [Mog Stocker]   primer1      off
 [  34.00] chat: [Mog Stocker]   primer2      off
 [  34.00] chat: [Mog Stocker]   foes         on
+[  34.00] chat: [Mog Stocker]   abyssea_pop  off
 [  34.00] chat: [Mog Stocker] //ms toggle <name> on|off
 [  34.50] command: //ms ui
 [  34.50] chat: [Mog Stocker] No window could be loaded: no window in the simulator
@@ -2376,6 +2437,7 @@ return {
 [  40.00] chat: [Mog Stocker] Reset: the visit is cancelled and the conversation closed. NPC visits wait a minute. If you still cannot move, zone or relog.
 [  40.50] command: //ms setup
 [  40.50] chat: [Mog Stocker] These cost something, so they run only while switched on:
+[  40.50] chat: [Mog Stocker]   [off] abyssea_pop  the pop items of each Abyssea monster you picked; the monster appears at once
 [  40.50] chat: [Mog Stocker]   [off] curio        gil, for the items on your list
 [  40.50] chat: [Mog Stocker]   [on ] delve        a Yggrete rock per planchette
 [  40.50] chat: [Mog Stocker]   [on ] deposit      stores every seal and crest you carry

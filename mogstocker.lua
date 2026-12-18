@@ -1,7 +1,7 @@
 -- Mog Stocker. Copyright (c) 2026, RagnAsura. BSD 3-Clause License: see LICENSE.
 _addon.name     = 'mogstocker'
 _addon.author   = 'RagnAsura'
-_addon.version  = '0.7.1'
+_addon.version  = '0.8.0'
 _addon.commands = {'mogstocker', 'ms', 'restock', 'rs'}
 
 require('luau')
@@ -565,7 +565,9 @@ local geas = require('jobs.geas')({geas_data = require('geas_data'), norm = norm
 
 -- Abyssea: pops that take items (jobs/abyssea.lua, abyssea_data.lua)
 local abyssea = require('jobs.abyssea')({abyssea_data = require('abyssea_data'), geas = geas, norm = norm, res = res,
-    saved_path = saved_path, store = store})
+    saved_path = saved_path, store = store, finish = visit.finish, job_kinds = job_kinds, say = say, send_choice = send_choice,
+    send_trade_multi = shami.send_trade_multi, settings = settings, state = state, toggle_on = toggle_on, tradable = tradable,
+    zone_name = zone_name})
 
 -- Peculiar Foes: the zone's monthly objective, set on entering and cleared after leaving (jobs/foes.lua, foes_data.lua)
 local foes = require('jobs.foes')({
@@ -581,7 +583,7 @@ require('mogstocker_events')({
     observe_timer_kis = observe_timer_kis, run_steps = run_steps, say = say, send_choice = send_choice,
     send_poke = send_poke, shop_buy = shop_buy, shop_choose = shop_choose, state = state, tick = tick,
     timer_reminders = timer_reminders, timer_reported = timer_reported, u32 = u32, unm = unm, unm_tick = unm.tick,
-    roe_tick = primers.tick, foes = foes, res = res, zone_name = zone_name})
+    roe_tick = primers.tick, foes = foes, abyssea_tick = abyssea.tick, res = res, zone_name = zone_name})
 
 ----------------------------------------------------------------------
 -- commands
@@ -641,7 +643,7 @@ windower.register_event('addon command', function(cmd, ...)
         if group(cmd, args) then handled = true; break end
     end
     if not handled then
-            say('//ms setup|on|off|resume|reset|now|status|why|check|ki <name>|record [off]|chatlog on|off|stock add|remove|list|gem add|remove|list|known|verify|delve add|remove|list|verify|orb add|remove|list|known|seals|verify|click on|off|toggle|ui|selftest|timer|unm here|find|check|foes|geas|abyssea')
+            say('//ms setup|on|off|resume|reset|now|status|why|check|ki <name>|record [off]|chatlog on|off|stock add|remove|list|gem add|remove|list|known|verify|delve add|remove|list|verify|orb add|remove|list|known|seals|verify|click on|off|toggle|ui|selftest|timer|unm here|find|check|foes|geas|abyssea|pop')
     end
     refresh_ui()
 end)

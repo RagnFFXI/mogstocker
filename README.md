@@ -29,6 +29,7 @@ Walk up to an NPC and the addon quietly does the shopping for you: Curio Moogle 
 | Seals and orbs | Shami, Port Jeuno | Deposits your seals and crests; buys the orbs **you pick** | ✅ tested |
 | Silver Vouchers | Greyson, Lower Jeuno | Stores your Silver Vouchers, buys the 5 a month, trades in a spent Mars or Venus Orb, gets a new Venus Orb (all off until you switch them on) | ✅ spent orbs · 🧪 storing, buying vouchers and the Venus Orb not yet seen working |
 | Geas Fete | Affi, Dremi, Shiftrix | Trades for the key items of the monsters you ticked; buys a Radialens (6.13) | ✅ works in the game at Affi and Shiftrix · 🧪 most single recipes not tried yet |
+| Abyssea pops | `???` in the nine Abyssea zones | Trades the pop items for the monsters you ticked, or with `//ms pop` (6.14) | 🧪 built from a recording, untested |
 | Limbus `???` | Apollyon and Temenos | Clicks the `???` once a week for the Apollyon / Temenos Code | 🧪 built, untested |
 | Unity NM objectives | Records of Eminence (no NPC) | Objectives for the Unity NMs in your zone (all 56 ids built in) | ✅ tested |
 | Peculiar Foes | Records of Eminence (no NPC) | The monthly objective of whichever of its 15 zones you enter (all ids built in) | 🧪 built, untested |
@@ -90,6 +91,7 @@ list in chat and opens the window. `//ms setup` shows it again at any time.
 | `voucher_buy` | 100,000 gil each, up to 5 a month (500,000 gil) | off |
 | `vouchers` | stores every Silver Voucher you carry with Greyson | off |
 | `venus_orb` | 10 stored Silver Vouchers each time you have no Venus Orb | off |
+| `abyssea_pop` | the pop items of each Abyssea monster you ticked; it appears at once | off |
 | `geas_trade` | the items for each Geas Fete monster you ticked | off |
 | `radialens` | 10,000 silt each time you have none | off |
 | `spent_orbs` | your spent Mars or Venus Orb, for a random item | off |
@@ -528,8 +530,13 @@ other addons that were compared with each other (see `geas_data.lua`).
 zone with their map square, shows which you can pop with the items in your inventory, and lets you tick the ones you want.
 A `*` means you already hold the key item that monster gives.
 
-- **Popping is not built yet:** it needs a recording of one trade. The ticks are saved and will decide what is popped when
-  you reach a `???`, behind a switch that starts off.
+- **By hand:** stand at the `???` and type `//ms pop` (or put it on a macro). It works out which monster the `???` belongs to
+  from its position, checks that you have the items, and trades them. `//ms pop <name>` is for a `???` it does not recognize.
+- **By itself:** `//ms toggle abyssea_pop on` (off by default). It then pops a ticked monster when you walk up to its `???`
+  with the items. Once per visit: it does not pop there again until you have walked 20 yalms away. It waits while you
+  are weakened, fighting, in a menu or typing.
+- **The monster appears at once**, so be ready before you walk up.
+- Every pop is written to `pops.log`.
 - Monsters popped with key items are left out on purpose: that is already one click at the `???`.
 
 ---
@@ -563,6 +570,7 @@ A `*` means you already hold the key item that monster gives.
 | `//ms unm mode off\|junction\|zone` | When objectives are set |
 | `//ms unm cleanup on\|all\|off` | After you zone: cancel what it set · any Unity NM objective outside the zone · nothing |
 | `//ms foes` | Peculiar Foes still to do this version update: zone, map square, set or not |
+| `//ms pop` | Abyssea: trade the items for the monster whose `???` you are at |
 | `//ms abyssea` | Abyssea: what you can pop with the items you carry, and the monsters you picked |
 | `//ms abyssea add / remove <name>` | Pick or drop monsters: part of a name, a zone, or `all` |
 | `//ms geas` | Geas Fete: the monsters you picked, and what each key item still needs |
@@ -644,6 +652,7 @@ Saved in `addons/mogstocker/data/settings.xml` (change a few with the commands a
  ├─ unm_active.lua       objectives the addon set, per character (created automatically)
  ├─ foes_active.lua      Peculiar Foes objectives the addon set, per character (created automatically)
  ├─ foes_done.lua        Peculiar Foes done this version update, per character (created automatically)
+ ├─ pops.log             every Abyssea pop, with the position of its ???
  ├─ foes.log             wins, refusals and the game's completion flags (to learn what the flags mean)
  ├─ vouchers.lua         Silver Vouchers bought this month and stored, per character (created automatically)
  ├─ abyssea.lua          YOUR Abyssea monsters (created by the window or //ms abyssea add)

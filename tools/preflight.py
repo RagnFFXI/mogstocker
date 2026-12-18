@@ -243,7 +243,7 @@ def check_data():
     if len(pops) != 84 or len(set(pops)) != 84: fail(f'geas_data.lua: expected 84 different key items, found {len(set(pops))} in {len(pops)} rows')
 
     spend = set(re.findall(r"^    (\w+)\s*= \{cost = ", read('spending.lua'), re.M))
-    switches = set(re.findall(r"toggle = '(\w+)'", read('npc_data.lua')))
+    switches = set(re.findall(r"toggle = '(\w+)'", read('npc_data.lua'))) | {'abyssea_pop'}
     if not spend: fail('spending.lua: no entries')
     for t in sorted(spend - switches): fail(f"spending.lua: '{t}' is not a switch in npc_data.lua")
     free = {'moglophone', 'canteen', 'assault', 'limbus'}         # known to cost nothing
@@ -261,7 +261,7 @@ def check_data():
     ui_toggles = set(re.findall(r"toggle_row\('(\w+)'", rows_src)) | set(re.findall(r"list_rows\(rows, '(\w+)'", rows_src))
     ui_toggles |= {'curio', 'limbus'}                             # these have their own rows
     if "api.toggle_set('foes'" in rows_src: ui_toggles.add('foes')
-    npc_toggles = set(re.findall(r"toggle = '(\w+)'", npc)) | set(re.findall(r"toggle = '(\w+)'", read('roe_data.lua'))) | {'foes'}
+    npc_toggles = set(re.findall(r"toggle = '(\w+)'", npc)) | set(re.findall(r"toggle = '(\w+)'", read('roe_data.lua'))) | {'foes', 'abyssea_pop'}
     for t in sorted(npc_toggles - ui_toggles): warn(f"npc_data.lua: switch '{t}' has no row in the window")
     for t in sorted(ui_toggles - npc_toggles): warn(f"window: row '{t}' is not used by any job in npc_data.lua")
     kinds = set(re.findall(r"kind = '(\w+)'", npc))

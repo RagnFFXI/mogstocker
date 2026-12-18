@@ -1,10 +1,12 @@
--- commands/abyssea.lua: //ms abyssea: the Abyssea monsters that can be popped with what is in the bags, and the ones picked.
+-- commands/abyssea.lua: //ms abyssea: the Abyssea monsters that can be popped with what is in the bags, and the ones
+-- picked. //ms pop: pop the one whose ??? the player is at.
 -- Part of Mog Stocker: mogstocker.lua loads it with the shared table `ms` (see "commands" there) and
 -- asks the returned function about every command; it returns true when it handled the command.
 return function(ms)
-    local abyssea, norm, say = ms.abyssea, ms.norm, ms.say
+    local abyssea, norm, say, toggle_on = ms.abyssea, ms.norm, ms.say, ms.toggle_on
 
     return function(cmd, args)
+        if cmd == 'pop' then abyssea.pop_now(norm((table.concat(args, ' '):gsub('"', '')))); return true end
         if cmd ~= 'abyssea' then return false end
         local sub, text = norm(args[1]), norm((table.concat(args, ' ', 2):gsub('"', '')))
         if sub == 'add' or sub == 'remove' then
@@ -29,7 +31,8 @@ return function(ms)
             end
         end
         if not any then say('No pop items held, and no Abyssea monsters picked. //ms abyssea add <name, zone or all>, or the Abyssea tab of //ms ui.') end
-        say('Popping is not built yet: it needs a recording of one trade.')
+        say('At a ???: //ms pop. Popping the picked ones by walking up to them: '
+            .. (toggle_on('abyssea_pop') and 'on' or 'off (//ms toggle abyssea_pop on)'))
         return true
     end
 end

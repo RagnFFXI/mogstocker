@@ -135,6 +135,7 @@ function sim.build_resources(root, opts)
     res.roe_objectives = {}
     for _, r in ipairs(data('roe_data')) do res.roe_objectives[r.objective] = {id = r.objective, en = r.label,
         endesc = 'Vanquish experience-yielding sim ' .. r.toggle .. ' in non-Legion areas.'} end
+    for _, z in ipairs(data('abyssea_data')) do zone_id = zone_id + 1; add_zone(zone_id, z.zone) end
     for _, f in ipairs(data('foes_data')) do
         if not zone_by_name[f.zone] then zone_id = zone_id + 1; add_zone(zone_id, f.zone) end
         res.roe_objectives[f.id] = {id = f.id, en = 'Peculiar Foes ' .. f.number .. ' (M)'}
@@ -330,7 +331,7 @@ function sim.install(addon_dir)
         ffxi = {
             get_info = function() return {logged_in = true, zone = zone_by_name[world.zone], mog_house = false,
                                           menu_open = world.menu_open, chat_open = world.chat_open} end,
-            get_player = function() return {name = world.player, status = world.status or 0} end,
+            get_player = function() return {name = world.player, status = world.status or 0, buffs = world.buffs or {}} end,
             get_key_items = function()
                 local t = {}
                 for i, k in ipairs(world.kis) do t[i] = k end
@@ -347,6 +348,7 @@ function sim.install(addon_dir)
                 t.count = n
                 return t
             end,
+            get_mob_by_target = function(t) if t == 'me' then return world.me or {x = 0, y = 0} end end,
             get_mob_array = function()
                 local t = {}
                 for i, m in pairs(world.mobs) do t[i] = m end

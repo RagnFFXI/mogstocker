@@ -14,7 +14,7 @@ return function(ms)
 
     -- once a second: start a visit if one is needed, click a Limbus "???", keep Unity NM objectives, remind of timers
     local parts = {{'NPC visits', tick}, {'the Limbus click', click_tick}, {'Unity NMs', unm_tick},
-                   {'Ambuscade primers', roe_tick}, {'Peculiar Foes', foes.tick}, {'timer reminders', timer_reminders}}
+                   {'Ambuscade primers', roe_tick}, {'Peculiar Foes', foes.tick}, {'Abyssea pops', ms.abyssea_tick}, {'timer reminders', timer_reminders}}
     local reported = {}
     local last = 0
     windower.register_event('prerender', function()
@@ -65,6 +65,22 @@ return function(ms)
         local f = io.open(windower.addon_path .. 'record.log', 'a')
         if not f then return end
         f:write(('%s bag zone=%s\n%s\n'):format(os.date('%H:%M:%S'), tostring(zone_name()), text == '' and '    none' or text))
+        f:close()
+    end
+
+    -- While recording: a trade in words: who it was offered to, where that is, and which items
+    local function log_trade(p)
+        local npc = windower.ffxi.get_mob_by_index and windower.ffxi.get_mob_by_index(p['Target Index'] or p['Index'] or 0)
+        local bag, items = windower.ffxi.get_items(0) or {}, {}
+        for i = 1, p['Number of Items'] or 0 do
+            local it = bag[p['Item Index ' .. i]]
+            local r = it and res.items[it.id]
+            items[i] = ('%s %s[%s]'):format(tostring(p['Item Count ' .. i]), r and r.en or '?', tostring(it and it.id))
+        end
+        local f = io.open(windower.addon_path .. 'record.log', 'a')
+        if not f then return end
+        f:write(('%s trade to %s index=%s x=%s y=%s z=%s: %s\n'):format(os.date('%H:%M:%S'), npc and npc.name or '?',
+            tostring(npc and npc.index), tostring(npc and npc.x), tostring(npc and npc.y), tostring(npc and npc.z), table.concat(items, ' + ')))
         f:close()
     end
 
@@ -190,6 +206,7 @@ return function(ms)
         if not state.recording or injected then return end
         -- log everything but the constant position updates, so we can spot a shop-close packet
         if id ~= 0x015 then log('outgoing', id, data) end
+        if id == 0x036 then log_trade(packets.parse('outgoing', data)) end
         log_bag()
     end)
 

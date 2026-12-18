@@ -19,6 +19,7 @@ return {
     venus_orb   = {cost = '10 stored Silver Vouchers each time', short = '10 stored vouchers'},
     geas_trade  = {cost = 'the items for each Geas Fete monster you picked', short = 'takes the items'},
     radialens   = {cost = '10,000 silt each time you have none (it lasts an hour, or until you zone)', short = '10,000 silt each time'},
+    abyssea_pop = {cost = 'the pop items of each Abyssea monster you picked; the monster appears at once', short = 'takes the items'},
     nyzul       = {cost = 'your Imperial Army I.D. tag', short = 'takes an I.D. tag'},
     neo_nyzul   = {cost = 'your Imperial Army I.D. tag', short = 'takes an I.D. tag'},
     curio       = {cost = 'gil, for the items on your list'},

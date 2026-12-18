@@ -201,7 +201,8 @@ function M.new(api, st)
     function R.abyssea()
         local rows = {}
         rows[#rows + 1] = line({{'ABYSSEA: pops that take items  '}, {'[Refresh]', function() end}}, C.head)
-        rows[#rows + 1] = line({{'Shows what you can pop. Popping is not built yet.'}}, C.dim)
+        rows[#rows + 1] = toggle_row('abyssea_pop', 'Pop the monsters ticked below', true)
+        rows[#rows + 1] = line({{'      when you walk up to their ???. By hand: //ms pop'}}, C.dim)
         for i, z in ipairs(api.abyssea_list()) do
             local open, button = opener('abyssea' .. i, false)
             rows[#rows + 1] = line(all_none({button, {('%-11s'):format((z.zone:gsub('^Abyssea %- ', ''))), button[2]},

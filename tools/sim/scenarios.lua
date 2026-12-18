@@ -998,6 +998,49 @@ add('geas_refused', function(sim)
     sim.run(120)                                                  -- refused twice, then left alone; too little silt, said once
 end)
 
+add('abyssea_pop', function(sim)
+    for id, name in pairs({[2923] = 'Ctrice. Tailmeat', [2949] = 'Quiv. Eft Egg', [2922] = 'Eft Egg'}) do sim.add_item(id, name, 1) end
+    sim.world.zone = 'Abyssea - Tahrongi'
+    local data = dofile(arg[1] .. '/abyssea_data.lua')
+    local x = {}
+    for _, z in ipairs(data) do for _, nm in ipairs(z.nms) do x[nm.name] = nm.x end end
+    local spot = sim.add_mob({id = 16961001, index = 601, name = '???', dist = 3, x = x.Alectryon + 0.4, y = 10, z = 0})
+    local takes = true
+    sim.on_outgoing = function(id, f)
+        if id ~= 0x036 then return end
+        if not takes then sim.note('world: not taken'); return end
+        for i = 1, f['Number of Items'] do sim.take_slot(f['Item Index ' .. i], f['Item Count ' .. i]) end
+        spot.valid_target = false
+        sim.note('world: a monster appears')
+    end
+    sim.files({['abyssea.lua'] = 'return {["Alectryon"] = true}'})
+    sim.put_item('Ctrice. Tailmeat', 1); sim.put_item('Quiv. Eft Egg', 1)
+    sim.start()
+    sim.run(20)                                                   -- the switch is off: nothing
+    sim.command('toggle abyssea_pop on')
+    sim.world.buffs = {1}
+    sim.run(10)                                                   -- weakened: waits
+    sim.world.buffs = {}
+    sim.run(10)                                                   -- pops
+    spot.valid_target = true
+    sim.put_item('Ctrice. Tailmeat', 1); sim.put_item('Quiv. Eft Egg', 1)
+    sim.run(60)                                                   -- back, but the player never left: nothing
+    sim.world.me = {x = 40, y = 0}; spot.valid_target = false
+    sim.run(5)
+    sim.world.me = {x = 0, y = 0}; spot.valid_target = true; takes = false
+    sim.run(60)                                                   -- walked up again; not taken: said once
+    takes = true
+    sim.command('pop gancanagh')                                  -- wrong spot
+    sim.command('pop')                                            -- by hand
+    sim.run(10)
+    sim.command('pop')                                            -- no ??? now
+    spot.valid_target = true
+    sim.command('pop')                                            -- no items now
+    spot.x = 9999
+    sim.command('pop'); sim.put_item('Eft Egg', 1); sim.command('pop abas')
+    sim.run(10)
+    sim.zone_to('Sim nowhere'); sim.command('pop')
+end)
 add('abyssea_list', function(sim)
     for id, name in pairs({[2923] = 'Ctrice. Tailmeat', [2949] = 'Quiv. Eft Egg', [2908] = 'Oblivispore'}) do sim.add_item(id, name, 1) end
     sim.world.zone = 'Sim nowhere'
