@@ -113,6 +113,14 @@ return {
     -- from the player's list (//ms delve add <color>); see delve_data.lua for the recorded trades.
     {name = 'Anomaly Expert', zones = {'Eastern Adoulin'}, jobs = {{kind = 'delve', toggle = 'delve'}}},
 
+    -- The Odyssean Passage (Leafallia, H-8) turns a Befouled Water into the key item that lets a party leader enter
+    -- Vagary. Recorded 2026-12-17 (NPC id 17928265, index 73): one Befouled Water traded, no menu and no event, and the
+    -- prototype sigil pearl (key item 2641) in the key item update of the same second. Not recorded: a trade while a pearl
+    -- is held, and the passage's other turn-ins (fabricated pearls and wards), which the addon leaves alone.
+    {name = 'Odyssean Passage', zones = {'Leafallia'},
+     jobs = {{kind = 'trade_now', item = 'Befouled Water', gives = 'prototype sigil pearl', label = 'the Vagary pearl',
+              toggle = 'vagary_pearl'}}},
+
     -- The "???" NPCs in the Limbus zones are clicked when you walk past (settings.click, //ms click).
     -- Each gives its Code item once a real-life week (only one can be held), so the click is skipped while
     -- the item is held or for a week after receiving it. Only the click itself was recorded (Apollyon index

@@ -68,6 +68,16 @@ return function(ms)
         f:close()
     end
 
+    -- While recording: the name and place of whatever was clicked (every ??? and gate is only a number in the packet)
+    local function log_click(p)
+        local npc = windower.ffxi.get_mob_by_index and windower.ffxi.get_mob_by_index(p['Target Index'] or 0)
+        local f = npc and io.open(windower.addon_path .. 'record.log', 'a')
+        if not f then return end
+        f:write(('%s clicked %s index=%s x=%s y=%s z=%s\n'):format(os.date('%H:%M:%S'), npc.name, tostring(npc.index),
+            tostring(npc.x), tostring(npc.y), tostring(npc.z)))
+        f:close()
+    end
+
     -- While recording: a trade in words: who it was offered to, where that is, and which items
     local function log_trade(p)
         local npc = windower.ffxi.get_mob_by_index and windower.ffxi.get_mob_by_index(p['Target Index'] or p['Index'] or 0)
@@ -207,6 +217,10 @@ return function(ms)
         -- log everything but the constant position updates, so we can spot a shop-close packet
         if id ~= 0x015 then log('outgoing', id, data) end
         if id == 0x036 then log_trade(packets.parse('outgoing', data)) end
+        if id == 0x01A then
+            local p = packets.parse('outgoing', data)
+            if p['Category'] == 0 then log_click(p) end
+        end
         log_bag()
     end)
 

@@ -998,6 +998,28 @@ add('geas_refused', function(sim)
     sim.run(120)                                                  -- refused twice, then left alone; too little silt, said once
 end)
 
+add('vagary_pearl', function(sim)
+    sim.world.zone = 'Leafallia'
+    local npc = sim.add_mob({id = 17928265, index = 73, name = 'Odyssean Passage', dist = 3})
+    local takes = true
+    sim.on_outgoing = function(id, f)
+        if id ~= 0x036 then return end
+        if not takes then sim.note('world: not taken'); return end
+        sim.take_slot(f['Item Index 1'], f['Item Count 1'])
+        sim.give_ki('prototype sigil pearl')
+        sim.note('world: pearl given')
+    end
+    sim.put_item('Befouled Water', 1)
+    sim.start()
+    sim.run(10)                                                   -- off: nothing
+    sim.command('toggle vagary_pearl on')
+    sim.run(20)                                                   -- traded
+    sim.put_item('Befouled Water', 1)
+    sim.run(20)                                                   -- pearl held: nothing
+    sim.take_ki('prototype sigil pearl'); takes = false
+    sim.move(npc, 50); sim.run(40); sim.move(npc, 3)
+    sim.run(40)                                                   -- refused: said once, item kept
+end)
 add('abyssea_pop', function(sim)
     for id, name in pairs({[2923] = 'Ctrice. Tailmeat', [2949] = 'Quiv. Eft Egg', [2922] = 'Eft Egg'}) do sim.add_item(id, name, 1) end
     sim.world.zone = 'Abyssea - Tahrongi'

@@ -109,6 +109,7 @@ function sim.build_resources(root, opts)
                 for id = 3234, 3236 do add_ki(id, j.name) end       -- one id per copy held (npc_data.lua)
             elseif j.kind == 'ki' and j.name == opts.no_ki then      -- a name the game does not know
             elseif j.kind == 'ki' then ki(j.name)
+            elseif j.kind == 'trade_now' then ki(j.gives); if not item_by_name[j.item:lower()] then add_item(next_item, j.item, 1); next_item = next_item + 1 end
             elseif j.kind == 'ki_set' then for _, n in ipairs(j.names) do ki(n) end
             end
         end

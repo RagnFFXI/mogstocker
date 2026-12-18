@@ -252,6 +252,7 @@ return {
 [  95.00] chat: [Mog Stocker]   neo_nyzul    on
 [  95.00] chat: [Mog Stocker]   gems         on
 [  95.00] chat: [Mog Stocker]   delve        on
+[  95.00] chat: [Mog Stocker]   vagary_pearl off
 [  95.00] chat: [Mog Stocker]   limbus       on
 [  95.00] chat: [Mog Stocker]   deposit      on
 [  95.00] chat: [Mog Stocker]   orbs         on
@@ -290,9 +291,9 @@ return {
 [ 196.00] out 0x10C RoE Quest=3999
 [ 256.00] chat: [Mog Stocker] The objective Ambuscade Primer Vol. 2 (Target: Sim primer2) was not accepted after 3 tries. Is Ambuscade unlocked (Gorpa-Masorpa in Mhaura)? Trying again every 30 minutes.
 [1996.00] out 0x10C RoE Quest=3999
-[2125.00] world: key item Ambuscade Primer Volume One (60011) received
+[2125.00] world: key item Ambuscade Primer Volume One (60012) received
 [2125.00] in  0x111 RoE Quest ID 1=4001
-[2195.00] world: key item Ambuscade Primer Volume One (60011) gone
+[2195.00] world: key item Ambuscade Primer Volume One (60012) gone
 [2195.00] command: //ms record
 [2195.00] chat: [Mog Stocker] Recording ON (automation paused). Do the transaction by hand. Log: addons/mogstocker/record.log
 [2265.00] command: //ms record off
@@ -656,7 +657,7 @@ return {
 [   2.00] command: //ms check
 [   2.00] chat: [Mog Stocker] All names resolve.
 [   2.00] command: //ms selftest
-[   2.00] chat: [Mog Stocker] Self-test: 262 checks, 0 problem(s).
+[   2.00] chat: [Mog Stocker] Self-test: 264 checks, 0 problem(s).
 [   2.00] command: //ms status
 [   2.00] chat: [Mog Stocker] enabled=true paused=false recording=false range=5.5 zone=Port Jeuno
 [   2.00] command: //ms toggles
@@ -673,6 +674,7 @@ return {
 [   2.00] chat: [Mog Stocker]   neo_nyzul    off
 [   2.00] chat: [Mog Stocker]   gems         on
 [   2.00] chat: [Mog Stocker]   delve        on
+[   2.00] chat: [Mog Stocker]   vagary_pearl off
 [   2.00] chat: [Mog Stocker]   limbus       on
 [   2.00] chat: [Mog Stocker]   deposit      on
 [   2.00] chat: [Mog Stocker]   orbs         on
@@ -1062,6 +1064,7 @@ return {
 [   5.00] chat: [Mog Stocker]   [off] radialens    10,000 silt each time you have none (it lasts an hour, or until you zone)
 [   5.00] chat: [Mog Stocker]   [off] sinister     5,000 bayld
 [   5.00] chat: [Mog Stocker]   [off] spent_orbs   your spent Mars or Venus Orb, for a random item
+[   5.00] chat: [Mog Stocker]   [off] vagary_pearl a Befouled Water, when you hold no prototype sigil pearl
 [   5.00] chat: [Mog Stocker]   [off] venus_orb    10 stored Silver Vouchers each time
 [   5.00] chat: [Mog Stocker]   [off] voucher_buy  100,000 gil each, up to 5 a month
 [   5.00] chat: [Mog Stocker]   [off] vouchers     stores every Silver Voucher you carry with Greyson
@@ -1116,6 +1119,7 @@ return {
 [   5.00] chat: [Mog Stocker]   [off] radialens    10,000 silt each time you have none (it lasts an hour, or until you zone)
 [   5.00] chat: [Mog Stocker]   [off] sinister     5,000 bayld
 [   5.00] chat: [Mog Stocker]   [off] spent_orbs   your spent Mars or Venus Orb, for a random item
+[   5.00] chat: [Mog Stocker]   [off] vagary_pearl a Befouled Water, when you hold no prototype sigil pearl
 [   5.00] chat: [Mog Stocker]   [off] venus_orb    10 stored Silver Vouchers each time
 [   5.00] chat: [Mog Stocker]   [off] voucher_buy  100,000 gil each, up to 5 a month
 [   5.00] chat: [Mog Stocker]   [off] vouchers     stores every Silver Voucher you carry with Greyson
@@ -1152,6 +1156,7 @@ return {
 [   5.00] chat: [Mog Stocker]   [off] radialens    10,000 silt each time you have none (it lasts an hour, or until you zone)
 [   5.00] chat: [Mog Stocker]   [off] sinister     5,000 bayld
 [   5.00] chat: [Mog Stocker]   [off] spent_orbs   your spent Mars or Venus Orb, for a random item
+[   5.00] chat: [Mog Stocker]   [off] vagary_pearl a Befouled Water, when you hold no prototype sigil pearl
 [   5.00] chat: [Mog Stocker]   [off] venus_orb    10 stored Silver Vouchers each time
 [   5.00] chat: [Mog Stocker]   [off] voucher_buy  100,000 gil each, up to 5 a month
 [   5.00] chat: [Mog Stocker]   [off] vouchers     stores every Silver Voucher you carry with Greyson
@@ -1829,6 +1834,33 @@ return {_spending_off = true, geas_trade = true}
 return {[2909] = true}
 ---- toggles.lua
 return {_spending_off = true, geas_trade = true, radialens = true}
+==== vagary_pearl
+[  10.00] command: //ms toggle vagary_pearl on
+[  10.00] chat: [Mog Stocker] vagary_pearl: on (costs: a Befouled Water, when you hold no prototype sigil pearl)
+[  11.00] run false
+[  11.00] chat: [Mog Stocker] Trading Befouled Water to Odyssean Passage. Hold still for a moment.
+[  11.00] out 0x036 Item Count 1=1 Item Index 1=1 Number of Items=1 Target=17928265 Target Index=73
+[  11.00] world: key item prototype sigil pearl (60011) received
+[  11.00] world: pearl given
+[  12.00] chat: [Mog Stocker] Got prototype sigil pearl.
+[  50.00] world: key item prototype sigil pearl (60011) gone
+[  50.00] world: Odyssean Passage now 50 yalms away
+[  90.00] world: Odyssean Passage now 3 yalms away
+[  91.00] run false
+[  91.00] chat: [Mog Stocker] Trading Befouled Water to Odyssean Passage. Hold still for a moment.
+[  91.00] out 0x036 Item Count 1=1 Item Index 1=1 Number of Items=1 Target=17928265 Target Index=73
+[  91.00] world: not taken
+[  99.50] chat: [Mog Stocker] No prototype sigil pearl yet, and the Befouled Water is still in your inventory.
+---- toggles.lua
+return {
+    ["_spending_off"] = true,
+    ["delve"] = true,
+    ["deposit"] = true,
+    ["moglophone2"] = true,
+    ["sinister"] = true,
+    ["vagary_pearl"] = true,
+    ["wildskeeper"] = true,
+}
 ==== abyssea_pop
 [  20.00] command: //ms toggle abyssea_pop on
 [  20.00] chat: [Mog Stocker] abyssea_pop: on (costs: the pop items of each Abyssea monster you picked; the monster appears at once)
@@ -2317,6 +2349,7 @@ return {
 [  32.00] chat: [Mog Stocker]   neo_nyzul    off
 [  32.00] chat: [Mog Stocker]   gems         on
 [  32.00] chat: [Mog Stocker]   delve        on
+[  32.00] chat: [Mog Stocker]   vagary_pearl off
 [  32.00] chat: [Mog Stocker]   limbus       on
 [  32.00] chat: [Mog Stocker]   deposit      on
 [  32.00] chat: [Mog Stocker]   orbs         on
@@ -2345,6 +2378,7 @@ return {
 [  33.00] chat: [Mog Stocker]   neo_nyzul    off
 [  33.00] chat: [Mog Stocker]   gems         off
 [  33.00] chat: [Mog Stocker]   delve        on
+[  33.00] chat: [Mog Stocker]   vagary_pearl off
 [  33.00] chat: [Mog Stocker]   limbus       on
 [  33.00] chat: [Mog Stocker]   deposit      on
 [  33.00] chat: [Mog Stocker]   orbs         on
@@ -2373,6 +2407,7 @@ return {
 [  34.00] chat: [Mog Stocker]   neo_nyzul    off
 [  34.00] chat: [Mog Stocker]   gems         on
 [  34.00] chat: [Mog Stocker]   delve        on
+[  34.00] chat: [Mog Stocker]   vagary_pearl off
 [  34.00] chat: [Mog Stocker]   limbus       on
 [  34.00] chat: [Mog Stocker]   deposit      on
 [  34.00] chat: [Mog Stocker]   orbs         on
@@ -2453,6 +2488,7 @@ return {
 [  40.50] chat: [Mog Stocker]   [off] radialens    10,000 silt each time you have none (it lasts an hour, or until you zone)
 [  40.50] chat: [Mog Stocker]   [on ] sinister     5,000 bayld
 [  40.50] chat: [Mog Stocker]   [off] spent_orbs   your spent Mars or Venus Orb, for a random item
+[  40.50] chat: [Mog Stocker]   [off] vagary_pearl a Befouled Water, when you hold no prototype sigil pearl
 [  40.50] chat: [Mog Stocker]   [off] venus_orb    10 stored Silver Vouchers each time
 [  40.50] chat: [Mog Stocker]   [off] voucher_buy  100,000 gil each, up to 5 a month
 [  40.50] chat: [Mog Stocker]   [off] vouchers     stores every Silver Voucher you carry with Greyson
@@ -2460,7 +2496,7 @@ return {
 [  40.50] chat: [Mog Stocker] Free, on from the start: assault, canteen, limbus, moglophone
 [  40.50] chat: [Mog Stocker] Switch any of them with //ms toggle <name> on|off, or click it in the window (//ms ui).
 [  41.00] command: //ms selftest
-[  41.00] chat: [Mog Stocker] Self-test: 262 checks, 0 problem(s).
+[  41.00] chat: [Mog Stocker] Self-test: 264 checks, 0 problem(s).
 ---- stock.lua
 return {
 }

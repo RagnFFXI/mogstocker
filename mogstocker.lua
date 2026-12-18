@@ -1,7 +1,7 @@
 -- Mog Stocker. Copyright (c) 2026, RagnAsura. BSD 3-Clause License: see LICENSE.
 _addon.name     = 'mogstocker'
 _addon.author   = 'RagnAsura'
-_addon.version  = '0.8.4'
+_addon.version  = '0.9.0'
 _addon.commands = {'mogstocker', 'ms', 'restock', 'rs'}
 
 require('luau')
@@ -534,7 +534,8 @@ require('jobs.greyson')({
     send_trade_multi = shami.send_trade_multi, state = state, store = store, tradable = tradable})
 
 require('jobs.key_items')({
-    decline = decline, delve_jobs = delve_jobs, find_item = find_item, gem_jobs = gem_jobs, gem_slots = gem_slots,
+    decline = decline, delve_jobs = delve_jobs, find_item = find_item, finish = visit.finish, state = state,
+    gem_jobs = gem_jobs, gem_slots = gem_slots,
     has_ki = has_ki, job_kinds = job_kinds, ki_count = ki_count, last_try = last_try,
     note_collected = timer_jobs.note_collected, orb_jobs = orb_jobs, request = request, save_timers = save_timers,
     say = say, send_trade = send_trade, timer_rec = timer_rec, timer_state = timer_state, warned = warned})

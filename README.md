@@ -30,6 +30,7 @@ Walk up to an NPC and the addon quietly does the shopping for you: Curio Moogle 
 | Silver Vouchers | Greyson, Lower Jeuno | Stores your Silver Vouchers, buys the 5 a month, trades in a spent Mars or Venus Orb, gets a new Venus Orb (all off until you switch them on) | ✅ spent orbs · 🧪 storing, buying vouchers and the Venus Orb not yet seen working |
 | Geas Fete | Affi, Dremi, Shiftrix | Trades for the key items of the monsters you ticked; buys a Radialens (6.13) | ✅ works in the game at Affi and Shiftrix · 🧪 most single recipes not tried yet |
 | Abyssea pops | `???` in the nine Abyssea zones | Trades the pop items for the monsters you ticked, or with `//ms pop` (6.14) | ✅ done by the addon in Misareaux, both ways, with one and with two items; the other zones and three items untested |
+| Vagary pearl | Odyssean Passage, Leafallia | Trades a Befouled Water for the prototype sigil pearl when you hold none (`//ms toggle vagary_pearl on`). It leaves the passage's other turn-ins to you | 🧪 built from a recording, untested |
 | Limbus `???` | Apollyon and Temenos | Clicks the `???` once a week for the Apollyon / Temenos Code | 🧪 built, untested |
 | Unity NM objectives | Records of Eminence (no NPC) | Objectives for the Unity NMs in your zone (all 56 ids built in) | ✅ tested |
 | Peculiar Foes | Records of Eminence (no NPC) | The monthly objective of whichever of its 15 zones you enter (all ids built in) | 🧪 built, untested |
@@ -95,6 +96,7 @@ list in chat and opens the window. `//ms setup` shows it again at any time.
 | `geas_trade` | the items for each Geas Fete monster you ticked | off |
 | `radialens` | 10,000 silt each time you have none | off |
 | `spent_orbs` | your spent Mars or Venus Orb, for a random item | off |
+| `vagary_pearl` | a Befouled Water, when you hold no prototype sigil pearl | off |
 | `nyzul`, `neo_nyzul` | your Imperial Army I.D. tag | off |
 | `curio` | gil, for the items on your list | off |
 | `gems` | merit points | on, but buys nothing until you pick a gem |

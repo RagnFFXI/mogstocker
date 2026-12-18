@@ -1,9 +1,10 @@
 -- jobs/key_items.lua: the job kinds that fetch key items: from a menu (ki, also each phantom gem), several from one
--- choice (ki_set), by trade (each Delve color), and the list kinds the player fills in (gems, delve, orbs).
+-- choice (ki_set), by trade (trade: each Delve color; trade_now: no menu follows), and the list kinds the player fills in (gems, delve, orbs).
 -- Part of Mog Stocker: mogstocker.lua loads it with a table of the names below (see "the jobs" there)
 -- and takes back the names it returns.
 return function(ms)
     local decline, delve_jobs, find_item, gem_jobs = ms.decline, ms.delve_jobs, ms.find_item, ms.gem_jobs
+    local finish, state = ms.finish, ms.state
     local gem_slots, has_ki, job_kinds, ki_count = ms.gem_slots, ms.has_ki, ms.job_kinds, ms.ki_count
     local last_try, note_collected, orb_jobs, request = ms.last_try, ms.note_collected, ms.orb_jobs, ms.request
     local save_timers, say, send_trade, timer_rec = ms.save_timers, ms.say, ms.send_trade, ms.timer_rec
@@ -153,6 +154,32 @@ return function(ms)
             else
                 not_arrived(b.job.gives)
             end
+        end,
+    }
+
+    -- the same trade where the NPC opens no menu: the key item just arrives (the Vagary pearl)
+    job_kinds.trade_now = {
+        recorded = always,
+        needed = job_kinds.trade.needed,
+        open = function(b)
+            job_kinds.trade.open(b)
+            coroutine.schedule(function()
+                local got = wait_for(function() return has_ki(b.job.gives) == true end)
+                if state.busy ~= b or b.menu then return end
+                if got then
+                    say('Got ' .. b.job.gives .. '.')
+                elseif find_item(b.job.item) then
+                    say(('No %s yet, and the %s is still in your inventory.'):format(b.job.gives, b.job.item))   -- refused, or lag
+                else
+                    not_arrived(b.job.gives)
+                end
+                finish(b)
+            end, 0.5)
+        end,
+        menu = function(b)                           -- none was seen: leave it without choosing anything
+            say(('%s opened a menu that was not expected (%d); closing it.'):format(b.npc.name, b.menu.id))
+            decline(b)
+            return true
         end,
     }
 
