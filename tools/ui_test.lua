@@ -38,7 +38,7 @@ ui.init({settings = settings, norm = string.lower, say = function(s) check('said
     orbs = {}, primer_label = function(i) return 'Ambuscade Primer Vol. ' .. i end, foes_list = none, geas_pick = none,
     geas_list = function()
         local each = {{name = 'First shell', need = 3, have = 3}, {name = 'Second shell', need = 2, have = 1}}
-        local function nm(name, on) return {ki = 1, name = name, picked = on, state = 'missing', text = 'needs 1 Second shell +1 more', items = each} end
+        local function nm(name, on) return {ki = 1, name = name, picked = on, state = 'missing', text = 'Second shell: 1 of 2 +1 more', items = each} end
         return {{zone = 'Test zone', npc = 'Nobody', at = 'A-1', n = 2, picked = 1, shared = {},
                  tiers = {{name = 'Tier I', picked = 1, nms = {nm('Ticked', true), nm('Unticked', false)}}}}}
     end,

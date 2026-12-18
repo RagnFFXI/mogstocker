@@ -496,7 +496,7 @@ The window and the commands change the same switches and lists, and the window r
 for traded items. Tick the ones you farm in the Geas Fete tab (one by one, a tier, or a whole zone) and it shows, for each:
 
 - **key item held**, **ready to trade** (the items are in your inventory), or what is still missing. A monster you ticked lists
-  every item with how many you have; the others name the first missing one and how many more;
+  every item with how many you have; the others name the first missing one, as `Ayapec's Shell 4 of 5` (you have 4, it takes 5), and how many more kinds;
 - for Tier I, the zone's shared items: any one set gives any of its twelve monsters, and you choose which;
 - whether you hold a lens. Everyone in the party needs one to pop a monster.
 

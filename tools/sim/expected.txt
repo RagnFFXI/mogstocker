@@ -1942,7 +1942,7 @@ return {
 [   0.00] chat: [Mog Stocker] Escha - Zi'Tah (Affi, F-10): 3 picked, 1 ready to trade, 0 key items held
 [   0.00] chat: [Mog Stocker]   Wepwawet: needs a shared item
 [   0.00] chat: [Mog Stocker]   Fleetstalker: ready to trade
-[   0.00] chat: [Mog Stocker]   Pazuzu: needs 1 Duskcrawler
+[   0.00] chat: [Mog Stocker]   Pazuzu: Duskcrawler 0 of 1
 [   0.00] chat: [Mog Stocker] Lens: none held (needed to pop a monster). Trades: off (//ms toggle geas_trade on)
 [   0.00] command: //ms geas
 [   0.00] chat: [Mog Stocker] Escha - Zi'Tah (Affi, F-10): 3 picked, 2 ready to trade, 1 key items held

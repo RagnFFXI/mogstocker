@@ -41,12 +41,12 @@ return function(ms)
         end
         local lacking = {}
         for _, s in ipairs(nm.items) do
-            local short = s[2] - (items[s[1]] or 0)
-            if short > 0 then lacking[#lacking + 1] = ('%d %s'):format(short, item_name(s[1])) end
+            local have = items[s[1]] or 0        -- held and wanted, not the difference: 'needs 1' read as a recipe of one
+            if have < s[2] then lacking[#lacking + 1] = ('%s %d of %d'):format(item_name(s[1]), have, s[2]) end
         end
         if #lacking == 0 then return 'ready', 'ready to trade' end
-        return 'missing', 'needs ' .. lacking[1] .. (#lacking > 1 and (' +%d more'):format(#lacking - 1) or ''),
-            'needs ' .. table.concat(lacking, ', ')
+        return 'missing', lacking[1] .. (#lacking > 1 and (' +%d more'):format(#lacking - 1) or ''),
+            table.concat(lacking, ', ')
     end
 
     -- the menu a trade for this monster opens, and the option that picks it; nothing if it was never recorded

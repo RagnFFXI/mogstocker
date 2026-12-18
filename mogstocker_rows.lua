@@ -185,7 +185,7 @@ function M.new(api, st)
                     rows[#rows + 1] = line(all_none({{('  %s  (%d of %d)%s  '):format(t.name, t.picked, #t.nms, t.by_hand and '  trade by hand' or '')}}, t.nms, api.geas_pick), C.head)
                     for _, nm in ipairs(t.nms) do
                         local f = function() api.geas_pick({nm}, not nm.picked) end
-                        local each = nm.picked and nm.items or nil           -- ticked: every item; otherwise 'needs X +1 more'
+                        local each = nm.picked and nm.items or nil           -- ticked: every item; otherwise 'X 1 of 5 +1 more'
                         rows[#rows + 1] = line({{'  '}, {check(nm.picked), f},
                             {('%-24s %s'):format(nm.name, each and 'needs:' or nm.text), f}},
                             nm.state ~= 'missing' and C.on or nm.picked and C.warn or C.off)
