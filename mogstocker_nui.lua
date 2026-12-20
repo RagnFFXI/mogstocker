@@ -36,8 +36,10 @@ local S = {open = false, started = false, dead = false, said = false, next_try =
            moji = nil, scroll = 0, drag = nil, swallow_up = false,
            header = nil, body = nil, body_h_total = 0, bar = nil}
 
-local ROW_H, PAD, SB_W, TITLE_H = 20, 12, 14, 30
-local HDR_Y = TITLE_H + 6
+-- nui's frame has no title bar: like the game's log window it writes the title on the top edge, so the tab row
+-- starts just under that edge. The window is moved by that edge or by any empty spot in the two rows at the top.
+local ROW_H, PAD, SB_W = 20, 12, 14
+local HDR_Y = 14
 local BODY_TOP = HDR_Y + 2 * ROW_H + 6
 local FOOTER_H = 28
 local MIN_W, MAX_W, MIN_H, MAX_H = 360, 1100, 260, 900
@@ -98,12 +100,12 @@ local function send(id, z, buf)
     if #buf == 0 then nui.layer(id) else nui.layer(id, z, table.concat(buf, '\n')) end
 end
 
-local function text_cmds(buf, rows, laid, top, color_of)
+local function text_cmds(buf, rows, laid, left, top, color_of)
     for i, row in ipairs(rows) do
         local y = top + (i - 1) * ROW_H + 2
         for _, p in ipairs(laid[i]) do
             if p.text:find('%S') then
-                add(buf, 'T', px(p.x0), px(y), hex(color_of(row)), p.text)
+                add(buf, 'T', px(left + p.x0), px(y), hex(color_of(row)), p.text)
             end
         end
     end
@@ -112,7 +114,7 @@ end
 local function build_frame(g)
     local buf = {}
     add(buf, 'W', '0', '0', px(g.w), px(g.h), 'Mog Stocker', '1')
-    add(buf, 'T', px(PAD), px(g.h - FOOTER_H + 6), hex(C.dim), 'Drag the title bar to move, the corner to resize.')
+    add(buf, 'T', px(PAD), px(g.h - FOOTER_H + 6), hex(C.dim), 'Drag the top edge or a gap by the tabs to move, the corner to resize.')
     send(1, 1, buf)
 end
 
@@ -144,7 +146,7 @@ local function build_header()
     S.header = {rows = rows, laid = {}}
     for i, r in ipairs(rows) do S.header.laid[i] = lay_out(r) end
     local buf = {}
-    text_cmds(buf, rows, S.header.laid, HDR_Y, function(r) return r.color or C.on end)
+    text_cmds(buf, rows, S.header.laid, PAD, HDR_Y, function(r) return r.color or C.on end)
     send(2, 2, buf)
 end
 
@@ -153,7 +155,7 @@ local function build_body()
     S.body = {rows = rows, laid = {}}
     for i, r in ipairs(rows) do S.body.laid[i] = lay_out(r) end
     local buf = {}
-    text_cmds(buf, rows, S.body.laid, 0, function(r) return r.color or C.on end)
+    text_cmds(buf, rows, S.body.laid, 0, 0, function(r) return r.color or C.on end)
     send(3, 3, buf)
     S.body_h_total = #rows * ROW_H
     S.dirty = false
@@ -259,7 +261,7 @@ local function on_down(g, lx, ly)
     local wx, wy = lx - g.x, ly - g.y
     if wx > g.w - 22 and wy > g.h - 22 then                       -- the resize grip
         S.drag = {kind = 'resize'}
-    elseif wy < TITLE_H then                                       -- the title bar
+    elseif wy < HDR_Y then                                         -- the top edge
         S.drag = {kind = 'window', ox = wx, oy = wy}
     elseif S.bar and wx >= S.bar.x0 and wx <= S.bar.x1 and wy >= BODY_TOP and wy < BODY_TOP + g.body_h then
         if wy >= S.bar.top and wy < S.bar.top + S.bar.thumb then   -- grab the thumb
@@ -269,7 +271,9 @@ local function on_down(g, lx, ly)
         end
     elseif wy >= HDR_Y and wy < HDR_Y + 2 * ROW_H then             -- the tab row and the page buttons
         local row = math.floor((wy - HDR_Y) / ROW_H) + 1
-        click_parts(S.header.laid[row], wx)
+        if not click_parts(S.header.laid[row], wx - PAD) then      -- not on a button: move the window
+            S.drag = {kind = 'window', ox = wx, oy = wy}
+        end
     elseif wy >= BODY_TOP and wy < BODY_TOP + g.body_h and wx >= PAD and wx < PAD + g.body_w then
         local row = math.floor((wy - BODY_TOP + S.scroll) / ROW_H) + 1
         if S.body.laid[row] then click_parts(S.body.laid[row], wx - PAD) end

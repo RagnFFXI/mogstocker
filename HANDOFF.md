@@ -4,14 +4,14 @@ Context that is not in the code, written for whoever picks this project up next 
 none of the earlier conversation). Read `CLAUDE.md` for the rules, `DEVELOPING.md` for the map, `README.md` for
 behaviour.
 
-## 0. Where we are (2026-12-20, version 0.11.0)
+## 0. Where we are (2026-12-20, version 0.11.1)
 
 | | |
 |---|---|
-| **Waiting for a test in the game** | The game-style window (0.11.0): the nui DLL is built and installed on the laptop, and the window passes `tools/nui_test.lua`; nothing of it has been drawn in the game yet (`//ms ui status`, `//ms ui`, click each tab, drag, resize, scroll, `[Close]`). Items from other bags (`other_bags`), first with Geas Fete at Affi (Fleetstalker: 5 Riftborn Boulder out of a large stack), then an Abyssea pop. The same next to a sorting addon (Steward): the player has someone else who may test this; the player does not normally run Steward |
+| **Waiting for a test in the game** | The game-style window: **0.11.0 works in the game** (the player, 2026-12-20: "looks great overall, very smooth scrolling"). He asked for the empty space at the top to go: nui's frame writes its title on the top edge and has no title bar, but the layout kept 36 px for one. 0.11.1 starts the tabs 14 px down, moves the window by the top edge or a gap in the two top rows, and lines the tabs up with the rows (they were at the frame's left edge). To see: the new top, dragging by a gap, the title not touching `[Close]`. Items from other bags (`other_bags`), first with Geas Fete at Affi (Fleetstalker: 5 Riftborn Boulder out of a large stack), then an Abyssea pop. The same next to a sorting addon (Steward): the player has someone else who may test this; the player does not normally run Steward |
 | **Also built, not seen in the game** | The Vagary pearl trade; the Geas Fete rows of 0.8.3 and 0.8.4; trading with Dremi; Zi'Tah Tier II; buying and storing silver vouchers; getting a Venus Orb |
 | **Recordings wanted** | One Vagary run (start before clicking the gate, set that boss's two weekly objectives by hand, stop once outside); a Mars Orb from Greyson; a Tribulens |
-| **Next to build** | 1. Fixes to the game-style window from its first test. 2. Vagary weekly objectives, after that recording. 3. `other_bags` for the Vagary pearl, Delve and spent orbs, after its test; Shami's deposits and Greyson's voucher storing get a switch of their own. Later: Ruspix's plate as an optional switch, for those who want it (the player, 2026-12-20) |
+| **Next to build** | 1. More fixes to the game-style window if 0.11.1 needs them. 2. Vagary weekly objectives, after that recording. 3. `other_bags` for the Vagary pearl, Delve and spent orbs, after its test; Shami's deposits and Greyson's voucher storing get a switch of their own. Later: Ruspix's plate as an optional switch, for those who want it (the player, 2026-12-20) |
 | **Ideas, not decided** | A.M.A.N. shops, Dynamis medals (section 4b); outside testers and a packaged release for new players |
 
 Keep this table current: it is the first thing a new session reads.

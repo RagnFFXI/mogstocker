@@ -491,8 +491,8 @@ The window and the commands change the same switches and lists, and the window r
 - `//ms ui` uses the game-style window if `libs\_mogstocker.dll` is built and loads, and the plain one otherwise.
 - **To build the DLL** see `plugin/README.md`: install a 32-bit MinGW (MSYS2 on Windows, `g++-mingw-w64-i686` on
   Linux), run `plugin\build.bat` or `sh plugin/build.sh`, put the result in `libs\`, reload the addon.
-- Click a tab, a `[ ]` tick, a `[+]` or any word of a row to use it; drag the title bar to move the window and the
-  three steps in the bottom-right corner to resize it; the wheel, the bar, or `[Page up]` / `[Page down]` to scroll.
+- Click a tab, a `[ ]` tick, a `[+]` or any word of a row to use it; drag the top edge, or any gap in the two rows at
+  the top, to move the window, and the three steps in the bottom-right corner to resize it; the wheel, the bar, or `[Page up]` / `[Page down]` to scroll.
 - `//ms ui status` says which window is in use and why; `//ms ui backend texts` forces the plain one.
 - The game-style window is sized in pixels (`ui_w`, `ui_h`); the plain one in rows and characters.
 

@@ -159,7 +159,7 @@ press(2, '[ Abyssea ]')
 check('a click on a tab switches to it', find(2, '[*Abyssea*]'))
 press(3, '[+]')
 check('the zone opens', find(3, 'Monster 1 '))
-check('the body is clipped to the window', pos[3].clip and pos[3].clip[4] - pos[3].clip[2] == 460 - (30 + 6 + 40 + 6) - 28)
+check('the body is clipped to the window', pos[3].clip and pos[3].clip[4] - pos[3].clip[2] == 460 - (14 + 40 + 6) - 28)
 check('the list is longer than the window', layers[4].cmds[1][1] == 'R' and #layers[4].cmds > 6)
 
 fits('Abyssea')
@@ -183,7 +183,19 @@ check('the tick is shown on its row', tick_y ~= nil and tick_y == name_y)
 press(3, '[x] ')
 check('a click on the tick clears it', nms[2].picked == false)
 
--- drag the title bar by (90, 60) screen pixels
+check('the tabs start just under the top edge', select(2, find(2, '[ Main ]')) == settings.ui_y + 14 + 2
+      or select(2, find(2, '[*Main*]')) == settings.ui_y + 14 + 2)
+check('the tabs line up with the rows below', select(1, find(2, '[')) == settings.ui_x + 12)
+-- a gap in the tab row moves the window, and gives it back
+do
+    local tx, ty = find(2, '[Close]')
+    mouse(1, tx - 6, ty + 6); mouse(0, tx + 14, ty + 16); mouse(2, tx + 14, ty + 16)
+    check('a gap by the tabs moves the window', settings.ui_x == 120 and settings.ui_y == 60)
+    tx, ty = find(2, '[Close]')
+    mouse(1, tx - 6, ty + 6); mouse(0, tx - 26, ty - 4); mouse(2, tx - 26, ty - 4)
+    check('and back', settings.ui_x == 100 and settings.ui_y == 50)
+end
+-- drag the top edge by (90, 60) screen pixels
 local before = saved
 mouse(1, wx + 200, wy + 10); mouse(0, wx + 290, wy + 70); mouse(2, wx + 290, wy + 70)
 check('dragging the title moves the window', settings.ui_x == 100 + 90 and settings.ui_y == 50 + 60)
