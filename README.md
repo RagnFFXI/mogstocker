@@ -765,7 +765,7 @@ The log holds the exact menu choices and packets, which get turned into replay s
 - **Timer estimates:** the NPC's real remaining time and stored count are not read yet (see 6.6).
 - Curio submenus beyond the first four (keys and similar) are not in the catalog.
 - The window is a first version: it is untested in game, and some rows (such as sorting or searching the Curio items) are still plain.
-- **The game-style window:** the DLL has been built (0.11.0) and the window passes a stand-in test outside the game (`tools/nui_test.lua`), but it has not been run in the game yet.
+- **The game-style window** works in the game (0.11.1). The DLL is not in the download yet: build it as `plugin/README.md` says.
 
 ---
 
