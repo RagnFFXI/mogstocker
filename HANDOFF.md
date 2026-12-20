@@ -4,15 +4,15 @@ Context that is not in the code, written for whoever picks this project up next 
 none of the earlier conversation). Read `CLAUDE.md` for the rules, `DEVELOPING.md` for the map, `README.md` for
 behaviour.
 
-## 0. Where we are (2026-12-20, version 0.10.1)
+## 0. Where we are (2026-12-20, version 0.11.0)
 
 | | |
 |---|---|
-| **Waiting for a test in the game** | Items from other bags (`other_bags`), first with Geas Fete at Affi (Fleetstalker: 5 Riftborn Boulder out of a large stack), then an Abyssea pop. The same next to a sorting addon (Steward): the player has someone else who may test this; the player does not normally run Steward |
+| **Waiting for a test in the game** | The game-style window (0.11.0): the nui DLL is built and installed on the laptop, and the window passes `tools/nui_test.lua`; nothing of it has been drawn in the game yet (`//ms ui status`, `//ms ui`, click each tab, drag, resize, scroll, `[Close]`). Items from other bags (`other_bags`), first with Geas Fete at Affi (Fleetstalker: 5 Riftborn Boulder out of a large stack), then an Abyssea pop. The same next to a sorting addon (Steward): the player has someone else who may test this; the player does not normally run Steward |
 | **Also built, not seen in the game** | The Vagary pearl trade; the Geas Fete rows of 0.8.3 and 0.8.4; trading with Dremi; Zi'Tah Tier II; buying and storing silver vouchers; getting a Venus Orb |
 | **Recordings wanted** | One Vagary run (start before clicking the gate, set that boss's two weekly objectives by hand, stop once outside); a Mars Orb from Greyson; a Tribulens |
-| **Next to build** | 1. Vagary weekly objectives, after that recording. 2. `other_bags` for the Vagary pearl, Delve and spent orbs, after its test; Shami's deposits and Greyson's voucher storing get a switch of their own |
-| **Ideas, not decided** | Voidwatch voidstones, Ruspix's plate, A.M.A.N. shops, Dynamis medals (section 4b); outside testers and a packaged release for new players |
+| **Next to build** | 1. Fixes to the game-style window from its first test. 2. Vagary weekly objectives, after that recording. 3. `other_bags` for the Vagary pearl, Delve and spent orbs, after its test; Shami's deposits and Greyson's voucher storing get a switch of their own. Later: Ruspix's plate as an optional switch, for those who want it (the player, 2026-12-20) |
+| **Ideas, not decided** | A.M.A.N. shops, Dynamis medals (section 4b); outside testers and a packaged release for new players |
 
 Keep this table current: it is the first thing a new session reads.
 
@@ -41,7 +41,7 @@ shows how NPCs really reply, so every change still ends with the player testing 
 | **Built 2026-12-15, stand-in only, not yet run in game** | Recovery: (1) a poke with no answer is repeated (2.5 s apart, three times, only beside the NPC; never a trade, which could hand items over twice). (2) `//ms reset` (`commands/reset.lua`): closes the last menu the addon answered (option 0 / 16384, from `record.log`) and releases the client (incoming 0x052, layout from Windower's packet fields, idea from superwarp). It has never been tried on a really stuck character. (3) Items that are equipped or in the bazaar are not traded. (4) A visit with no progress for a minute is dropped; before, an error part-way left the addon busy until a reload. (5) Each part of the once-a-second tick runs on its own, so an error in one does not stop the others. (6) A visit of over 30 s no longer counts as leaving and coming back. Scenarios `npc_answers_late`, `npc_silent_walk_away`, `stuck_then_reset`, `trade_item_in_bazaar`, `visit_breaks`, `one_part_breaks` |
 | **Built 2026-12-15 (0.3.0), stand-in only, not yet run in game** | Safe defaults (`spending.lua`, `commands/setup.lua`): everything that costs something starts off for a new player, with a one-time welcome and `//ms setup`. A `toggles.lua` from before 0.3.0 (no `_spending_off` mark) keeps its old behaviour, written out as explicit switches; a missing or damaged one means spending stays off. Bayld prices are from BG Wiki. Scenarios `new_player_*`, `unreadable_switches_spend_nothing`, `upgrade_keeps_switches` |
 | **Built from a recording, not yet tested** | Weekly Limbus `???` click, cooldown timers and reminders, per-approach re-check, merit check for gems, the window (both drawings) |
-| **Written, never built or run** | The nui window: `mogstocker_nui.lua` and `plugin/` (needs a 32-bit DLL built with MinGW) |
+| **Built 2026-12-20 (0.11.0), stand-in only, not yet run in game** | The nui window. `libs/_mogstocker.dll` built on Linux with `g++-mingw-w64-i686` (GCC 13), no warnings; PE32, imports only KERNEL32 and msvcrt, NUI-TAG 1.2.10 with nui's canonical tree hash. `plugin/nui/` is byte for byte nui's tag v1.2.10 (upstream is at 1.3.1). What the native code does is in `plugin/README.md`. `tools/nui_test.lua` (stand-in DLL and mouse, run by the preflight) found two bugs, both fixed: the `[Page up]` / `[Page down]` buttons were not clickable, and `[Close]` drew the window again at once. The DLL is not committed (`*.dll` is git-ignored); it was copied to the laptop install |
 | **Assumed, not seen** | Curio Moogle at Port San d'Oria; gem NPC Raving Opossum behaves like the tested ones (Trisvain confirmed in game 2026-12-11: phantom gem of rage arrived) |
 | **Unknown** | See section 4 |
 
@@ -91,7 +91,7 @@ items appear in the recorded shop lists, with matching slot, price and category.
 | Vagary: the pearl | Built 2026-12-17 (0.9.0, switch `vagary_pearl`, off) from a recording: one Befouled Water, no menu, key item 2641 at once. Not run by the addon yet. Not recorded: a trade while a pearl (2641, 2823 or 2824) is held |
 | Vagary: weekly objectives | To do. Ids are in Windower's `res/roe_objectives.lua`: 3400 and 3401 Putraxia, 3402 and 3403 Rancibus, 3404 and 3405 Palloritus, 3406 and 3407 Perfidien, 3408 and 3409 Plouton; one-time ones 879 to 883. Both of a pair can be set, and one kill completes both (the player). Plan: set the pair for the gate used (BG Wiki: Deathborne = Palloritus, Duskbrood = Putraxia, Brash = Rancibus; Perfidien and Plouton by the pearl held, 2823 and 2824), cancel what is left on the way out. Needs a recording of one entry, to see the gate and the zone (Outer Ra'Kaznar [U1], [U2] or [U3]), and whether the weekly ones appear only after the one-time one |
 | Items in other bags | Built 2026-12-18 (0.10.0, `jobs/bags.lua`, switch `other_bags`, off) for Geas Fete and Abyssea. Uses `windower.ffxi.get_item(bag, slot, count)`. 0.10.1 keeps sorting addons out of a trade (0x029 packets, `settled`, `protect` and `moving` in `jobs/bags.lua`; Steward read: its own moves are injected 0x029, its automatic sort is off at load and waits 4 quiet seconds). **Not run in the game yet**; to see: that blocking another addon's injected 0x029 works, that a part of a stack can be moved, and how fast it arrives. Next, once it works (agreed with the player): the Vagary pearl, Delve, spent orbs; Shami's deposits and Greyson's voucher storing take everything, so those get a switch of their own |
-| nui DLL | Build (MSYS2 MinGW 32-bit, see `plugin/README.md`) and test; treat the third-party library as unaudited native code |
+| nui DLL | Built 2026-12-20 (section 2). To see in the game: it starts (`//ms ui status` says `window: nui` and the hook is live), the frame is in the player's window style, text lines up, clicks land on the right row at the player's UI scale, drag/resize/wheel. Ryan also runs chronicle, another nui addon: the two share the hook. Open: whether to move `plugin/nui/` to nui 1.3.1 (needs the player's go-ahead, since it replaces that folder); how other players get the DLL (a GitHub release is the likely way; not done) |
 | Refactor | Roadmap stages 1 to 5 are done |
 
 ## 4b. Expansion candidates (research 2026-12-11; leads, nothing confirmed)
@@ -103,10 +103,10 @@ check the result):
 
 | # | Candidate | What would be automated (per the wiki) | Fit |
 |---|---|---|---|
-| 1 | Voidwatch: voidstones | Voidstone key item "upon request" from a Voidwatch Officer (e.g. Southern San d'Oria F-9, Bastok Markets D-11, Windurst Waters G-5); regenerates "1 every 20 hours" and "an unlimited amount can be accumulated on the Voidwatch Officer" | Same shape as Rytaal: fetch when short |
+| - | Voidwatch: voidstones (**dropped**: the game can now be set to hand them out automatically, the player 2026-12-20) | Voidstone key item "upon request" from a Voidwatch Officer (e.g. Southern San d'Oria F-9, Bastok Markets D-11, Windurst Waters G-5); regenerates "1 every 20 hours" and "an unlimited amount can be accumulated on the Voidwatch Officer" | Same shape as Rytaal: fetch when short |
 | 2 | Escha: tribulens, radialens (**Radialens built, works**), elvorseal | Key items bought for escha silt from Affi (Escha - Zi'Tah F-10), Dremi (Escha - Ru'Aun H-11), Shiftrix (Reisenjima F-12): tribulens from 1,000 silt (price rises in eight stages, resets after 30 min), radialens 10,000 silt (one Earth hour); the same NPCs give the Elvorseal for Domain Invasion (level 99) | Key item kind plus a silt check; elvorseal would be a new "status" condition |
 | 3 | Ambuscade primers (**built 2026-12-11**, untested) | Primer Volume One / Two key items come from Records of Eminence objectives; one of each can be held, lost only on victory | Reuses the Unity NM objective code (0x10C, working in game 2026-12-11): keep the primer objective set while no primer is held |
-| 4 | Sortie: Ruspix's plate | Ask Ruspix (Leafallia) to top up a dull Ra'Kaznarian plate from Ruspix's plate charge | Menu job with a condition (plate dull, charge stored) |
+| 4 | Sortie: Ruspix's plate (**later, as an optional switch** for those who want the plate topped up; the player 2026-12-20) | Ask Ruspix (Leafallia) to top up a dull Ra'Kaznarian plate from Ruspix's plate charge | Menu job with a condition (plate dull, charge stored) |
 | 5 | A.M.A.N. sparks/accolade shops | Instant Warp / Reraise (10 sparks), skill tomes, etc. at Rolandienne, Isakoth, Fhelm Jobeizat, Eternal Flame; weekly cap 100,000 shared with accolades | A stock list like the Curio shop, paid in sparks |
 | 6 | Dynamis - Divergence: Aurix | Trade 100 Rusted / Black. / Old I. Cards for a Beastmen's / Kindred's / Demon's Medal ("???" in Ru'Lude Gardens) | Trade job like Delve |
 | 7 | Vagary: prototype sigil pearl (**built 2026-12-17**, not yet run by the addon) | Trade Befouled Water to the Odyssean Passage (Leafallia H-8); leader only | Trade job like Delve |
@@ -172,5 +172,5 @@ Notes from other addons' source code (lens options, Geas Fete recipes, Abyssea s
 2. ~~Roadmap stage 2: the persistence helper~~ (done; smoke-tested in game, see section 2).
 3. ~~Roadmap stage 5: the recordings replay check~~ (done, `tools/replay.py`). To close its notes: record an Incantrix collection and a Dimmian visit.
 4. ~~Roadmap stages 3 and 4~~ (done; each step smoke-tested in game, except stage 4 step 5 until it is run).
-5. Build the nui DLL if the player wants the game-style window.
+5. ~~Build the nui DLL~~ (built 2026-12-20, 0.11.0; waiting for the test in the game).
 6. ~~Research recurring content for expansion ideas~~ (first pass done 2026-12-11, section 4b). Next: the player picks what they run; record it.

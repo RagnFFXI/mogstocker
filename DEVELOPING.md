@@ -121,3 +121,8 @@ Do them in order, one at a time, with the preflight green and an in-game smoke t
 
 **Mouse events:** Windower reports the wheel as event 10. The window listened for 7 until 0.7.0, so the wheel never worked.
 `tools/ui_test.lua` (run by the preflight) drives the plain window with a stand-in mouse: wheel, page buttons, bar, tabs, ticks.
+`tools/nui_test.lua` does the same for the game-style window, with a stand-in for the nui DLL that checks every layer command
+against nui's grammar (fields, colours, whole numbers), and for text that runs past the body. It found two bugs in 0.11.0:
+the page buttons could not be clicked, and `[Close]` drew the window again at once. Mouse positions arrive in the game's UI
+pixels (Windower's `texts.lua` places text against `ui_x_res`) and nui draws in screen pixels, so the window multiplies by
+`x_res / ui_x_res`; the test runs at a scale of 1.5 for that reason. The game-style window keeps `ui_x` and `ui_y` in screen pixels.

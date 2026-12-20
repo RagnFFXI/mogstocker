@@ -354,6 +354,16 @@ def check_ui():
             fail(f'ui_test.lua: {line}')
 
 
+def check_nui():
+    """Run tools/nui_test.lua: the game-style window with a stand-in for the nui DLL and the mouse."""
+    path = shutil.which('luajit')
+    if not path: return
+    r = subprocess.run([path, os.path.join(ROOT, 'tools', 'nui_test.lua'), ROOT], capture_output=True, text=True)
+    if r.returncode != 0:
+        for line in (r.stdout + r.stderr).strip().splitlines() or ['(no output)']:
+            fail(f'nui_test.lua: {line}')
+
+
 def check_sim(update):
     """Run the addon through tools/sim/ and compare the transcript with tools/sim/expected.txt."""
     path = shutil.which('luajit')
@@ -454,6 +464,7 @@ def main():
     compiler = check_syntax(files)
     store_ran = check_store()
     check_ui()
+    check_nui()
     sim_ran = check_sim('--update-sim' in sys.argv)
     replay_ran = check_replay('--update-replay' in sys.argv)
 

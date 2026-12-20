@@ -489,7 +489,10 @@ The window and the commands change the same switches and lists, and the window r
 
 - Both show the same rows and do the same things; only the drawing differs.
 - `//ms ui` uses the game-style window if `libs\_mogstocker.dll` is built and loads, and the plain one otherwise.
-- **To build the DLL** see `plugin/README.md`: install MSYS2's 32-bit MinGW, run `plugin\build.bat`, reload the addon.
+- **To build the DLL** see `plugin/README.md`: install a 32-bit MinGW (MSYS2 on Windows, `g++-mingw-w64-i686` on
+  Linux), run `plugin\build.bat` or `sh plugin/build.sh`, put the result in `libs\`, reload the addon.
+- Click a tab, a `[ ]` tick, a `[+]` or any word of a row to use it; drag the title bar to move the window and the
+  three steps in the bottom-right corner to resize it; the wheel, the bar, or `[Page up]` / `[Page down]` to scroll.
 - `//ms ui status` says which window is in use and why; `//ms ui backend texts` forces the plain one.
 - The game-style window is sized in pixels (`ui_w`, `ui_h`); the plain one in rows and characters.
 
@@ -762,7 +765,7 @@ The log holds the exact menu choices and packets, which get turned into replay s
 - **Timer estimates:** the NPC's real remaining time and stored count are not read yet (see 6.6).
 - Curio submenus beyond the first four (keys and similar) are not in the catalog.
 - The window is a first version: it is untested in game, and some rows (such as sorting or searching the Curio items) are still plain.
-- **The game-style window** is written but untested, and the DLL has not been built or run by anyone yet.
+- **The game-style window:** the DLL has been built (0.11.0) and the window passes a stand-in test outside the game (`tools/nui_test.lua`), but it has not been run in the game yet.
 
 ---
 

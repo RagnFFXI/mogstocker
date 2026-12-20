@@ -267,8 +267,9 @@ local function on_down(g, lx, ly)
         else                                                       -- the track: a page up or down
             S.scroll = S.scroll + (wy < S.bar.top and -g.body_h or g.body_h)
         end
-    elseif wy >= HDR_Y and wy < HDR_Y + ROW_H then                 -- the tab row
-        click_parts(S.header.laid[1], wx)
+    elseif wy >= HDR_Y and wy < HDR_Y + 2 * ROW_H then             -- the tab row and the page buttons
+        local row = math.floor((wy - HDR_Y) / ROW_H) + 1
+        click_parts(S.header.laid[row], wx)
     elseif wy >= BODY_TOP and wy < BODY_TOP + g.body_h and wx >= PAD and wx < PAD + g.body_w then
         local row = math.floor((wy - BODY_TOP + S.scroll) / ROW_H) + 1
         if S.body.laid[row] then click_parts(S.body.laid[row], wx - PAD) end
@@ -305,7 +306,7 @@ windower.register_event('mouse', function(kind, mx, my, delta, blocked)
     elseif kind == 1 then                                          -- left button down
         if in_window(g, lx, ly) then
             on_down(g, lx, ly)
-            redraw(false)
+            if S.open then redraw(false) end                       -- [Close] has just removed the layers
             S.swallow_up = true
             return true
         end
